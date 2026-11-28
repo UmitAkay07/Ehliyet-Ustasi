@@ -12,6 +12,7 @@ import { genelIlerleme } from "@/utils/progress";
 import { tarihGoster } from "@/utils/gununSorusu";
 import { bildirimIzniVarMi, tumBildirimleriKur } from "@/services/notifications";
 import { Card, ConfirmDialog } from "@/components/ui";
+import { magazayiAc } from "@/components/PuanIstegi";
 import type { DialogButton } from "@/components/ui";
 import type { IconName } from "@/types";
 
@@ -128,6 +129,7 @@ export default function ProfilScreen() {
   const okunanKonular = useAppStore((s) => s.okunanKonular);
   const cozulenSorular = useAppStore((s) => s.cozulenSorular);
   const gunlukAktivite = useAppStore((s) => s.gunlukAktivite);
+  const hatalar = useAppStore((s) => s.hatalar);
   const settings = useAppStore((s) => s.settings);
   const setThemeMode = useAppStore((s) => s.setThemeMode);
   const setSinavTarihi = useAppStore((s) => s.setSinavTarihi);
@@ -178,7 +180,7 @@ export default function ProfilScreen() {
     });
   };
 
-  const setTarih = async (day: any) => {
+  const setTarih = async (day: { dateString: string }) => {
     const iso = new Date(day.dateString).toISOString();
     setSinavTarihi(iso);
     setTarihSeciciAcik(false);
@@ -305,7 +307,7 @@ export default function ProfilScreen() {
             style={{ color: colors.textMuted, fontSize: fontSize.sm, fontFamily: fontFamily.semibold, lineHeight: 19 }}
           >
             {(() => {
-              const hataKayitlari = Object.values(useAppStore.getState().hatalar);
+              const hataKayitlari = Object.values(hatalar);
               if (hataKayitlari.length === 0) {
                 return "Şu an hata defterin tertemiz! Bol bol deneme çözerek zayıf noktalarını burada görebilirsin.";
               }
@@ -346,6 +348,13 @@ export default function ProfilScreen() {
             ikonRenk={colors.warning}
             baslik="Destek / İletişim"
             onPress={() => { destekAc().catch(() => {}); }}
+          />
+          <AyarSatiri
+            ikon="star"
+            ikonBg={colors.warningSoft}
+            ikonRenk={colors.warning}
+            baslik="Uygulamayı Puanla"
+            onPress={() => { useAppStore.getState().puanVerildiIsaretle(); magazayiAc().catch(() => {}); }}
           />
           <AyarSatiri
             ikon="shield-checkmark"

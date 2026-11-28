@@ -4,410 +4,327 @@ export const MOTOR_KONULARI: Konu[] = [
   {
     id: "mt-motor-calisma",
     dersId: "motor",
-    baslik: "Motorun Çalışma Prensibi",
+    baslik: "Motorun Yapısı ve 4 Zamanlı Çalışma Prensibi",
     ozet:
-      "Dört zamanlı motorun çalışma sırası, temel görevleri ve benzinli-dizel motor farkları.",
+      "İçten yanmalı motorun ana parçaları, 4 zamanlı çalışma çevrimi, benzinli ve dizel motor farkları.",
     ikon: "cog",
-    okumaSuresiDk: 10,
+    okumaSuresiDk: 9,
     kapakGorsel: "dort-zaman",
     bolumler: [
       {
-        baslik: "Motor nedir, temel görevi",
+        baslik: "Motor Nedir ve Temel Parçaları Nelerdir?",
         metin:
-          "Motor, yakıtın yanmasıyla açığa çıkan ısı (kimyasal) enerjiyi hareket (mekanik) enerjisine çeviren makinedir. Araçlarda yaygın olarak kullanılan içten yanmalı motorlarda yanma, silindir içinde gerçekleşir ve pistonun hareketiyle bu enerji krank miline, oradan da güç aktarma organları aracılığıyla tekerleklere iletilir. Motorun temel yapı elemanları arasında silindir bloğu, piston, krank mili, kam mili, supaplar (valfler) ve silindir kapağı bulunur.",
+          "Motor; yakıttan elde ettiği ISI ENERJİSİNİ MEKANİK ENERJİYE (harekete) çeviren makinedir. İçten yanmalı motorlarda yakıt silindirlerin içinde yanar.\n\nMotorun Temel Parçaları:\n• Silindir Bloğu (Motor Bloğu): Pistonların içinde aşağı-yukarı hareket ettiği ana gövdedir.\n• Silindir Kapağı: Bloğun üstünü kapatır; emme-egzoz supaplarını, bujileri (veya enjektörleri) ve yanma odasını taşır. Blokla arasında sızdırmazlık sağlayan SİLİNDİR KAPAK CONTASI bulunur.\n• Piston ve Biyel Kolu (Piston Kolu): Yanma basıncını krank miline ileten hareketli parçalardır.\n• Krank Mili: Pistonun doğrusal (aşağı-yukarı) hareketini DÖNME hareketine çevirir.\n• Eksantrik (Kam) Mili: Supapların zamanında açılıp kapanmasını sağlar (hareketini krank milinden triger kayışı/zinciriyle alır).\n• Karter: Motorun en altındaki YAĞ DEPOSUDUR.",
+        egitmenNotu:
+          "Sınavda en sık çıkan 2 parça: Karter = motor yağının deposu · Krank mili = doğrusal hareketi dönme hareketine çeviren ana mil!",
       },
       {
-        baslik: "Dört zamanlı çalışma çevrimi",
+        baslik: "4 Zamanlı Motor Çevrimi (Emme · Sıkıştırma · Ateşleme · Egzoz)",
         metin:
-          "Dört zamanlı motorun çalışma sırası şu şekildedir:\n1. Emme zamanı: Emme supabı açılır, piston aşağı hareket ederken silindire yakıt-hava karışımı (veya sadece hava) emilir.\n2. Sıkıştırma zamanı: Supaplar kapanır, piston yukarı çıkarak karışımı sıkıştırır; sıkışma karışımın sıcaklığını ve enerjisini artırır.\n3. Ateşleme (iş/genişleme) zamanı: Sıkışan karışım ateşlenir (benzinli motorda buji kıvılcımıyla, dizelde kendiliğinden), oluşan patlama pistonu aşağı iterek gerçek işi üretir.\n4. Egzoz zamanı: Egzoz supabı açılır, piston yukarı çıkarak yanma sonucu oluşan gazları dışarı atar.\nBu dört zaman bir tam çevrimi oluşturur ve krank mili iki tam tur döner; çevrim sürekli tekrarlanarak motor gücü sağlanır.",
+          "Günümüz otomobil motorlarının büyük çoğunluğu 4 zamanlıdır (krank mili 2 tam tur döner, 1 iş üretilir):\n\n1. EMME ZAMANI: Emme supabı açılır, piston aşağı iner. Benzinli motorda HAVA + YAKIT karışımı, dizel motorda ise YALNIZCA TEMİZ HAVA silindire emilir.\n2. SIKIŞTIRMA ZAMANI: Her iki supap da kapalıdır. Piston yukarı çıkarak silindir içindeki gazı yüksek basınç ve sıcaklığa sıkıştırır.\n3. ATEŞLEME (İŞ / YANMA) ZAMANI: Motorun güç ürettiği tek zamandır! Benzinli motorda BUJİ kıvılcım çakarak karışımı ateşler; dizel motorda ise yüksek sıcaklıktaki sıkışmış havanın üzerine ENJEKTÖRLE MAZOT püskürtülerek kendiliğinden yanma gerçekleşir. Basınç pistonu hızla aşağı iter.\n4. EGZOZ ZAMANI: Egzoz supabı açılır, piston yukarı çıkarken yanmış gazları egzoz borusundan dışarı atar.",
         gorsel: "dort-zaman",
+        tablo: {
+          baslik: "Benzinli ve Dizel Motor Karşılaştırması",
+          kolonlar: ["Özellik", "Benzinli (LPG) Motor", "Dizel Motor"],
+          satirlar: [
+            ["Emme zamanında alınan", "Hava + Benzin karışımı", "Sadece temiz hava"],
+            ["Ateşleme yöntemi", "Buji kıvılcımı ile", "Sıkışmış sıcak havaya mazot püskürterek"],
+            ["Soğuk hava yardımcısı", "Jikle / elektronik enjeksiyon", "Kızdırma (ısıtma) bujisi (spiral simge)"],
+            ["Tork ve yakıt tüketimi", "Sessiz, yüksek devir", "Yüksek tork, düşük yakıt tüketimi"],
+          ],
+        },
+        sinavTuzagi:
+          "Dizel motorlarda ATEŞLEME BUJİSİ YOKTUR! Dizelde yalnızca soğuk havada ön ısıtma yapan 'kızdırma bujisi' bulunur; yanma yüksek basınçlı sıcak havaya motorin püskürtülerek gerçekleşir.",
       },
       {
-        baslik: "Benzinli motorlarda ateşleme",
+        baslik: "Elektrikli ve Hibrit Araçların Farkı",
         metin:
-          "Benzinli motorlarda silindire alınan yakıt-hava karışımı, sıkıştırma zamanının sonunda buji tarafından üretilen elektrik kıvılcımıyla ateşlenir. Ateşleme zamanlaması motorun performansı ve emisyonu için kritik önemdedir; modern araçlarda bu zamanlama elektronik kontrol ünitesi (ECU) tarafından otomatik ayarlanır.",
-      },
-      {
-        baslik: "Dizel motorlarda ateşleme",
-        metin:
-          "Dizel motorlarda önce sadece hava silindire alınır ve çok yüksek oranda sıkıştırılır; bu sıkıştırma havanın sıcaklığını dizel yakıtın kendiliğinden tutuşma noktasının üzerine çıkarır. Sıkıştırmanın sonunda yakıt yüksek basınçla püskürtülür ve sıcak havayla temas ettiğinde kendiliğinden tutuşur (kompresyon ateşlemesi). Dizel motorlarda buji yerine, özellikle soğuk havada çalışmayı kolaylaştırmak için kızdırma bujisi (glow plug) bulunur.",
-      },
-      {
-        baslik: "Motor gücü ve tork kavramları",
-        metin:
-          "Motor gücü (beygir gücü/kW), motorun birim zamanda yapabileceği iş miktarını; tork (moment) ise motorun döndürme kuvvetini ifade eder. Yüksek tork, özellikle kalkışta ve yokuşta aracın güçlü hızlanmasını sağlar; yüksek güç ise yüksek devirde sürekli performansı belirler. Dizel motorlar genellikle düşük devirde yüksek tork üretirken, benzinli motorlar yüksek devirde daha fazla güç üretme eğilimindedir.",
-      },
-      {
-        baslik: "Silindir düzeni ve motor hacmi",
-        metin:
-          "Motorlar silindir sayısına (3, 4, 6, 8 gibi) ve dizilimine (sıra, V, yatay karşıt) göre sınıflandırılır. Motor hacmi (silindir hacimlerinin toplamı, litre veya cc olarak) motorun genel kapasitesini gösterir; daha büyük hacim genellikle daha fazla güç anlamına gelir ama yakıt tüketimini de artırabilir. Turbo veya süperşarj gibi zorlamalı hava besleme sistemleri, aynı hacimden daha fazla güç almayı sağlar.",
+          "Tam elektrikli (BEV) araçlarda içten yanmalı motor, egzoz, motor yağı ve klasik çok kademeli şanzıman bulunmaz; yüksek voltajlı batarya elektrik motorunu besler ve egzoz emisyonu sıfırdır. Hibrit (HEV/PHEV) araçlar ise hem içten yanmalı motoru hem de elektrik motorunu birlikte kullanarak yakıt tasarrufu sağlar; frenleme sırasında enerjiyi geri kazanarak (rejeneratif frenleme) bataryayı şarj eder.",
       },
     ],
     anahtarNoktalar: [
-      "Motor ısı enerjisini mekanik harekete çevirir.",
-      "Dört zaman sırasıyla: emme, sıkıştırma, ateşleme, egzoz.",
-      "Bir tam çevrimde krank mili iki tur döner.",
-      "Benzinli motorda ateşleme buji kıvılcımıyla olur.",
-      "Dizel motorda yakıt sıkıştırılmış sıcak havada kendiliğinden tutuşur.",
-      "Dizelde buji yerine kızdırma bujisi (glow plug) bulunur.",
-      "Tork kalkış/yokuş gücünü, motor gücü yüksek devir performansını belirler.",
+      "Motor, ısı enerjisini mekanik enerjiye çevirir.",
+      "4 zaman sırası: Emme → Sıkıştırma → Ateşleme (İş) → Egzoz.",
+      "Benzinli motorda emmede hava+yakıt alınır ve buji ile ateşlenir.",
+      "Dizel motorda emmede sadece hava alınır ve enjektörle mazot püskürtülerek ateşlenir.",
+      "Karter motor yağının deposudur; krank mili doğrusal hareketi dönme hareketine çevirir.",
     ],
   },
   {
     id: "mt-yaglama-sogutma",
     dersId: "motor",
-    baslik: "Yağlama ve Soğutma Sistemi",
+    baslik: "Yağlama ve Soğutma Sistemleri",
     ozet:
-      "Motor yağının görevleri, yağ ikaz lambasının anlamı ve soğutma sisteminin çalışma mantığı.",
+      "Yağ çubuğu kontrolü, kırmızı yağ ve hararet lambası, V kayışı kopması, termostat, antifriz ve radyatör.",
     ikon: "thermometer",
-    okumaSuresiDk: 9,
+    okumaSuresiDk: 10,
     kapakGorsel: "gosterge-renkler",
     bolumler: [
       {
-        baslik: "Yağlama sisteminin görevleri",
+        baslik: "Yağlama Sisteminin Görevleri ve Yağ Seviyesi Kontrolü",
         metin:
-          "Yağlama sistemi motorun düzgün ve uzun ömürlü çalışması için hayati önemdedir. Görevleri:\n1. Hareketli parçalar (piston, krank mili, kam mili) arasındaki sürtünmeyi azaltmak.\n2. Aşınmayı ve ısınmayı azaltmak.\n3. Isıyı bir ölçüde uzaklaştırarak soğutmaya yardımcı olmak.\n4. Yanma sonucu oluşan tortu ve kirleri yıkayıp filtreye taşımak.\n5. Metal yüzeyler arasında ince bir film tabakası oluşturarak korozyonu önlemek.",
+          "Motor yağı sürtünen metal parçalar arasında ince bir film tabakası oluşturarak: 1) Sürtünmeyi ve aşınmayı azaltır, 2) Parçaların soğumasına yardımcı olur, 3) Metal talaşlarını ve kiri temizler (yağ filtresinde tutar), 4) Segmanlar arasında sızdırmazlık sağlar.\n\nMotor Yağı Nasıl Kontrol Edilir? Araç DÜZ BİR ZEMİNE park edilir, motor stop edildikten sonra yağın kartere süzülmesi için 4–5 DAKİKA beklenir. Yağ çubuğu çıkarılıp temiz bir bezle silinir, tekrar yerine takılıp çıkarılır. Yağ izi çubuktaki iki çizgi (MIN – MAX) arasında olmalıdır. Yağ eksilmişse aynı özellikte yağ eklenir; yağ rengi sütlü kahverengi/köpüklü ise motora SOĞUTMA SUYU KARIŞMIŞ (silindir kapak contası yanık) demektir!",
+        sinavTuzagi:
+          "Seyir hâlindeyken gösterge panelinde KIRMIZI YAĞ BASINCI LAMBASI (yağdanlık) yanarsa motor DERHAL güvenli yerde durdurulur ve kontak kapatılır! Yağsız çalışan motor saniyeler içinde yatak sarar (kilitlenir).",
       },
       {
-        baslik: "Yağ seviyesi ve kalitesi kontrolü",
+        baslik: "Soğutma Sistemi, Termostat, Antifriz ve V Kayışı",
         metin:
-          "Yağ seviyesi periyodik olarak yağ çubuğu (dipstick) ile kontrol edilir; motor durmuş ve düz bir yüzeydeyken çubuk çıkarılıp silinir, tekrar takılıp çekilerek seviye min-max işaretleri arasında olup olmadığına bakılır. Yağ üreticinin belirttiği kilometre veya süre aralığında (genellikle 5.000-15.000 km) değiştirilmelidir; eski/kirli yağ yağlama etkinliğini kaybeder ve motor aşınmasını hızlandırır.",
-      },
-      {
-        baslik: "Yağ ikaz lambası: acil durum",
-        metin:
-          "Gösterge panelindeki kırmızı yağdanlık şeklindeki yağ basıncı ikaz lambası, motor çalışırken yanarsa yağlama sisteminde ciddi bir basınç düşüşü olduğunu gösterir. Bu lamba yandığında motor derhal (güvenli bir şekilde kenara çekilerek) durdurulmalıdır; yağsız veya düşük basınçla çalışmaya devam etmek, hareketli parçaların birbirine kaynaması (motor sıkışması) gibi kalıcı ve çok maliyetli hasara yol açar.",
-        gorsel: "gosterge-renkler",
-      },
-      {
-        baslik: "Soğutma sisteminin bileşenleri",
-        metin:
-          "Soğutma sistemi, yanma sonucu oluşan aşırı ısıyı motordan uzaklaştırarak motoru güvenli sıcaklık aralığında tutar. Ana bileşenleri:\n1. Radyatör: Sıcak soğutma suyunun hava ile ısı değişimi yaparak soğutulduğu petek yapıdır.\n2. Su pompası: Soğutma suyunu sistemde sürekli dolaştırır.\n3. Termostat: Motor soğukken suyun radyatöre gitmesini keserek motorun hızlı ısınmasını sağlar, motor ısınınca açılır.\n4. Fan: Araç düşük hızdayken veya dururken radyatöre ek hava akışı sağlar.",
-      },
-      {
-        baslik: "Soğutma suyu (antifriz) ve hararet",
-        metin:
-          "Soğutma suyuna eklenen antifriz, suyun donma noktasını düşürür (kışın donmasını önler) ve kaynama noktasını yükseltir (yazın kaynamasını önler); ayrıca sistemi korozyondan korur. Gösterge panelindeki hararet (sıcaklık) göstergesi kırmızı bölgeye yaklaşırsa veya hararet ikaz lambası yanarsa araç güvenli bir yere çekilip motor durdurulmalı, soğuması beklenmelidir.",
-      },
-      {
-        baslik: "Hararet yapan araçta doğru davranış",
-        metin:
-          "Motor hararet yaptığında (aşırı ısındığında) izlenmesi gereken adımlar:\n1. Aracı güvenli bir yere çekip motoru durdurun.\n2. Motor kaputunu açarak ısının dağılmasına yardımcı olun.\n3. Motor sıcakken radyatör kapağını asla açmayın; basınç altındaki kaynar su/buhar fışkırarak ciddi yanıklara yol açabilir.\n4. Motor tamamen soğuduktan sonra soğutma suyu seviyesi kontrol edilmeli, gerekirse ilave yapılmalı ve bir servise başvurulmalıdır.",
+          "Soğutma sistemi, motorun aşırı ısınmasını önleyerek ideal çalışma sıcaklığında (yaklaşık 90°C) kalmasını sağlar. Temel parçaları: radyatör, su pompası (devirdaim), soğutma fanı, termostat ve su kanallarıdır.\n\n• Termostat: Motor soğukken kapalı kalarak motorun çabuk ısınmasını sağlar; motor çalışma sıcaklığına ulaşınca açılarak suyun radyatörden dolaşmasını sağlar. Termostat KAPALI takılı kalırsa motor HARARET yapar; AÇIK takılı kalırsa motor geç ısınır ve yakıt tüketimi artar.\n• Antifriz: Soğutma suyunun kışın DONMASINI, yazın KAYNAMASINI önler ve paslanmayı (korozyonu) engeller; DÖRT MEVSİM kullanılmalıdır.\n• V (Vantilatör) Kayışı Koparsa: Alternatör ve (çoğu araçta) su pompası dönmeyeceği için gösterge panelinde HEM ŞARJ (AKÜ) HEM HARARET LAMBASI yanar; araç derhal durdurulmalıdır!",
+        tablo: {
+          baslik: "Motor Hararet Yaptığında Ne Yapılır / Ne Yapılmaz?",
+          kolonlar: ["DOĞRU UYGULAMA", "KESİNLİKLE YASAK (TEHLİKELİ)"],
+          satirlar: [
+            ["Aracı güvenli kenara çek, klimayı kapat", "Sıcak radyatör kapağını hemen açma (buhar yakar!)"],
+            ["Motoru hemen stop etme (su eksilmemişse rölantide soğut)", "Aşırı sıcak motora soğuk su dökme (blok çatlar!)"],
+            ["Kapağı kalın bezle, motor soğuyunca kademeli aç", "Hararet lambası kırmızıdayken sürmeye devam etme"],
+          ],
+        },
+        egitmenNotu:
+          "Kural: Sıcak motora soğuk su koyarsan silindir bloğu veya kapağı çatlar! Su ilave etmek için motorun ılınmasını bekle ve ılık-temiz su/antifriz karışımı ekle.",
       },
     ],
     anahtarNoktalar: [
-      "Yağlama sürtünmeyi/aşınmayı azaltır, soğutmaya ve temizliğe yardımcı olur.",
-      "Yağ seviyesi yağ çubuğuyla, motor durur ve düz yüzeydeyken kontrol edilir.",
-      "Yağ ikaz lambası yanınca motor derhal durdurulmalıdır.",
-      "Termostat motoru hızlı ısıtır, belirli sıcaklıkta açılır.",
-      "Antifriz donmayı ve kaynamayı önler, korozyonu azaltır.",
-      "Hararet ikazında araç durdurulur, radyatör kapağı sıcakken açılmaz.",
-      "Kırmızı ikaz lambaları acil, sarı/turuncu lambalar kontrol gerektiren uyarıdır.",
+      "Yağ seviyesi düz zeminde, motor durduktan 4-5 dk sonra çubuktaki iki çizgi arasında ölçülür.",
+      "Yağ basıncı (yağdanlık) kırmızı lambası yanarsa motor DERHAL durdurulur.",
+      "Termostat motoru ideal çalışma sıcaklığında (90°C) tutar; kapalı takılırsa hararet yapar.",
+      "Antifriz hem donmayı hem paslanmayı/kaynamayı önlediği için dört mevsim kullanılır.",
+      "V kayışı koparsa hem şarj (akü) hem hararet lambası birlikte yanar.",
+      "Hararet yapmış sıcak radyatör kapağı hemen açılmaz ve sıcak motora soğuk su eklenmez.",
     ],
   },
   {
     id: "mt-yakit-atesleme",
     dersId: "motor",
-    baslik: "Yakıt ve Ateşleme Sistemi",
+    baslik: "Yakıt, Ateşleme ve Egzoz Sistemleri",
     ozet:
-      "Yakıt sisteminin bileşenleri, hava/yakıt filtresinin önemi ve ateşleme sistemi parçaları.",
+      "Hava-yakıt filtreleri, egzoz duman renklerinin anlamı, LPG %80 kuralı, yanlış yakıt ve katalitik konvertör.",
     ikon: "flame",
-    okumaSuresiDk: 8,
-    kapakGorsel: "dort-zaman",
+    okumaSuresiDk: 9,
+    kapakGorsel: "egzoz-renkler",
     bolumler: [
       {
-        baslik: "Yakıt sisteminin görevi",
+        baslik: "Yakıt ve Ateşleme Sistemi Parçaları",
         metin:
-          "Yakıt sistemi, yakıt deposundan aldığı yakıtı, doğru basınç ve oranda motora iletmekle görevlidir. Modern araçlarda yakıt pompası yakıtı depodan çeker, yakıt hattı üzerinden enjektörlere (püskürtücülere) iletir; enjektörler yakıtı ince bir sis hâlinde silindire veya emme manifolduna püskürtür. Yakıt sisteminin doğru çalışması, hem motor performansı hem yakıt ekonomisi için belirleyicidir.",
+          "Yakıt sistemi, motorun ihtiyaç duyduğu temiz yakıt ve havayı doğru oranda yanma odasına ulaştırır. Başlıca parçaları: yakıt deposu, yakıt pompası, yakıt filtresi, hava filtresi ve enjektörlerdir.\n\n• Hava Filtresi Tıkanırsa: Motora yeterli hava girmez, yakıt karışımı ZENGİNLEŞİR, çekiş düşer, yakıt tüketimi artar ve egzozdan SİYAH DUMAN çıkar.\n• Yakıt Filtresi Tıkanırsa: Motora yakıt düzenli gitmez, araç tekleme yapar, gaz yemez ve stop edebilir.\n• Ateşleme Sistemi (Benzinli): Akü → Kontak anahtarı → Endüksiyon (ateşleme) bobini (12 voltu 15.000–25.000 volta yükseltir) → Buji kabloları → Bujiler sırasıyla çalışır. Aşınmış veya kurum bağlamış bujiler zor çalışmaya, tekleme yapmaya ve fazla yakıt tüketimine yol açar.",
+        egitmenNotu:
+          "Dizel araçlarda yakıt tamamen biterse yakıt hattı HAVA YAPAR ve depo dolsa bile motor hemen çalışmaz; sistemin havasının alınması gerekir!",
       },
       {
-        baslik: "Yakıt ve hava filtrelerinin rolü",
+        baslik: "Egzoz Duman Renklerine Göre Arıza Teşhisi",
         metin:
-          "Yakıt filtresi, yakıt içindeki kir, pas ve su gibi yabancı maddeleri tutarak enjektörlerin tıkanmasını önler; tıkalı bir yakıt filtresi güç kaybına ve düzensiz çalışmaya yol açar.\nHava filtresi, motora giren havayı toz ve kirden temizler. Kirli/tıkalı bir hava filtresi motora giden hava miktarını azaltır; bu durumda yakıt-hava karışımı dengesi bozulur, yakıt tüketimi artar ve motor gücü düşer, egzozdan siyah duman çıkabilir.",
+          "Egzozdan çıkan dumanın rengi, motordaki mekanik arızalar hakkında doğrudan ipucu verir ve MEB sınavlarında en çok sorulan araç tekniği konularından biridir:\n\n• Siyah Duman: Yakıt karışımı aşırı zengindir (yanmamış yakıt fazladır). Genellikle tıkalı hava filtresi, arızalı enjektör veya sensör kaynaklıdır.\n• Mavi Duman: Motor YAĞ YAKIYOR demektir. Aşınmış piston segmanları, silindir duvarı veya supap lastiklerinden yanma odasına yağ sızmaktadır.\n• Yoğun Beyaz Duman (motor sıcakken sürekli): Yanma odasına SOĞUTMA SUYU karışıyor demektir; en yaygın sebebi yanmış SİLİNDİR KAPAK CONTASIDIR. (Kışın motor ilk çalıştığında birkaç dakika görülen ince beyaz buhar ise normal su buharıdır.)",
+        gorsel: "egzoz-renkler",
       },
       {
-        baslik: "Karbüratör ve enjeksiyon sistemleri",
+        baslik: "LPG Güvenliği, Yanlış Yakıt ve Katalitik Konvertör",
         metin:
-          "Eski araçlarda yakıt-hava karışımını mekanik olarak hazırlayan karbüratör kullanılırken, günümüz araçlarında elektronik yakıt enjeksiyon sistemleri (EFI) kullanılır. Enjeksiyon sistemleri, motorun çalışma koşullarına (devir, yük, sıcaklık) göre yakıt miktarını hassas olarak ayarlayarak daha verimli yanma, düşük emisyon ve düzenli çalışma sağlar.",
-      },
-      {
-        baslik: "Ateşleme sisteminin görevi",
-        metin:
-          "Benzinli motorlarda ateşleme sistemi, sıkıştırılmış yakıt-hava karışımını doğru zamanda tutuşturmakla görevlidir. Sistem, akü tarafından sağlanan düşük voltajı bobin aracılığıyla yüksek voltaja çevirir; bu yüksek voltaj bujiye iletilerek kıvılcım oluşturulur. Elektronik ateşleme sistemlerinde distribütör yerine, her silindire ait ayrı bobin (coil-on-plug) kullanılabilir.",
-      },
-      {
-        baslik: "Bujilerin durumu ve motor performansı",
-        metin:
-          "Bujiler, belirli aralıklarla (üreticinin önerdiği kilometrede) kontrol edilip gerekirse değiştirilmelidir; aşınmış veya kirli bujiler düzensiz ateşlemeye, güç kaybına, yakıt tüketiminin artmasına ve motorun sarsıntılı çalışmasına (kaba rölanti) yol açar. Ateşleme ve yakıt sisteminde oluşan arızalar genellikle gösterge panelindeki 'motor arıza' (check engine) ikaz lambasının yanmasına neden olur.",
+          "• LPG Tankı %80 Doluluk Kuralı: LPG gazı sıcakta genleştiği için güvenlik şamandırası tankın en fazla %80'inin dolmasına izin verir; bu sınır aşılmamalıdır. Gaz kokusu alınırsa araç hemen stop edilir, kıvılcım/sigara yakılmaz ve bagajdaki tank vanası kapatılır.\n• Yanlış Yakıt Konulursa (örneğin dizel araca benzin): Araç KESİNLİKLE ÇALIŞTIRILMAZ, kontak bile açılmaz! Çekiciyle servise götürülüp depo boşaltılıp temizlenir.\n• Katalitik Konvertör & DPF & AdBlue: Egzoz gazındaki zararlı maddeleri (CO, NOx, partikül) azaltan çevre sistemleridir. Dizel araçlarda AdBlue sıvısı yakıt deposuna değil, kendi ayrı mavi kapaklı deposuna doldurulur.",
+        sinavTuzagi:
+          "Egzoz duman renklerini karıştırma: SİYAH = zengin yakıt/hava filtresi · MAVİ = motor yağ yakıyor · BEYAZ = silindir kapak contası/su kaçağı!",
       },
     ],
     anahtarNoktalar: [
-      "Yakıt sistemi depodan alınan yakıtı temiz ve doğru oranda motora iletir.",
-      "Yakıt filtresi tıkanırsa güç kaybı ve düzensiz çalışma görülür.",
-      "Kirli hava filtresi yakıt tüketimini artırır, gücü düşürür, siyah duman çıkarır.",
-      "Modern araçlarda karbüratör yerine elektronik enjeksiyon kullanılır.",
-      "Ateşleme sistemi buji kıvılcımıyla yakıt-hava karışımını tutuşturur.",
-      "Ateşleme için gereken elektrik enerjisini akü ve bobin sağlar.",
-      "Aşınmış bujiler güç kaybı ve kaba rölantiye yol açar.",
+      "Hava filtresi tıkanırsa karışım zenginleşir, yakıt artar ve siyah duman çıkar.",
+      "Egzoz renkleri: Siyah = zengin yakıt · Mavi = yağ yakma · Beyaz = soğutma suyu/conta.",
+      "Endüksiyon bobini aküden aldığı 12V akımı yüksek gerilime çevirip bujilere iletir.",
+      "LPG tankı genleşme payı için en fazla %80 doldurulur.",
+      "Yanlış yakıt konulursa araç kesinlikle çalıştırılmaz, depo boşaltılır.",
     ],
   },
   {
     id: "mt-aktarma",
     dersId: "motor",
-    baslik: "Güç Aktarma Organları",
+    baslik: "Güç Aktarma Organları, Debriyaj ve Şanzıman",
     ozet:
-      "Debriyaj, vites kutusu, şaft ve diferansiyelin görevleri ve motordan tekerleğe güç akışı.",
-    ikon: "git-network",
+      "Motor → Debriyaj → Şanzıman → Şaft → Diferansiyel → Aks → Tekerlek sırası, debriyaj kaçırma ve vites kuralları.",
+    ikon: "options",
     okumaSuresiDk: 8,
     kapakGorsel: "vites-akisi",
     bolumler: [
       {
-        baslik: "Güç aktarma organlarının genel görevi",
+        baslik: "Güç Aktarma Organlarının Sırası ve Görevleri",
         metin:
-          "Motorda üretilen dönme hareketi ve gücü tekerleklere ileten sisteme güç aktarma organları (transmisyon) denir. Bu sistem sayesinde motorun sabit devir aralığındaki gücü, aracın hız ve yük ihtiyacına göre uygun tork ve hıza dönüştürülerek tekerleklere iletilir. Sıralama genellikle şu şekildedir: motor → debriyaj (kavrama) → vites kutusu → şaft (kardan mili) → diferansiyel → tekerlekler.",
+          "Motorun ürettiği dönme hareketinin tekerleklere iletilmesini sağlayan sisteme güç aktarma organları denir. Sıralama şöyledir:\nMotor → Kavrama (Debriyaj) → Vites Kutusu (Şanzıman) → Şaft (Kardan Mili) → Diferansiyel → Akslar → Tekerlekler.\n\n• Kavrama (Debriyaj): Motor ile vites kutusu arasındaki güç aktarımını isteğe bağlı olarak keser veya iletir (kalkış ve vites değişimi için).\n• Vites Kutusu (Şanzıman): Araca ileri/geri hareket, ilk kalkışta yüksek çekiş gücü (tork) ve hızlandıkça ekonomik sürüş sağlar.\n• Şaft (Kardan Mili): Vites kutusundan aldığı hareketi diferansiyele iletir.\n• Diferansiyel: Şafttan gelen hareketi 90 derece çevirerek akslara iletir ve özellikle VİRAJLARDA DIŞ TEKERLEĞİN İÇ TEKERLEKTEN DAHA FAZLA DÖNMESİNİ sağlayarak aracın savrulmadan dönmesini mümkün kılar.\n• Akslar: Diferansiyelden aldığı hareketi tekerleklere aktarır.",
+        gorsel: "vites-akisi",
+        sinavTuzagi:
+          "MEB sorusu: 'Virajlarda tekerleklerin farklı hızlarda dönmesini sağlayan güç aktarma organı hangisidir?' Cevap: DİFERANSİYEL!",
       },
       {
-        baslik: "Debriyaj (kavrama) sistemi",
+        baslik: "Doğru Debriyaj ve Vites Kullanımı (Balata Kaçırma Belirtisi)",
         metin:
-          "Debriyaj, motorun dönme hareketini vites kutusuna bağlar veya tamamen keser. Manuel vitesli araçlarda debriyaj pedalına basıldığında motor ile vites kutusu birbirinden ayrılır; bu sayede vites değiştirme, duraklama ve yumuşak kalkış mümkün olur. Debriyaj balatası aşındıkça kavrama zayıflar, güç kaybı ve kayma hissi (yüksek devirde araç yavaş hızlanma) oluşur.",
-      },
-      {
-        baslik: "Vites kutusu (şanzıman)",
-        metin:
-          "Vites kutusu, farklı dişli oranları kullanarak motorun sabit gücünü, yol ve yük durumuna göre uygun hız ve tork kombinasyonuna dönüştürür. Düşük viteste tork artırılır (kalkış, yokuş, yük taşıma için uygundur), yüksek viteste ise hız artırılır ama tork düşer (düz yolda ekonomik seyir için uygundur). Manuel ve otomatik vites kutuları farklı çalışma mantığına sahiptir; otomatik kutularda debriyaj pedalı yerine hidrolik tork konvertörü veya kavrama paketleri kullanılır.",
-      },
-      {
-        baslik: "Şaft (kardan mili)",
-        metin:
-          "Şaft (kardan mili), vites kutusundan aldığı dönme hareketini arka veya ön diferansiyele (aracın çekiş düzenine bağlı olarak) ileten, üzerinde açı değişimlerine izin veren mafsallar bulunan çelik bir mildir. Özellikle arkadan itişli ve dört çeker araçlarda önemli bir bileşendir.",
-      },
-      {
-        baslik: "Diferansiyelin görevi",
-        metin:
-          "Diferansiyel, bir aracın dönüşler sırasında iç ve dış tekerleklerin farklı mesafe kat etmesi gerektiği gerçeğine çözüm üretir; iç tekerlek daha kısa, dış tekerlek daha uzun yol kat eder. Diferansiyel, güç aktarımını bozmadan bu iki tekerleğin farklı hızlarda dönmesine izin verir; bu sayede viraj güvenle ve lastiklerde aşırı sürtünme/aşınma olmadan alınabilir. Diferansiyel olmadan viraja giren bir araçta tekerlekler kayar veya zorlanır.",
-      },
-      {
-        baslik: "Çekiş düzenleri (önden/arkadan/dört çeker)",
-        metin:
-          "Önden çekişli araçlarda güç ön tekerleklere, arkadan itişli araçlarda arka tekerleklere, dört çeker (4x4) araçlarda ise tüm tekerleklere iletilir. Her düzenin yol tutuş, kalkış ve zor arazi koşullarındaki performansı farklıdır; dört çekişli sistemler kar, çamur ve tırmanma gibi zorlu koşullarda daha fazla çekiş gücü ve denge sağlar.",
+          "• Sürüş sırasında sol ayak debriyaj pedalı üzerinde sürekli bekletilmez (yarım debriyaj alışkanlığı baskı-balatayı hızla yakar).\n• Debriyaj Balatası Aşındığında (Kaçırdığında): Gaza basılınca motor devri (RPM) yükselir, ses artar ancak araç aynı oranda hızlanmaz (özellikle yokuş çıkarken).\n• Geri Vites (R): Araç TAMAMEN DURMADAN geri vitese asla takılmaz; aksi hâlde şanzıman dişlileri kırılır.\n• Yokuş İnerken Vites Boşa Alınmaz: Aracı boşa almak motor frenini ortadan kaldırır, fren balatalarını aşırı ısıtır ve kontrolü tehlikeye atar; yokuş hangi viteste çıkılıyorsa benzer viteste inilmelidir.",
+        egitmenNotu:
+          "Ani ve sert kalkışlar (patinaj) hem debriyaj balatasını hem de lastikleri ve yakıt ekonomisini hızla tüketir; debriyajı kavrama noktasında yumuşak bırak!",
       },
     ],
     anahtarNoktalar: [
-      "Güç akışı: motor → debriyaj → vites kutusu → şaft → diferansiyel → tekerlek.",
-      "Debriyaj motor ile vites kutusu bağlantısını kurar veya keser.",
-      "Vites kutusu yol/yük durumuna göre tork ve hız dengesini ayarlar.",
-      "Düşük vitesde tork, yüksek vitesde hız avantajı sağlanır.",
-      "Şaft, dönme hareketini vites kutusundan diferansiyele iletir.",
-      "Diferansiyel virajda iç ve dış tekerlek hız farkını dengeler.",
-      "Dört çekişli sistemler zorlu arazi koşullarında daha fazla çekiş sağlar.",
+      "Güç aktarma sırası: Motor → Debriyaj → Vites kutusu → Şaft → Diferansiyel → Aks → Tekerlek.",
+      "Diferansiyel virajlarda dış tekerleğin daha hızlı dönmesini sağlar.",
+      "Debriyaj balatası kaçırıyorsa motor devri yükselir ama araç hızlanmaz.",
+      "Araç tam durmadan geri vitese (R) takılmaz; yokuş inerken vites boşa alınmaz.",
+      "Sürüşte ayak debriyaj pedalında sürekli bekletilmez.",
     ],
   },
   {
     id: "mt-fren",
     dersId: "motor",
-    baslik: "Fren Sistemi ve ABS",
+    baslik: "Fren Sistemi, ABS, ESP ve Motor Freni",
     ozet:
-      "Fren sisteminin çalışma mantığı, el freni, ABS'nin faydası ve fren arızası belirtileri.",
-    ikon: "hand-right",
-    okumaSuresiDk: 10,
+      "Hidrolik fren, fren havası/nem tehlikesi, ABS-ESP-TCS farkı, el freni, fren müşiri ve uzun inişte motor freni.",
+    ikon: "hand-left",
+    okumaSuresiDk: 8,
     kapakGorsel: "abs-sema",
     bolumler: [
       {
-        baslik: "Fren sisteminin görevi ve çalışma mantığı",
+        baslik: "Hidrolik Fren Sistemi, Fren Havası ve Fren Hidroliği",
         metin:
-          "Fren sistemi, aracın kinetik enerjisini sürtünme yoluyla ısıya dönüştürerek aracı yavaşlatır ve durdurur. Hidrolik fren sistemlerinde fren pedalına basıldığında ana silindirde oluşan basınç, fren hidroliği aracılığıyla her tekerlekteki fren kaliperine (veya silindirine) iletilir; bu basınç fren balatasını disk veya kampanaya bastırarak sürtünme oluşturur.",
+          "Ayak freni (servis freni) dört tekerleğe birden etki ederek aracı yavaşlatır ve durdurur; el freni (park freni) ise genellikle arka tekerleklere etki ederek duran aracı sabitler.\n\n• Fren Hidroliği: Pedal gücünü basınca çevirip balata/disklere iletir. Hidrolik sıvısı zamanla nem emer; nem arttıkça kaynama noktası düşer ve fren performansı azalır (2 yılda bir değiştirilmelidir). Hidrolik seviyesi eksilirse fren tutmaz ve kırmızı fren ikaz lambası yanar.\n• Fren Sisteminin Hava Yapması: Borulara hava karışırsa fren pedalı SÜNGERİMSİ/YUMUŞAK hisseder, pedal dibe kadar iner ve frenleme ciddi biçimde zayıflar.\n• Fren Müşiri Arızası: Fren pedalına basıldığında arka STOP LAMBALARI yanmıyorsa fren müşiri (anahtarı) veya sigortası/ampulü arızalıdır.\n• Westinghause (Servo Fren): Motor vakumuyla pedal basma kuvvetini azaltır; motor stop hâldeyken birkaç basıştan sonra fren pedalı sertleşir.",
+        sinavTuzagi:
+          "Fren ayarları sıkı veya dengesizse frenleme sırasında araç bir tarafa ÇEKER; fren sisteminde hava varsa pedal yumuşar ve tutma azalır!",
       },
       {
-        baslik: "Ayak (servis) freni ve el (park) freni",
+        baslik: "ABS, ESP ve Uzun İnişlerde Motor Freni",
         metin:
-          "Ayak freni (servis freni): Pedal ile kontrol edilir, normalde tüm tekerleklere etki eder; sürüş sırasında yavaşlama ve durma için kullanılan ana fren sistemidir.\nEl freni (park freni): Genellikle sadece arka tekerleklere mekanik olarak etki eder; aracı park hâlinde sabit tutmak ve bazı acil durumlarda yardımcı fren olarak kullanılır. Yokuşta park ederken el freninin çekilmesi ve uygun vitese (veya P konumuna) alınması aracın kaymasını önler.",
-      },
-      {
-        baslik: "Disk ve kampana fren farkı",
-        metin:
-          "Disk frenler, balataların bir metal diski sıkıştırdığı sistemdir; ısıyı daha hızlı dağıtır ve genellikle daha tutarlı fren performansı sağlar, bu nedenle ön tekerleklerde yaygın kullanılır. Kampana frenler, balataların bir tamburun iç yüzeyine bastığı sistemdir; maliyeti daha düşüktür ama ısınmaya karşı disk frene göre daha az dayanıklıdır, genellikle arka tekerleklerde tercih edilir.",
-      },
-      {
-        baslik: "ABS (kilitlenmeyi önleyici fren sistemi) nedir?",
-        metin:
-          "ABS, ani ve sert fren yapıldığında tekerleklerin kilitlenip kaymasını önleyen elektronik bir sistemdir. Her tekerleğin dönüş hızını sensörlerle izler; bir tekerlek kilitlenmeye (aşırı yavaşlamaya) başladığında o tekerleğe uygulanan fren basıncını otomatik olarak, saniyede birçok kez azaltıp artırır. Bu sayede tekerlek tamamen kaymadan durmaya devam eder, araç kaymadan durabilir ve sürücü fren sırasında direksiyon hâkimiyetini (yön verebilme becerisini) kaybetmez.",
+          "• ABS (Kilitlenmeyi Önleyici Fren Sistemi): Sert veya kaygan zeminde fren yapıldığında tekerleklerin kilitlenmesini önleyerek DİREKSİYON HÂKİMİYETİNİ korur ve engelden kaçış manevrasına imkân tanır. ABS devreye girdiğinde pedalda titreşim ve tıkırtı hissedilir — bu normaldir; pedal pompalanmaz, SONUNA KADAR BASILI TUTULUR.\n• ESP / ESC (Elektronik Stabilite Programı): Virajda veya ani manevrada aracın savrulmasını algılayıp ilgili tekerleklere bağımsız fren uygulayarak aracı yolda tutar.\n• ASR / TCS (Çekiş Kontrolü): Kalkışta tekerleklerin patinaj yapmasını önler.\n• Motor Freni ve Fading (Fren Şişmesi): Uzun ve dik yokuşlardan inerken sürekli ayak frenine basmak disk ve balataları aşırı ısıtıp frenin tutmamasına (fading) yol açar. Bunun yerine vites küçültülerek MOTOR FRENİ kullanılmalı, fren kısa ve aralıklı yapılmalıdır.",
         gorsel: "abs-sema",
-      },
-      {
-        baslik: "ABS'li araçta doğru fren tekniği",
-        metin:
-          "ABS'li bir araçta acil frende yapılması gereken, fren pedalına sert ve kararlı biçimde basıp basılı tutmaktır; sistem kendi kendine hızlı aralıklarla basıncı ayarlayacağı için sürücünün pedala 'pompalama' yapmasına (basıp bırakıp basmasına) gerek yoktur, aksine bu ABS'nin etkinliğini azaltabilir. Fren sırasında pedaldan gelen titreşim hissi, ABS'nin normal çalıştığının işaretidir ve endişeye yer yoktur.",
-      },
-      {
-        baslik: "Fren arızası belirtileri ve önlemler",
-        metin:
-          "Şu belirtiler fren sisteminde bir sorun olduğuna işaret eder:\n1. Fren pedalının aşırı boşalması veya yumuşak/derin basması.\n2. Frene basınca metalik sürtünme veya gıcırtı sesi.\n3. Fren yapılırken aracın bir tarafa çekmesi.\n4. Gösterge panelinde fren veya ABS ikaz lambasının yanması.\nFren hidroliği eksikse veya sisteme hava girmişse frenler tutmayabilir; bu durumda araç kesinlikle kullanılmamalı, en yakın servise çektirilmelidir.",
+        egitmenNotu:
+          "Sınav tuzağına düşme: ABS'nin birincil amacı 'her zeminde durma mesafesini sıfırlamak' değil, tekerlek kilitlenmesini önleyip DİREKSİYON KONTROLÜNÜ korumaktır!",
       },
     ],
     anahtarNoktalar: [
-      "Ayak freni tüm tekerleklere, el freni genellikle arkaya etki eder.",
-      "Disk fren ısıyı daha hızlı dağıtır, kampana fren daha ekonomiktir.",
-      "ABS ani frende tekerlek kilitlenmesini/kaymasını önler.",
-      "ABS'li araçta pedal sert basılıp basılı tutulur, pompalanmaz.",
-      "Fren titremesi ABS çalışıyor demektir, normaldir.",
-      "Pedal boşalması, ses, çekme veya ikaz lambası fren arızasını gösterir.",
-      "Fren hidroliği eksik/havalıysa araç kesinlikle kullanılmamalıdır.",
+      "ABS tekerlek kilitlenmesini önler ve fren anında direksiyon hâkimiyetini korur; pedal pompalanmaz.",
+      "ESP virajlarda savrulmayı, ASR/TCS kalkışta patinajı önler.",
+      "Fren sisteminde hava varsa pedal yumuşak (süngerimsi) olur ve fren zayıflar.",
+      "Fren müşiri arızalanırsa frene basınca arka stop lambaları yanmaz.",
+      "Uzun yokuş inişlerinde vites boşa alınmaz; düşük viteste motor freni kullanılır.",
     ],
   },
   {
     id: "mt-elektrik-aku",
     dersId: "motor",
-    baslik: "Elektrik Sistemi ve Akü",
+    baslik: "Elektrik, Marş, Şarj Sistemi ve Akü Bakımı",
     ozet:
-      "Akünün görevi, şarj sistemi, akü bakımı, takviye yapma ve şarj ikaz lambasının anlamı.",
-    ikon: "battery-charging",
-    okumaSuresiDk: 8,
+      "12V akü yapısı, marş basma süresi (10-15 sn), alternatör, takviye sırası, kutup başı bakımı ve sigortalar.",
+    ikon: "flash",
+    okumaSuresiDk: 9,
     kapakGorsel: "gosterge-renkler",
     bolumler: [
       {
-        baslik: "Akünün görevi",
+        baslik: "Akü (Akümülatör), Alternatör ve Marş Sistemi",
         metin:
-          "Akü (batarya), aracın elektrik enerjisini kimyasal enerji olarak depolayan ve gerektiğinde elektrik enerjisine geri dönüştüren bir cihazdır. Marş anında, motoru döndürecek yüksek akımı sağlayan tek kaynak aküdür. Motor çalışırken elektrikli donanımların (far, radyo, klima) enerjisi büyük ölçüde alternatörden gelir, ancak akü hâlâ voltaj dengesini sağlamada ve ani yük artışlarında devrededir.",
+          "• Akü (12 Volt): Kimyasal enerjiyi elektrik enerjisine çevirerek depolar. Binek araç aküleri her biri 2 volt olan 6 HÜCREDEN (eleman) oluşur (6 × 2V = 12V). İçindeki sıvıya ELEKTROLİT (saf su + sülfürik asit) denir; seviyesi plakaların 1 CM üzerinde olmalıdır. Seviye azalırsa yalnızca SAF SU eklenir (asit veya çeşme suyu eklenmez!).\n• Marş Motoru: Aküden aldığı elektrikle motora ilk hareketi verir. Marşa basma süresi EN FAZLA 10–15 SANİYE olmalıdır! Motor çalışmazsa akü ve marş motorunun dinlenmesi için 15–30 saniye beklenip tekrar denenir. Çalışır durumdaki motora tekrar marş basılırsa marş dişlisi ve volan dişlisi zarar görür.\n• Alternatör (Şarj Dinamosu): Motor çalıştıktan sonra hareketini V kayışıyla motordan alarak aracın elektrik ihtiyacını karşılar ve aküyü şarj eder. Seyir hâlinde KIRMIZI AKÜ (ŞARJ) LAMBASI yanarsa alternatör aküyü şarj etmiyordur (V kayışı kopmuş/gevşemiş veya alternatör arızalıdır).",
+        sinavTuzagi:
+          "Akünün elektrolit seviyesi azaldığında ne eklenir? Cevap: Yalnızca SAF SU! Ve marşa en fazla 10-15 saniye basılır.",
       },
       {
-        baslik: "Şarj sistemi: alternatör",
+        baslik: "Kutup Başı Bakımı, Akü Takviyesi ve Sigortalar",
         metin:
-          "Alternatör, motor çalışırken kayış aracılığıyla döndürülen ve mekanik enerjiyi elektrik enerjisine çeviren bir jeneratördür. Alternatör, hem aküyü sürekli şarj eder hem de motor çalışırken araçtaki tüm elektrikli sistemlerin enerji ihtiyacını karşılar. Alternatör arızalanırsa araç bir süre akünün depoladığı enerjiyle çalışabilir ama akü hızla boşalır ve sonunda araç durur.",
-      },
-      {
-        baslik: "Akü bakımı",
-        metin:
-          "Akü kutup başları (terminaller) temiz, sıkı ve oksitlenmeden (beyaz/mavimsi tortu) arındırılmış olmalıdır; kirli terminaller elektrik akışını zayıflatır ve marş sorunlarına yol açar. Bakımlı (sıvı seviyesi görülebilen) akülerde sıvı seviyesi azaldıysa yalnızca saf su ilave edilmelidir, musluk suyu içindeki mineraller aküye zarar verebilir. Akü ömrü genellikle 3-5 yıl arasındadır; aşırı sıcak/soğuk ve düzensiz kullanım bu ömrü kısaltır.",
-      },
-      {
-        baslik: "Takviye (start) yapma sırası",
-        metin:
-          "Aküsü biten bir aracı takviye ile çalıştırırken doğru sıra hayati önemdedir:\n1. Önce iki aracın artı (+) uçları birbirine kablo ile bağlanır.\n2. Sonra dolu akünün eksi (–) ucu, boş akülü araçta motor bloğu üzerinde uygun bir metal noktaya (akünün eksi ucuna değil) bağlanır; bu kıvılcım riskini azaltır.\n3. Dolu akülü araç çalıştırılır, birkaç dakika beklenir.\n4. Boş akülü araç çalıştırılmaya çalışılır.\nKabloları sökme sırası bağlama sırasının tam tersidir: önce eksi (–), sonra artı (+) uç çıkarılır.",
-      },
-      {
-        baslik: "Şarj ikaz lambası",
-        metin:
-          "Gösterge panelindeki akü/şarj ikaz lambası (genellikle bir akü sembolü), motor çalışırken yanmaya devam ediyorsa şarj sisteminde bir arıza olduğunu gösterir; en yaygın nedenler alternatör arızası, kopmuş/gevşemiş alternatör kayışı veya bağlantı sorunudur. Bu lamba yanarken araç kısa süre kullanılabilir ama en kısa sürede kontrol ettirilmelidir; aksi hâlde akü tükenip araç yolda kalabilir.",
-        gorsel: "gosterge-renkler",
-      },
-      {
-        baslik: "Elektrik sistemindeki diğer bileşenler",
-        metin:
-          "Marş motoru, akünün sağladığı yüksek akımla krank milini döndürerek motoru ilk kez çalıştırır. Sigortalar, elektrik devrelerini kısa devre ve aşırı akıma karşı korur; bir sigorta attığında ilgili elektrikli donanım (örneğin sinyal veya radyo) çalışmaz hâle gelir ve sigortanın aynı amper değeriyle değiştirilmesi gerekir.",
+          "• Akü Kutup Başları: Sökülürken ÖNCE EKSİ (−) sonra ARTI (+) kutup sökülür; takılırken ÖNCE ARTI (+) sonra EKSİ (−) kutup takılır (anahtarın şasiye değip kısa devre yapmaması için). Oksitlenmiş (korozyonlu) kutup başları sıcak su veya sodalı/karbonatlı suyla temizlenip kurulandıktan sonra ince bir tabaka vazelin/gres sürülür.\n• Akü Takviyesi (Kablo ile): Kırmızı kablo her iki akünün ARTI (+) kutbuna, siyah kablo dolu akünün EKSİ (−) kutbundan boş aracın boyasız şasi/motor metal bloğuna bağlanır (akülerin voltajı aynı olmalıdır).\n• Sigortalar: Elektrik devresini aşırı akım ve kısa devre yangınından korur. Atan bir sigorta KESİNLİKLE daha yüksek amperli sigortayla veya tel sararak değiştirilmez — AYNI AMPER değerinde yeni sigorta takılır!\n• Kızdırma Bujisi (Spiral Lamba): Dizel araçlarda kontak açıldığında sarı spiral simge sönene kadar beklenip sonra marşa basılır.",
+        tablo: {
+          baslik: "Elektrik Sistemi Altın Kuralları",
+          kolonlar: ["İşlem", "Doğru Sıra / Değer"],
+          satirlar: [
+            ["Marşa basma süresi", "En fazla 10–15 saniye (çalışmazsa bekle)"],
+            ["Akü sökme sırası", "Önce EKSİ (−), sonra ARTI (+)"],
+            ["Akü takma sırası", "Önce ARTI (+), sonra EKSİ (−)"],
+            ["Atan sigorta değişimi", "Aynı amper değerinde yeni sigorta"],
+            ["Akü sıvı eksilmesi", "Plakaların 1 cm üstüne kadar SAF SU"],
+          ],
+        },
+        egitmenNotu:
+          "Kutup başı kuralını unutma: Sökerken önce EKSİ (Eksi gider), takarken önce ARTI (Artı gelir)!",
       },
     ],
     anahtarNoktalar: [
-      "Akü elektrik enerjisini depolar, marş anında yüksek akım sağlar.",
-      "Alternatör motor çalışırken aküyü şarj eder ve sistemleri besler.",
-      "Akü terminalleri temiz ve sıkı tutulmalı, gerekirse saf su ilave edilmelidir.",
-      "Takviyede önce artı (+) uçlar, sonra eksi (–) uç bağlanır.",
-      "Kabloları sökerken önce eksi (–), sonra artı (+) çıkarılır.",
-      "Şarj ikaz lambası sürekli yanıyorsa şarj sistemi arızalıdır.",
-      "Sigortalar devreleri korur, atan sigorta aynı amperle değiştirilir.",
+      "Otomobil aküsü 12V (6 hücre × 2V); sıvı eksilirse yalnızca saf su eklenir.",
+      "Marşa en fazla 10–15 saniye basılır; çalışan motora marş yapılmaz.",
+      "Alternatör motor çalışırken elektrik üretir ve aküyü şarj eder.",
+      "Akü sökülürken önce (−), takılırken önce (+) kutup başı bağlanır.",
+      "Atan sigorta daima aynı amper değerinde yeni sigorta ile değiştirilir.",
     ],
   },
   {
     id: "mt-lastik-bakim",
     dersId: "motor",
-    baslik: "Lastikler ve Araç Bakımı",
+    baslik: "Lastikler, Rot-Balans ve Periyodik Bakım",
     ozet:
-      "Lastik basıncı, diş derinliği, kış lastiği/zincir kullanımı ve periyodik bakımın önemi.",
-    ikon: "ellipse",
+      "1.6 mm yasal diş derinliği, düşük/yüksek basınç aşınması, lastik ebatı ve DOT kodu, kış lastiği (+7°C) ve bakım.",
+    ikon: "disc",
     okumaSuresiDk: 9,
     kapakGorsel: "lastik-basinc",
     bolumler: [
       {
-        baslik: "Lastik basıncının önemi",
+        baslik: "Lastik Basıncı, Diş Derinliği ve Aşınma Belirtileri",
         metin:
-          "Doğru lastik basıncı; yol tutuşu, fren performansı, yakıt tasarrufu ve lastik ömrü için son derece önemlidir. Üreticinin önerdiği basınç değeri genellikle sürücü kapı kenarındaki etikette veya kullanım kılavuzunda belirtilir. Düşük basınçlı lastik yol ile daha fazla temas alanı oluşturduğundan sürtünme artar; bu durum yakıt tüketimini yükseltir, lastiği aşırı ısıtır ve kenarlarından hızla aşındırır. Aşırı şişirilmiş lastik ise yolla teması azaltarak fren mesafesini uzatabilir ve konforu düşürür.",
+          "Lastikler aracın yolla temas eden tek parçasıdır ve fren mesafesi ile yol tutuşunu doğrudan belirler:\n\n• Yasal Asgari Diş Derinliği: Binek araçlarda 1.6 MM'dir (güvenli ıslak zemin tutuşu için 3 mm altında değişim önerilir). Aşınmış lastik yağmurda 'su yastıklaması (aquaplaning)' yaparak direksiyon ve fren kontrolünü kaybettirir.\n• Lastik Basıncı Ne Zaman Ölçülür? Lastikler SOĞUKKEN ölçülür (sıcak lastikte hava genleştiği için basınç yüksek görünür).\n• Düşük Basınç (Havası Az): Lastik KENARLARINDAN (omuzlardan) aşınır, yakıt tüketimi artar, lastik aşırı ısınır ve direksiyon ağırlaşır.\n• Yüksek Basınç (Havası Fazla): Lastik ORTA KISMINDAN aşınır, yola temas yüzeyi küçüldüğü için fren mesafesi uzar ve süspansiyon sarsıntıyı daha çok iletir.",
+        gorsel: "lastik-basinc",
+        sinavTuzagi:
+          "MEB sorusu: 'Lastik havası normalden FAZLA ise lastik nereden aşınır?' Cevap: ORTADAN! 'Normalden AZ ise?' Cevap: KENARLARDAN (dış omuzlardan)!",
       },
       {
-        baslik: "Lastik diş derinliği ve aşınma",
+        baslik: "Lastik Ebatı Okuma, DOT Tarihi, Rot-Balans ve Kış Lastiği",
         metin:
-          "Lastik diş derinliği, özellikle yağışlı havada suyu tahliye ederek yola tutunmayı sağlayan yapıdır. Yasal minimum diş derinliğinin altına inen (aşınmış) lastikler, ıslak zeminde su tahliyesini yeterince yapamaz; bu durum 'akvaplanning' (su üstünde kayma) riskini artırır ve fren mesafesini önemli ölçüde uzatır. Lastik yanaklarında çatlama, şişkinlik veya düzensiz aşınma görülmesi de değişim gerektiren işaretlerdir.",
+          "• Lastik Ebatı (Örnek: 205 / 55 R 16): 205 = taban genişliği (mm), 55 = yanak yüksekliğinin tabana yüzdesi, R = radyal yapı, 16 = jant çapı (inç).\n• DOT Üretim Tarihi: Yanakta bulunan 4 haneli koddur (örneğin '2423' → 2023 yılının 24. haftası). Dişi bitmese bile 5–6 yaşını aşan lastiklerin kauçuğu sertleştiği için tutuşu düşer.\n• Balans Ayarı Bozuksa: Belirli hızlarda (genellikle 80–100 km/s) DİREKSİYONDA TİTREŞİM oluşur.\n• Rot (Ön Düzen) Ayarı Bozuksa: Araç düz yolda sağa veya sola ÇEKER ve lastikler tek taraflı düzensiz aşınır.\n• Kış Lastiği ve Zincir: Hava sıcaklığı +7°C'nin altına düştüğünde yaz lastiği sertleşir; kış lastiği (M+S ve kar tanesi/3PMSF işareti) çok daha iyi tutunma sağlar. Kar zinciri YALNIZCA karlı/buzlu zeminde ve aracın ÇEKİŞ YAPAN TEKERLEKLERİNE takılır (kuru asfaltta takılmaz).",
+        egitmenNotu:
+          "Lastik değiştirme (stepne) sırası: Düz zemine çek → El freni çek + takoz koy → Bijonları araç yerdeyken hafifçe gevşet → Krikoyla kaldır → Lastiği değiştir → İndirip bijonları çapraz sırayla sık!",
       },
       {
-        baslik: "Lastik rotasyonu ve balans",
+        baslik: "Periyodik Bakım ve Günlük / Haftalık Kontroller",
         metin:
-          "Lastikler zamanla eşit aşınmaz; ön ve arka tekerlekler farklı yük ve yönlendirme kuvvetlerine tabidir. Periyodik lastik rotasyonu (yer değiştirme) aşınmayı dengeler ve lastik ömrünü uzatır. Balans ayarı bozulmuş bir lastik, direksiyon titremesine ve düzensiz aşınmaya yol açar; rot ayarı bozuk bir araç ise düz gitmez ve lastikleri anormal şekilde aşındırır.",
-      },
-      {
-        baslik: "Kış lastiği ve zincir kullanımı",
-        metin:
-          "Kış lastikleri, düşük sıcaklıklarda yaz lastiklerine göre daha yumuşak kalan kauçuk bileşimi ve daha derin/yoğun diş desenleri sayesinde kar, buz ve soğuk zeminde çok daha iyi yol tutuşu sağlar. Bazı il ve karayollarında belirli tarihler arasında (genellikle kış aylarında) kış lastiği kullanımı zorunlu tutulabilir. Kar zinciri, çekiş tekerleklerine takılan ve derin kar/buzda ekstra tutunma sağlayan bir donanımdır; zincir yalnızca gerektiğinde takılmalı, kuru asfaltta kullanılmamalıdır çünkü hem zincire hem yola zarar verir.",
-      },
-      {
-        baslik: "Periyodik bakımın kapsamı",
-        metin:
-          "Düzenli periyodik bakım kapsamında değiştirilmesi/kontrol edilmesi gereken başlıca kalemler:\n1. Motor yağı ve yağ filtresi\n2. Hava ve yakıt filtreleri\n3. Fren balataları ve fren hidroliği\n4. Triger/kayış-zincir sistemi\n5. Buji ve ateşleme sistemi\n6. Lastik basıncı ve diş derinliği\n7. Akü durumu ve şarj sistemi\nBu bakımların üreticinin belirttiği aralıklarla yapılması, hem güvenliği hem de aracın ekonomik ömrünü doğrudan artırır.",
-      },
-      {
-        baslik: "Bakımsızlığın sonuçları",
-        metin:
-          "İhmal edilen periyodik bakım, beklenmedik arızalara (yolda kalma), artan yakıt tüketimine, düşük ikinci el değerine ve en önemlisi ciddi güvenlik risklerine yol açar. Örneğin aşınmış fren balatası fren mesafesini uzatır, eskimiş triger kayışı koparsa motor ağır hasar görebilir. Bu nedenle bakım takibi bir lüks değil, temel güvenlik gereğidir.",
+          "Her sürüş öncesinde (günlük): lastik gözle kontrolü, far-stop-sinyal lambaları, cam/ayna temizliği ve aracın altında yağ/su sızıntısı olup olmadığı kontrol edilir. Periyodik bakımda motor yağı, yağ-hava-polen-yakıt filtreleri, fren balata ve hidroliği, triger kayışı/zinciri, bujiler ve soğutma suyu üretici kilometre/yıl aralığına göre yenilenir.",
       },
     ],
     anahtarNoktalar: [
-      "Doğru lastik basıncı yol tutuşunu, yakıt tasarrufunu ve lastik ömrünü artırır.",
-      "Aşınmış lastik ıslak zeminde fren mesafesini ciddi şekilde uzatır.",
-      "Lastik rotasyonu aşınmayı dengeler, balans/rot ayarı direksiyon sağlığı için önemlidir.",
-      "Kış lastiği soğuk/kar/buzda çok daha iyi tutunma sağlar.",
-      "Kar zinciri sadece kar/buzda takılır, kuru asfaltta kullanılmaz.",
-      "Periyodik bakım yağ, filtre, fren, triger ve lastikleri kapsar.",
-      "Bakım ihmali beklenmedik arıza ve ciddi güvenlik riski oluşturur.",
+      "Yasal asgari lastik diş derinliği 1.6 mm'dir; basınç lastikler soğukken ölçülür.",
+      "Düşük basınç kenarlardan aşındırır ve yakıtı artırır; yüksek basınç ortadan aşındırır.",
+      "Balans bozuksa direksiyon titrer; rot ayarı bozuksa araç sağa/sola çeker.",
+      "Kış lastiği +7°C altında kullanılır; zincir sadece kar/buzda çekiş tekerlerine takılır.",
+      "Stepne değişiminde bijonlar kriko kaldırmadan önce gevşetilir, indirince çapraz sıkılır.",
     ],
   },
   {
     id: "mt-gosterge-guvenlik",
     dersId: "motor",
-    baslik: "Gösterge Paneli ve Güvenlik Donanımları",
+    baslik: "Gösterge Paneli İkazları ve Güvenlik Donanımları",
     ozet:
-      "İkaz lambalarının renk anlamı, önemli gösterge sembolleri ve hava yastığı, kemer gibi güvenlik sistemleri.",
+      "Kırmızı-sarı-yeşil/mavi gösterge renk mantığı, derhal durdurulması gereken 3 ikaz, aktif ve pasif güvenlik.",
     ikon: "speedometer-outline",
-    okumaSuresiDk: 10,
+    okumaSuresiDk: 8,
     kapakGorsel: "gosterge-renkler",
     bolumler: [
       {
-        baslik: "İkaz lambalarının renk kodlaması",
+        baslik: "Gösterge Paneli Renk Kodlaması ve Derhal Durma İkazları",
         metin:
-          "Gösterge panelindeki ikaz lambaları evrensel bir renk mantığıyla tasarlanır:\n1. Kırmızı: Acil ve tehlikeli durum; genellikle aracın hemen durdurulup kontrol edilmesi gerekir (yağ basıncı, hararet, fren sistemi, akü/şarj gibi).\n2. Sarı/turuncu: Uyarı niteliğindedir; hemen durmayı gerektirmez ama en kısa sürede kontrol/servise gidilmelidir (motor arıza, lastik basıncı, ABS uyarısı gibi).\n3. Yeşil/mavi: Bir sistemin aktif/çalışır durumda olduğunu bildirir (sinyal, uzun far, vites göstergesi gibi); tehlike anlamı taşımaz.",
+          "Gösterge panelindeki ikaz ışıkları evrensel renk diliyle sürücüyü uyarır:\n• KIRMIZI (Acil Tehlike): Sürüş güvenliği veya motor sağlığı ciddi risk altındadır; araç derhal güvenli yere çekilip durdurulmalıdır.\n• SARI / TURUNCU (Uyarı / Kontrol): Acil durma gerektirmez ancak en kısa sürede arıza giderilmeli veya servise başvurulmalıdır (motor arıza, ABS, lastik basıncı TPMS, düşük yakıt, kızdırma bujisi).\n• YEŞİL / MAVİ (Bilgi / Aktif Sistem): Bir donanımın açık olduğunu bildirir; arıza değildir (kısa far = yeşil, uzun far = mavi, sinyal = yeşil).\n\nSürüş Sırasında Yandığında Motorun DERHAL Durdurulması Gereken 3 Kritik Kırmızı Lamba (MEB Klasik Sorusu!):\n1. YAĞ BASINCI LAMBASI (Yağdanlık)\n2. HARARET LAMBASI (Termometre / Motor Sıcaklığı)\n3. ŞARJ / AKÜ LAMBASI (Akü Sembolü)\n*(Ayrıca Kırmızı Fren Sistemi ikazı yandığında da fren hidroliği veya el freni acilen kontrol edilir.)*",
         gorsel: "gosterge-renkler",
+        sinavTuzagi:
+          "MEB sorusu: 'Seyir hâlinde aşağıdakilerden hangisi yanarsa araç derhal durdurulup kontak kapatılır?' Şıklarda YAĞ, HARARET veya AKÜ (ŞARJ) lambasını ara — yakıt lambası veya ABS değil!",
       },
       {
-        baslik: "Kritik kırmızı ikaz lambaları",
+        baslik: "Aktif ve Pasif Güvenlik Sistemlerinin Farkı",
         metin:
-          "Yağ basıncı (yağdanlık sembolü): Yağlama sisteminde basınç düşüklüğü; motor derhal durdurulmalıdır.\nHararet (termometre sembolü): Motor aşırı ısınmış; araç güvenli yere çekilip motor durdurulmalıdır.\nFren sistemi (ünlem işaretli daire): Fren hidroliği düşük veya el freni çekili; kontrol edilmelidir.\nAkü/şarj (akü sembolü): Şarj sisteminde arıza; en kısa sürede kontrol gerekir.\nBu lambalardan biri sürüş sırasında yanarsa panik yapmadan, güvenli bir şekilde kenara çekilip durum değerlendirilmelidir.",
-      },
-      {
-        baslik: "Sık görülen sarı/turuncu ikazlar",
-        metin:
-          "Motor arıza (check engine, motor şekli): Motor yönetim sisteminde bir sorun tespit edildiğini gösterir; araç genellikle sürülebilir ama en kısa sürede servise gidilmelidir.\nABS ikazı: ABS sisteminde bir arıza var; normal fren çalışır ama ABS devre dışı olabilir.\nLastik basıncı (TPMS): Bir veya daha fazla lastiğin basıncı önerilenden düşük; en kısa sürede kontrol edilmelidir.\nEl freni/fren aşınma ikazı: Fren balatalarının aşınma sınırına yaklaştığını gösterebilir.",
-      },
-      {
-        baslik: "Gösterge panelindeki diğer bilgiler",
-        metin:
-          "Hız göstergesi (km/s), devir göstergesi (RPM, dakikadaki motor devri), yakıt seviye göstergesi ve kilometre sayacı sürüş sırasında sürekli takip edilmesi gereken temel göstergelerdir. Devir göstergesindeki kırmızı bölge (redline), motorun güvenli çalışma sınırının üst noktasını gösterir; bu bölgede uzun süre çalıştırmak motor ömrünü kısaltır.",
-      },
-      {
-        baslik: "Pasif güvenlik donanımları",
-        metin:
-          "Pasif güvenlik donanımları, kaza gerçekleştiğinde etkiye giren ve yaralanmayı azaltmayı hedefleyen sistemlerdir: emniyet kemeri, hava yastığı (airbag), baş desteği, gövde kafesinin darbe emici yapısı ve çocuk koltuğu bağlantı noktaları (ISOFIX) bu gruba girer. Hava yastığı, çarpma sensörleri tarafından tetiklenir ve saniyenin çok küçük bir bölümünde şişerek sürücü/yolcunun sert yüzeylere çarpmasını yumuşatır; ancak hava yastığı yalnızca emniyet kemeri takılıyken tam koruma sağlar, kemersiz bir yolcuda hava yastığı yeterli koruma sağlamaz ve hatta yaralanmaya yol açabilir.",
-        gorsel: "emniyet-kemeri",
-      },
-      {
-        baslik: "Aktif güvenlik donanımları",
-        metin:
-          "Aktif güvenlik donanımları, kazayı önlemeye yönelik sistemlerdir: ABS (kilitlenmeyi önleyici fren), ESP/ESC (elektronik stabilite kontrolü, savrulmayı önler), TCS (çekiş kontrolü, tekerlek patinajını önler) ve modern araçlardaki şerit takip/çarpışma uyarı sistemleri bu gruba girer. Bu sistemler sürücünün kontrolünü tamamen elinden almaz, kritik anlarda destek sağlayarak kaza riskini azaltır.",
+          "• Aktif Güvenlik Sistemleri (KAZAYI ÖNLEMEYE YÖNELİK): Kaza olmadan önce sürücüye yardımcı olarak kontrol kaybını engellerler. Örnekler: ABS (kilitlenmeyi önleyen fren), ESP/ESC (savrulma önleyici), ASR/TCS (patinaj önleyici), şerit takip sistemi, kör nokta uyarısı, adaptif farlar ve iyi yol tutan lastikler.\n• Pasif Güvenlik Sistemleri (KAZA ANINDA YARALANMAYI AZALTMAYA YÖNELİK): Kaza gerçekleştiğinde devreye girerler. Örnekler: Emniyet kemeri, hava yastığı (airbag), baş desteği (kafalık), darbe emici şasi/kaporta kafesi, lamine ön cam ve çocuk koltuğu (ISOFIX).",
+        tablo: {
+          baslik: "Aktif vs Pasif Güvenlik Donanımları",
+          kolonlar: ["Aktif (Kazayı Önler)", "Pasif (Kaza Anında Korur)"],
+          satirlar: [
+            ["ABS (Fren kilitlenme önleyici)", "Emniyet kemeri (ön ve arka)"],
+            ["ESP / ESC (Savrulma kontrolü)", "Hava yastığı (Airbag)"],
+            ["ASR / TCS (Çekiş kontrolü)", "Baş desteği (Kafalık)"],
+            ["Şerit takip & Acil fren desteği", "Darbe emici gövde & ISOFIX koltuk"],
+          ],
+        },
+        egitmenNotu:
+          "Devir göstergesindeki (RPM) kırmızı bölge (redline) motorun tehlikeli aşırı devir sınırıdır; motoru o bölgede zorlamak hem yakıtı katlar hem de motor ömrünü kısaltır.",
       },
     ],
     anahtarNoktalar: [
-      "Kırmızı ikaz = acil, aracı güvenli yere çekip durdur.",
-      "Sarı/turuncu ikaz = en kısa sürede kontrol/servise git.",
-      "Yeşil/mavi ikaz sadece bir sistemin aktif olduğunu bildirir.",
-      "Yağ basıncı lambası yanınca motor derhal durdurulmalıdır.",
-      "Hava yastığı, emniyet kemeri takılıyken tam koruma sağlar.",
-      "ABS/ESP/TCS gibi aktif sistemler kazayı önlemeye yardımcı olur.",
-      "Devir göstergesindeki kırmızı bölgede uzun çalışmak motor ömrünü kısaltır.",
+      "Kırmızı ikaz = acil durdur · Sarı ikaz = servise git · Yeşil/Mavi = sistem aktif (bilgi).",
+      "Seyirde yanarsa motoru derhal durdur: Yağ basıncı, Hararet ve Şarj (Akü) lambaları.",
+      "Kısa far göstergesi YEŞİL, uzun far göstergesi MAVİ yanar.",
+      "Aktif güvenlik (ABS, ESP, TCS) kazayı önler; pasif güvenlik (kemer, airbag, başlık) kaza anında korur.",
+      "Hava yastığı yalnızca emniyet kemeri takılıyken tam koruma sağlar.",
     ],
   },
 ];

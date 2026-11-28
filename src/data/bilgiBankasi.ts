@@ -100,35 +100,56 @@ export const EHLIYET_SINIFLARI: EhliyetSinifi[] = [
   },
 ];
 
-/** Bilgilendirme tablosu — işaretler ve resmi yönetmelik esas alınmalıdır. * değişkenlik gösterir. */
+/** Güncel KTK azami hız sınırları özeti — * YİD otoyollarında otomobil 140 km/s, okul/hastane önü 30 km/s. */
 export const HIZ_SINIRLARI = [
   {
     arac: "Otomobil (B)",
     yerlesim: "50",
     ciftYon: "90",
     bolunmus: "110",
-    otoyol: "130",
+    otoyol: "130 / 140*",
   },
   {
-    arac: "Motosiklet",
+    arac: "Motosiklet (L3)",
     yerlesim: "50",
     ciftYon: "80",
     bolunmus: "90",
     otoyol: "100",
   },
   {
-    arac: "Otobüs",
+    arac: "Minibüs / Otobüs",
     yerlesim: "50",
     ciftYon: "80",
-    bolunmus: "90–100*",
-    otoyol: "100*",
+    bolunmus: "90",
+    otoyol: "100",
   },
   {
-    arac: "Kamyon",
+    arac: "Kamyonet / Panelvan",
+    yerlesim: "50",
+    ciftYon: "80–85*",
+    bolunmus: "85–100*",
+    otoyol: "95–110*",
+  },
+  {
+    arac: "Kamyon / Çekici",
     yerlesim: "50",
     ciftYon: "80",
-    bolunmus: "90*",
-    otoyol: "90–100*",
+    bolunmus: "85",
+    otoyol: "90",
+  },
+  {
+    arac: "Tehlikeli Madde",
+    yerlesim: "30",
+    ciftYon: "50",
+    bolunmus: "60",
+    otoyol: "70",
+  },
+  {
+    arac: "Traktör (LTT)",
+    yerlesim: "20",
+    ciftYon: "30",
+    bolunmus: "40",
+    otoyol: "Giremez",
   },
 ] as const;
 

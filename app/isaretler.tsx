@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { FlatList, Pressable, ScrollView, Text, TextInput, View } from "react-native";
-import { Screen, ScreenHeader } from "@/components/ui";
+import { useRouter } from "expo-router";
+import { Button, Screen, ScreenHeader } from "@/components/ui";
 import { IsaretGorseli } from "@/components/IsaretGorseli";
 import { useTheme } from "@/theme";
 import { ISARET_KATEGORILERI, TRAFIK_ISARETLERI } from "@/data/isaretler";
@@ -9,6 +10,7 @@ import type { IsaretKategori, TrafikIsareti } from "@/types";
 
 export default function IsaretlerScreen() {
   const { colors, fontSize, fontFamily, spacing, radius } = useTheme();
+  const router = useRouter();
   const [aktif, setAktif] = useState<IsaretKategori | "hepsi">("hepsi");
   const [arama, setArama] = useState("");
 
@@ -84,6 +86,15 @@ export default function IsaretlerScreen() {
         <ScreenHeader
           title="Trafik İşaretleri"
           subtitle={`${TRAFIK_ISARETLERI.length} levha · sınav önceliğine göre sıralı`}
+          right={
+            <Button
+              label="Av Oyunu"
+              icon="game-controller"
+              size="sm"
+              fullWidth={false}
+              onPress={() => router.push("/levha-avi")}
+            />
+          }
         />
         <TextInput
           value={arama}

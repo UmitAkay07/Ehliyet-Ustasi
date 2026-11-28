@@ -1,0 +1,84 @@
+// Soru havuzu kalite ve bütünlük testleri.  Çalıştır: node --test scripts/test-sorular.mjs
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+
+const SORU_DIZINI = new URL("../src/data/sorular/", import.meta.url);
+const KONU_DIZINI = new URL("../src/data/konular/", import.meta.url);
+
+function gecerliKonuIdleri() {
+  const set = new Set();
+  for (const d of readdirSync(KONU_DIZINI)) {
+    if (!d.endsWith(".ts") || d === "index.ts") continue;
+    const metin = readFileSync(new URL(d, KONU_DIZINI), "utf8");
+    for (const m of metin.matchAll(/id:\s*"([^"]+)"/g)) set.add(m[1]);
+  }
+  return set;
+}
+
+function tumSorulariOku() {
+  const liste = [];
+  const re =
+    /id:\s*"([^"]+)"[\s\S]*?dersId:\s*"(trafik|ilkyardim|motor|adab)"[\s\S]*?konuId:\s*"([^"]+)"[\s\S]*?metin:\s*\n?\s*"((?:[^"\\]|\\.)*)"[\s\S]*?secenekler:\s*\[([\s\S]*?)\][\s\S]*?dogruIndex:\s*(\d)[\s\S]*?aciklama:\s*\n?\s*"((?:[^"\\]|\\.)*)"[\s\S]*?zorluk:\s*"(kolay|orta|zor)"/g;
+  for (const dosya of readdirSync(SORU_DIZINI)) {
+    if (!dosya.endsWith(".ts") || dosya === "index.ts") continue;
+    const metin = readFileSync(new URL(dosya, SORU_DIZINI), "utf8");
+    for (const m of metin.matchAll(re)) {
+      const secenekler = [...m[5].matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((x) => x[1]);
+      liste.push({
+        dosya,
+        id: m[1],
+        dersId: m[2],
+        konuId: m[3],
+        metin: m[4],
+        secenekler,
+        dogruIndex: Number(m[6]),
+        aciklama: m[7],
+        zorluk: m[8],
+      });
+    }
+  }
+  return liste;
+}
+
+const sorular = tumSorulariOku();
+const konular = gecerliKonuIdleri();
+
+test("tüm soru havuzu 680 sorudan oluşur ve kimlikler benzersizdir", () => {
+  assert.ok(sorular.length >= 680, `beklenenden az soru: ${sorular.length}`);
+  const gorulen = new Set();
+  const ciftler = [];
+  for (const s of sorular) {
+    if (gorulen.has(s.id)) ciftler.push(s.id);
+    gorulen.add(s.id);
+  }
+  assert.deepEqual(ciftler, [], `çift soru kimliği: ${ciftler.join(", ")}`);
+});
+
+test("her sorunun geçerli konuId, 4 şık, geçerli dogruIndex ve dolu açıklaması vardır", () => {
+  for (const s of sorular) {
+    assert.ok(konular.has(s.konuId), `${s.id}: geçersiz konuId (${s.konuId})`);
+    assert.equal(s.secenekler.length, 4, `${s.id}: 4 şık olmalı (${s.secenekler.length})`);
+    for (const sik of s.secenekler) assert.ok(sik.trim().length >= 1, `${s.id}: boş şık`);
+    assert.ok(s.dogruIndex >= 0 && s.dogruIndex < 4, `${s.id}: geçersiz dogruIndex (${s.dogruIndex})`);
+    assert.ok(s.aciklama.trim().length >= 15, `${s.id}: açıklama çok kısa`);
+  }
+});
+
+test("zayıf/saçma çeldirici ve bilinen yazım/bilgi hatası kalıpları havuzda yer almaz", () => {
+  const yasak =
+    /teşekkür edilir|sigara yakmak|sosyal medyada paylaş|utanmaması için|deriye dönük|uzun huzreli|kemersi yolcu|BÇKS|fark etmez|hiçbir şey olmaz|hiçbir zararı yok|hiçbir sakıncası yok|hiçbir etkisi yok/i;
+  const yakalanan = [];
+  for (const s of sorular) {
+    const birlesik = [s.metin, ...s.secenekler, s.aciklama].join(" | ");
+    if (yasak.test(birlesik)) yakalanan.push(s.id);
+  }
+  assert.deepEqual(yakalanan, [], `zayıf/hatalı kalıp bulundu: ${yakalanan.join(", ")}`);
+});
+
+test("havuzda MEB formatında öncüllü (I-II-III) ve zor sorular yeterli düzeydedir", () => {
+  const oncul = sorular.filter((s) => /I\.\s/.test(s.metin) && /II\.\s/.test(s.metin));
+  const zor = sorular.filter((s) => s.zorluk === "zor");
+  assert.ok(oncul.length >= 15, `en az 15 öncüllü soru olmalı (${oncul.length})`);
+  assert.ok(zor.length >= 50, `en az 50 zor soru olmalı (${zor.length})`);
+});

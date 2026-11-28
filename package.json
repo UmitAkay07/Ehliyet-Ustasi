@@ -17,7 +17,6 @@
     "isaretler:build": "node scripts/build-full-isaret-catalog.js",
     "isaretler:download": "node scripts/download-all-isaretler.js",
     "isaretler:sorular": "node scripts/generate-isaret-sorulari.mjs",
-    "images:optimize": "node scripts/optimize-lesson-images.mjs",
     "icon:fix": "node scripts/fix-icon-corners.mjs",
     "postinstall": "node scripts/patch-expo-speech.js",
     "test:sahne": "node --test scripts/test-sahne.mjs",

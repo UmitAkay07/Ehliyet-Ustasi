@@ -1,37 +1,28 @@
-Ehliyet sınav soruları, e-sınav formatında deneme sınavı ve 2D direksiyon dersleri tek uygulamada! Ehliyet Ustası ile B sınıfı ehliyet sınavını 2026 formatında çalış, ilk seferde geç.
+Animasyonlu ehliyet sınav soruları, çizgi film eğitmenli konu anlatımları, e-sınav formatında deneme sınavları ve 2D direksiyon simülasyonu tek uygulamada! Ehliyet Ustası ile 2026 e-sınavına sıfır reklam, sıfır üyelik ve tamamen çevrimdışı hazırlan, ilk seferde geç.
 
-Sıkıcı, kalın kitapları bir kenara bırak! Sürücü kursuna gitmeden önce ya da sınav gecesi, ihtiyacın olan her şey cebinde. Ehliyet Ustası sadece yazılı e-sınava değil, en çok korkulan direksiyon sınavına da hazırlar.
+Sıkıcı, kalın kitapları bir kenara bırak! Sürücü kursuna gitmeden önce ya da sınav gecesi, ihtiyacın olan her şey cebinde. Ehliyet Ustası sadece yazılı e-sınava değil, en çok heyecan yaratan direksiyon sınavına da hazırlar.
 
 🚀 ÖNE ÇIKAN ÖZELLİKLER
 
-📝 Ehliyet Soruları ve Deneme Sınavı
-595 ehliyet sınav sorusunu konulara göre çöz, her sorunun açıklamasını oku. "Sınav Provası" ile gerçek e-sınav formatında deneme sınavına gir: 50 soru, 45 dakika, 70 puan geçme barajı. Soru dağılımı sınavdaki gibidir: Trafik 23, İlk Yardım 12, Motor 9, Trafik Adabı 6.
+🎬 40 Animasyonlu MEB Tarzı Soru & 680 Soruluk Güncel Havuz
+Gerçek trafik senaryolarını 2D animasyonlarla izle, 0.5x yavaş modla incele ve doğru kararı ver! 680 kaliteli MEB seviyesi soruyu ders ve konulara göre çöz, her sorunun detaylı açıklamasını oku. "Sınav Provası" ile gerçek e-sınav formatında deneme sınavına gir: 50 soru, 45 dakika, 70 puan geçme barajı (Trafik 23, İlk Yardım 12, Motor 9, Trafik Adabı 6).
 
-🚗 2D Direksiyon Sınavı Animasyonları
-Paralel park, L (dik) park, rampada kalkış, U dönüşü, ani fren, sinyal-ayna-şerit değiştirme ve geri manevra dahil 9 direksiyon dersini kuşbakışı 2D animasyonlarla adım adım izle. "Tam Sınav Simülasyonu" ile sınav güzergâhını baştan sona dene, sınav heyecanını yen.
+🎓 Çizgi Film Eğitmenli 32 Konu & 16 İnteraktif Animasyon
+Trafik (Usta Kemal), İlk Yardım (Dr. Elif), Motor (Usta Ali) ve Trafik Adabı (Deniz) eğitmenleriyle güncel MEB müfredatına birebir uygun 32 benzersiz konu! 4 zamanlı motor pistonu, trafik polisi el-kol hareketleri, ABS frenleme, TYD 30:2 ve Heimlich gibi 16 interaktif animasyon, hızlı başvuru tabloları, MEB sınav tuzakları ve "Dinle" sesli anlatım özelliği bir arada.
 
-📘 Görsel Konu Anlatımları
-Trafik ve Çevre Bilgisi, İlk Yardım, Motor (Araç Tekniği) ve Trafik Adabı için 32 konu: nokta atışı özetler, akılda kalıcı görseller ve interaktif animasyonlar. "Dinle" özelliğiyle konuları sesli dinleyebilirsin.
+🚗 2D Direksiyon Sınavı Animasyonları ve Ses Efektli Simülasyon
+Paralel park, L (dik) park, rampada kalkış, U dönüşü, ani fren, sinyal-ayna-şerit değiştirme ve geri manevra dahil 9 direksiyon dersini kuşbakışı 2D animasyonlarla adım adım izle. "Tam Sınav Simülasyonu" ile sınav güzergâhını baştan sona deneyimle.
 
-🚦 Trafik İşaretleri (Levhalar)
-300'den fazla trafik levhasını anlamlarıyla incele, görsel levha sorularıyla ezberini pekiştir.
+🧠 Akıllı Hata Defteri, Aralıklı Tekrar ve Günlük Plan
+Yanlış yaptığın sorular otomatik olarak Hata Defteri'ne ve bilimsel aralıklı tekrar (Leitner) takvimine eklenir. Sınav tarihine göre günlük çalışma planı, hatırlatma bildirimleri ve Android ana ekran widget'ı ile ritmini koru.
 
-❌ Akıllı Hata Defteri
-Yanlış yaptığın sorular otomatik olarak Hata Defteri'ne kaydedilir. Sınavdan önce sadece eksiklerine odaklan.
+🚦 322 Trafik İşareti (Levhalar), Hızlı Arama ve Favoriler
+322 trafik levhasını görselleri ve anlamlarıyla incele; konu, soru, levha ve trafik cezaları arasında anında Türkçe arama yap, zorlandığın soruları favorilere ekle.
 
-🎯 Günün Sorusu ve Sınav Geri Sayımı
-Sınav tarihini gir, kalan günü ana ekrandan takip et. Günün Sorusu ve hatırlatmalarla her gün çalış, ilerlemeni istatistiklerle gör.
+🏆 Başarılar, Rozetler ve Çevrimdışı Karanlık/Açık Tema
+İnternetsiz çalışır, kayıt veya üyelik gerektirmez, tamamen ücretsizdir. Karanlık ve açık tema seçenekleriyle göz yormadan çalış.
 
-💸 Trafik Cezaları
-Trafik cezaları listesi her an elinin altında.
-
-📴 Çevrimdışı, Kayıtsız, Ücretsiz
-İnternetsiz çalışır, üyelik gerektirmez. Göz yormayan karanlık tema (Dark Mode) ile saatlerce rahatça çalışabilirsin.
-
-Neden Ehliyet Ustası?
-Klasik ehliyet soru uygulamalarından farklı olarak sadece test çözmezsin: direksiyon sınavı manevralarını da görerek öğrenirsin. Ehliyet sınavını şansa bırakma, hemen indir ve direksiyonun başına özgüvenle geç!
-
-Ehliyet sınavı hazırlık, e-sınav soruları, ehliyet deneme sınavı, direksiyon sınavı, direksiyon dersi, paralel park, L park, rampa kalkışı, trafik işaretleri, trafik kuralları, ilk yardım, motor bilgisi ve trafik adabı konularında kendini test et.
+Ehliyet sınavı hazırlık, animasyonlu ehliyet soruları, 2026 e-sınav deneme sınavı, direksiyon sınavı simülasyonu, paralel park, L park, trafik işaretleri, ilk yardım, motor bilgisi ve trafik adabı için eksiksiz rehber.
 
 ⚠️ ÖNEMLİ YASAL UYARI VE SORUMLULUK REDDİ BEYANI ⚠️
 - Ehliyet Ustası uygulaması, herhangi bir devlet kurumunu (T.C. Millî Eğitim Bakanlığı, Karayolları Genel Müdürlüğü, Emniyet Genel Müdürlüğü vb.) temsil etmemektedir.

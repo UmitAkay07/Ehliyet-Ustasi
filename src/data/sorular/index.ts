@@ -6,6 +6,7 @@ import { ADAB_SORULARI } from "./adab";
 import { SENARYO_SORULARI } from "./senaryo";
 import { ISARET_SORULARI } from "./isaret-sorulari";
 import { EKSTRA_SORULAR } from "./ekstra";
+import { MEB_KALITE_SORULARI } from "./meb-kalite";
 
 export const SORULAR: Soru[] = [
   ...TRAFIK_SORULARI,
@@ -15,6 +16,7 @@ export const SORULAR: Soru[] = [
   ...SENARYO_SORULARI,
   ...ISARET_SORULARI,
   ...EKSTRA_SORULAR,
+  ...MEB_KALITE_SORULARI,
 ];
 
 export function sorularByDers(dersId: DersId): Soru[] {
@@ -23,6 +25,43 @@ export function sorularByDers(dersId: DersId): Soru[] {
 
 export function sorularByKonu(konuId: string): Soru[] {
   return SORULAR.filter((s) => s.konuId === konuId);
+}
+
+export function animasyonluSorular(): Soru[] {
+  return SENARYO_SORULARI;
+}
+
+/** Sadece zor (eleme niteliğindeki çeldiricili) MEB soruları */
+export function zorSorular(adet?: number): Soru[] {
+  const havuz = karistir(SORULAR.filter((s) => s.zorluk === "zor"));
+  return adet ? havuz.slice(0, adet) : havuz;
+}
+
+/**
+ * 5 Dakikalık Hızlı Karma Test (10 soru):
+ * 4 Trafik (en az 1 animasyonlu + 1 görsel işaret), 2 İlk Yardım, 2 Motor, 2 Trafik Adabı.
+ */
+export function hizliKarmaSorular(): Soru[] {
+  const animIdler = new Set(SENARYO_SORULARI.map((s) => s.id));
+  const trafikAnim = karistir(SORULAR.filter((s) => s.dersId === "trafik" && animIdler.has(s.id)));
+  const trafikIsaret = karistir(
+    SORULAR.filter((s) => s.dersId === "trafik" && Boolean(s.gorselIsaretId) && !animIdler.has(s.id))
+  );
+  const trafikDiger = karistir(
+    SORULAR.filter((s) => s.dersId === "trafik" && !s.gorselIsaretId && !animIdler.has(s.id))
+  );
+
+  const trafikSec = [
+    ...trafikAnim.slice(0, 1),
+    ...trafikIsaret.slice(0, 1),
+    ...trafikDiger.slice(0, 2),
+  ];
+
+  const iySec = karistir(sorularByDers("ilkyardim")).slice(0, 2);
+  const mtSec = karistir(sorularByDers("motor")).slice(0, 2);
+  const adSec = karistir(sorularByDers("adab")).slice(0, 2);
+
+  return karistir([...trafikSec, ...iySec, ...mtSec, ...adSec]);
 }
 
 /** Kimlikten soruya hızlı erişim (hata defteri, favoriler, tekrar yüzlerce kez arar); aynı kimlikte ilki geçerli */
@@ -42,7 +81,7 @@ function karistir<T>(arr: T[]): T[] {
   return kopya;
 }
 
-/** MEB sınav dağılımı: 23/12/9/6 — en az 12 görselli soru içerir */
+/** MEB sınav dağılımı: 23/12/9/6 — en az 4 animasyonlu senaryo ve en az 10 görsel işaret sorusu içerir */
 export function provaSorulariUret(): Soru[] {
   const dagilim: Record<DersId, number> = {
     trafik: 23,
@@ -51,15 +90,20 @@ export function provaSorulariUret(): Soru[] {
     adab: 6,
   };
 
-  const gorselli = (s: Soru) => Boolean(s.gorselIsaretId );
-  const trafikGorsel = karistir(SORULAR.filter((s) => s.dersId === "trafik" && gorselli(s)));
-  const trafikMetin = karistir(SORULAR.filter((s) => s.dersId === "trafik" && !gorselli(s)));
+  const animasyonluIdler = new Set(SENARYO_SORULARI.map((s) => s.id));
+  const gorselli = (s: Soru) => Boolean(s.gorselIsaretId);
+  const animasyonlu = (s: Soru) => animasyonluIdler.has(s.id);
+
+  const trafikAnim = karistir(SORULAR.filter((s) => s.dersId === "trafik" && animasyonlu(s)));
+  const trafikGorsel = karistir(SORULAR.filter((s) => s.dersId === "trafik" && gorselli(s) && !animasyonlu(s)));
+  const trafikMetin = karistir(SORULAR.filter((s) => s.dersId === "trafik" && !gorselli(s) && !animasyonlu(s)));
 
   const secilen: Soru[] = [];
-  const gorselHedef = Math.min(12, trafikGorsel.length);
-  const trafikGorselSec = trafikGorsel.slice(0, gorselHedef);
-  const trafikMetinSec = trafikMetin.slice(0, dagilim.trafik - trafikGorselSec.length);
-  secilen.push(...karistir([...trafikGorselSec, ...trafikMetinSec]).slice(0, dagilim.trafik));
+  const animSec = trafikAnim.slice(0, Math.min(4, trafikAnim.length));
+  const gorselSec = trafikGorsel.slice(0, Math.min(10, trafikGorsel.length));
+  const kalanTrafik = dagilim.trafik - animSec.length - gorselSec.length;
+  const metinSec = trafikMetin.slice(0, Math.max(0, kalanTrafik));
+  secilen.push(...karistir([...animSec, ...gorselSec, ...metinSec]).slice(0, dagilim.trafik));
 
   (Object.keys(dagilim) as DersId[]).forEach((dersId) => {
     if (dersId === "trafik") return;

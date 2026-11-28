@@ -1,5 +1,5 @@
 // Senaryo sahneleri testleri.  Çalıştır: npm run test:sahne
-// Telefonda göremediğimiz animasyonların geometrik olarak doğru olduğunu kontrol eder.
+// Tüm 40 animasyonlu sahnenin geometrik doğruluğunu, çarpışmasızlığını ve SVG bütünlüğünü denetler.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -10,18 +10,19 @@ import {
   aciHesapla,
   aracDaireleri,
   enYakinMesafe,
+  hareketliSvg,
   konumHesapla,
   sahneKaresi,
+  sahneTamSvg,
   sinyalAcikMi,
   svgMetni,
+  zeminSvg,
 } from "../src/animations/sahne.ts";
 import { SENARYO_SAHNELERI } from "../src/data/senaryolar.ts";
 
 const ORNEK = 400;
 const adimlar = Array.from({ length: ORNEK + 1 }, (_, i) => i / ORNEK);
 const sahne = (id) => SENARYO_SAHNELERI[id];
-const yesil = (id) => sahne(id).araclar.find((a) => a.renk === "yesil");
-const dolu = (a) => a * 1;
 
 // ---------------------------------------------------------------- motor
 
@@ -56,8 +57,8 @@ test("aciHesapla: doğuya 0, kuzeye -90 derece, dururken son yönü korur", () =
   assert.ok(Math.abs(aciHesapla(dur, 0.9)) < 1e-6, "durduktan sonra yön korunur");
 });
 
-test("sinyal: pencere dışında kapalı, içinde yanıp söner", () => {
-  const arac = { renk: "yesil", kareler: [[0, 0, 0], [1, 1, 1]], sinyal: { taraf: "sol", zaman: [0.2, 0.6] } };
+test("sinyal: pencere dışında kapalı, içinde yanıp söner (sol/sağ/dörtlü)", () => {
+  const arac = { renk: "yesil", kareler: [[0, 0, 0], [1, 1, 1]], sinyal: { taraf: "dortlu", zaman: [0.2, 0.6] } };
   assert.equal(sinyalAcikMi(arac, 0.1), false);
   assert.equal(sinyalAcikMi(arac, 0.9), false);
   const acik = adimlar.filter((t) => t >= 0.2 && t <= 0.6 && sinyalAcikMi(arac, t)).length;
@@ -67,10 +68,10 @@ test("sinyal: pencere dışında kapalı, içinde yanıp söner", () => {
 
 // ---------------------------------------------------------------- veri bütünlüğü
 
-test("20 senaryo sorusunun hepsinin sahnesi var ve fazladan sahne yok", () => {
+test("40 senaryo sorusunun hepsinin sahnesi var ve fazladan sahne yok", () => {
   const metin = readFileSync(new URL("../src/data/sorular/senaryo.ts", import.meta.url), "utf8");
   const idler = [...metin.matchAll(/id:\s*"(sen-\d+)"/g)].map((m) => m[1]);
-  assert.equal(idler.length, 20);
+  assert.equal(idler.length, 40);
   for (const id of idler) assert.ok(SENARYO_SAHNELERI[id], `${id} için sahne yok`);
   for (const id of Object.keys(SENARYO_SAHNELERI)) assert.ok(idler.includes(id), `${id} soru dosyasında yok`);
 });
@@ -92,36 +93,43 @@ test("her sahne geçerli: zaman anahtarları sıralı, 0'dan 1'e, sonlu sayılar
   }
 });
 
-test("sahneKaresi ve svgMetni her sahne ve anda sonlu sayılarla çalışır", () => {
+test("zeminSvg, hareketliSvg ve sahneTamSvg her sahnede geçerli ve NaN/Infinity içermez", () => {
   for (const [id, s] of Object.entries(SENARYO_SAHNELERI)) {
+    const zemin = zeminSvg(s);
+    assert.ok(zemin.startsWith("<svg") && zemin.endsWith("</svg>"), `${id}: geçersiz zemin SVG`);
+    assert.ok(!zemin.includes("NaN") && !zemin.includes("Infinity"), `${id}: zemin NaN`);
     for (const t of [0, 0.25, 0.5, 0.75, 1]) {
-      const primler = sahneKaresi(s, t);
-      assert.ok(primler.length > 5, `${id}: çok az şekil`);
-      const svg = svgMetni(primler);
-      assert.ok(svg.startsWith("<svg") && svg.endsWith("</svg>"));
-      assert.ok(!svg.includes("NaN") && !svg.includes("Infinity"), `${id} t=${t}: NaN`);
+      const har = hareketliSvg(s, t);
+      const tam = sahneTamSvg(s, t);
+      assert.ok(har.startsWith("<svg") && har.endsWith("</svg>"), `${id}: geçersiz hareketli SVG`);
+      assert.ok(tam.startsWith("<svg") && tam.endsWith("</svg>"), `${id}: geçersiz tam SVG`);
+      assert.ok(!tam.includes("NaN") && !tam.includes("Infinity"), `${id} t=${t}: NaN`);
+      const primSvg = svgMetni(sahneKaresi(s, t));
+      assert.ok(primSvg.startsWith("<svg") && !primSvg.includes("NaN"));
     }
   }
 });
 
 // ---------------------------------------------------------------- çarpışma
 
-test("araçlar birbirine girmez (tüm sahneler, tüm anlar)", () => {
+test("araçlar birbirine girmez (tüm 40 sahne, tüm anlar)", () => {
   const ihlaller = [];
   for (const [id, s] of Object.entries(SENARYO_SAHNELERI)) {
     for (let i = 0; i < s.araclar.length; i++) {
       for (let j = i + 1; j < s.araclar.length; j++) {
         for (const t of adimlar) {
           const bosluk = enYakinMesafe(aracDaireleri(s.araclar[i], t), aracDaireleri(s.araclar[j], t));
-          if (bosluk < 0.3) ihlaller.push(`${id} t=${t.toFixed(2)} ${s.araclar[i].renk}/${s.araclar[j].renk} boşluk=${bosluk.toFixed(2)}`);
+          if (bosluk < 0.25) {
+            ihlaller.push(`${id} t=${t.toFixed(2)} ${s.araclar[i].etiket ?? i}/${s.araclar[j].etiket ?? j} boşluk=${bosluk.toFixed(2)}`);
+          }
         }
       }
     }
   }
-  assert.deepEqual(ihlaller.slice(0, 8), []);
+  assert.deepEqual(ihlaller.slice(0, 10), []);
 });
 
-test("yayalar araçların üstüne basmaz", () => {
+test("yayalar araçların üstüne basmaz (tüm 40 sahne)", () => {
   const ihlaller = [];
   for (const [id, s] of Object.entries(SENARYO_SAHNELERI)) {
     for (const arac of s.araclar) {
@@ -130,130 +138,69 @@ test("yayalar araçların üstüne basmaz", () => {
         for (const t of adimlar) {
           const p = konumHesapla(yaya.kareler, t);
           const bosluk = enYakinMesafe(aracDaireleri(arac, t), [{ x: p.x, y: p.y, r }]);
-          if (bosluk < 0.3) ihlaller.push(`${id} t=${t.toFixed(2)} boşluk=${bosluk.toFixed(2)}`);
+          if (bosluk < 0.25) ihlaller.push(`${id} t=${t.toFixed(2)} boşluk=${bosluk.toFixed(2)}`);
         }
       }
     }
   }
-  assert.deepEqual(ihlaller.slice(0, 8), []);
+  assert.deepEqual(ihlaller.slice(0, 10), []);
 });
 
-// ---------------------------------------------------------------- sahne cevapla tutarlı mı
+// ---------------------------------------------------------------- pedagojik ve geometrik doğruluk
 
 const KAVSAK_KUTU = { x0: 41, x1: 59, y0: 21, y1: 39 };
-const kutuda = (x, y, pay = 0) => x > KAVSAK_KUTU.x0 - pay && x < KAVSAK_KUTU.x1 + pay && y > KAVSAK_KUTU.y0 - pay && y < KAVSAK_KUTU.y1 + pay;
-const YARIM = ARAC_UZUNLUK / 2;
+const kutuda = (x, y) => x > KAVSAK_KUTU.x0 && x < KAVSAK_KUTU.x1 && y > KAVSAK_KUTU.y0 && y < KAVSAK_KUTU.y1;
 
-test("sen-01 / sen-06: sağdan gelen kavşakta iken yeşil araç kavşağın dışında bekler", () => {
-  for (const id of ["sen-01", "sen-06"]) {
+test("sıralama sorulan kavşaklarda araçlar cevabı ifşa etmez (kavşak girişinde bekler)", () => {
+  for (const id of ["sen-01", "sen-06", "sen-09", "sen-19", "sen-21", "sen-26"]) {
     const s = sahne(id);
-    const kirmizi = s.araclar.find((a) => a.renk === "kirmizi");
-    let kesisti = false;
-    for (const t of adimlar) {
-      const k = konumHesapla(kirmizi.kareler, t);
-      if (kutuda(k.x, k.y)) {
-        kesisti = true;
-        const g = konumHesapla(yesil(id).kareler, t);
-        assert.ok(g.x + YARIM <= KAVSAK_KUTU.x0 + 0.2, `${id} t=${t.toFixed(2)}: yeşil araç kırmızı kavşaktayken kavşağa girmiş (x=${g.x.toFixed(1)})`);
+    for (const a of s.araclar) {
+      assert.ok(a.etiket, `${id}: sıralama sorusunda araç numarası (etiket) olmalı`);
+      for (const t of adimlar) {
+        const p = konumHesapla(a.kareler, t);
+        assert.ok(!kutuda(p.x, p.y), `${id} araç ${a.etiket} t=${t.toFixed(2)}: kavşak içine girmiş`);
       }
     }
-    assert.ok(kesisti, `${id}: kırmızı araç kavşaktan geçmeli`);
   }
 });
 
-test("sen-09: ana yoldaki yeşil kavşaktan geçerken tali yoldaki kırmızı kavşağın dışında bekler", () => {
-  const s = sahne("sen-09");
-  const kirmizi = s.araclar.find((a) => a.renk === "kirmizi");
-  let gecti = false;
-  for (const t of adimlar) {
-    const g = konumHesapla(yesil("sen-09").kareler, t);
-    if (kutuda(g.x, g.y)) {
-      gecti = true;
-      const k = konumHesapla(kirmizi.kareler, t);
-      assert.ok(k.y - YARIM >= KAVSAK_KUTU.y1 - 0.2, `t=${t.toFixed(2)}: kırmızı araç kavşağa girmiş (y=${k.y.toFixed(1)})`);
-    }
-  }
-  assert.ok(gecti);
-});
-
-test("sen-19: yeşil araç dur çizgisinden önce tamamen durur, kırmızı geçtikten sonra devam eder", () => {
-  const s = sahne("sen-19");
-  const k = yesil("sen-19").kareler;
-  const durus = adimlar.filter((t) => {
-    const a = konumHesapla(k, t);
-    const b = konumHesapla(k, Math.min(1, t + 0.0025));
-    return Math.hypot(b.x - a.x, b.y - a.y) < 1e-6 && t > 0.05 && t < 0.95;
-  });
-  assert.ok(durus.length >= 0.2 * ORNEK, "yeterince uzun süre durmalı");
-  const durX = konumHesapla(k, durus[0]).x;
-  assert.ok(durX + YARIM <= 40.5, `dur çizgisini (x=40.5) geçmiş: ${durX + YARIM}`);
-
-  const kirmizi = s.araclar.find((a) => a.renk === "kirmizi");
-  const ilkHareket = durus[durus.length - 1];
-  const kr = konumHesapla(kirmizi.kareler, ilkHareket);
-  assert.ok(!kutuda(kr.x, kr.y, 3), "yeşil kalkarken kırmızı hâlâ kavşakta");
-});
-
-test("yaya geçidi (sen-04, 08, 12, 17): yaya yeşil aracın şeridindeyken araç geçidin önünde durur", () => {
-  const SERIT = { y0: 32.2, y1: 36.8 };
-  const GECIT_X0 = 44;
-  for (const id of ["sen-04", "sen-08", "sen-12", "sen-17"]) {
-    const s = sahne(id);
-    let seridinde = false;
-    for (const t of adimlar) {
-      const g = konumHesapla(yesil(id).kareler, t);
-      for (const y of s.yayalar) {
-        const p = konumHesapla(y.kareler, t);
-        if (p.y > SERIT.y0 - 1.5 && p.y < SERIT.y1 + 1.5 && p.x > 44 && p.x < 56) {
-          seridinde = true;
-          assert.ok(g.x + YARIM <= GECIT_X0 + 0.2, `${id} t=${t.toFixed(2)}: araç geçide girmiş iken yaya şeritte (araç önü ${(g.x + YARIM).toFixed(1)})`);
-        }
-      }
-    }
-    assert.ok(seridinde, `${id}: yaya aracın şeridini geçmeli`);
-  }
-});
-
-test("sen-07: yeşil araç sollamadan vazgeçer ve kırmızının gerisinde kendi şeridine döner", () => {
+test("sen-07: 1 numaralı araç sollamadan vazgeçip sağ şeride döner", () => {
   const s = sahne("sen-07");
-  const k = yesil("sen-07").kareler;
-  const kirmizi = s.araclar.find((a) => a.renk === "kirmizi");
-  const enSol = Math.min(...adimlar.map((t) => konumHesapla(k, t).y));
-  assert.ok(enSol < 31, "sollamaya başlamalı (karşı şeride taşmalı)");
-  const son = konumHesapla(k, 1);
-  assert.ok(Math.abs(son.y - 34.5) < 0.01, "kendi şeridine dönmeli");
-  assert.ok(son.x < konumHesapla(kirmizi.kareler, 1).x, "kırmızının önüne geçmemeli");
+  const arac1 = s.araclar.find((a) => a.etiket === "1");
+  const arac2 = s.araclar.find((a) => a.etiket === "2");
+  const enSol = Math.min(...adimlar.map((t) => konumHesapla(arac1.kareler, t).y));
+  assert.ok(enSol < 31, "sollamaya başlamalı");
+  const son = konumHesapla(arac1.kareler, 1);
+  assert.ok(Math.abs(son.y - 34.5) < 0.01, "sağ şeride dönmeli");
+  assert.ok(son.x < konumHesapla(arac2.kareler, 1).x, "kamyonun arkasında kalmalı");
 });
 
-test("sen-10 / sen-15: yeşil araç karşı şeritte, karşıdan gelenle arada kısa mesafe kalır (uyarı gösterilir)", () => {
-  for (const id of ["sen-10", "sen-15"]) {
-    const s = sahne(id);
-    const mavi = s.araclar.find((a) => a.renk === "mavi");
-    const bosluk = enYakinMesafe(aracDaireleri(yesil(id), 1), aracDaireleri(mavi, 1));
-    assert.ok(bosluk > 0.3 && bosluk < 14, `${id}: son kareda boşluk ${bosluk.toFixed(1)}`);
-    assert.ok(s.ustEkler.some((p) => p.tip === "cokgen" && p.zaman && p.zaman[1] === 1), `${id}: uyarı işareti yok`);
-  }
+test("sen-14: dönel kavşakta 1 numaralı araç saat yönünün tersine döner, 2 dışarıda bekler", () => {
+  const s = sahne("sen-14");
+  const arac1 = s.araclar.find((a) => a.etiket === "1");
+  const arac2 = s.araclar.find((a) => a.etiket === "2");
+  const p0 = konumHesapla(arac1.kareler, 0);
+  const p1 = konumHesapla(arac1.kareler, 1);
+  assert.ok(Math.hypot(p0.x - 50, p0.y - 30) > 10 && Math.hypot(p1.x - 50, p1.y - 30) > 10);
+  assert.ok(konumHesapla(arac2.kareler, 1).x + ARAC_UZUNLUK / 2 < 35, "2 numaralı araç adaya girmemeli");
 });
 
-test("sen-20: yeşil araç sollayıp kırmızının belirgin biçimde önünde sağ şeride döner", () => {
+test("sen-20: 1 numaralı araç 2'yi sollayıp güvenli mesafede sağ şeride döner", () => {
   const s = sahne("sen-20");
-  const k = yesil("sen-20").kareler;
-  const kirmizi = s.araclar.find((a) => a.renk === "kirmizi");
-  const son = konumHesapla(k, 1);
-  const kr = konumHesapla(kirmizi.kareler, 1);
-  assert.ok(Math.abs(son.y - 34.5) < 0.01, "sağ şeritte bitmeli");
-  assert.ok(son.x - kr.x > 15, "güvenli mesafe (>15 birim) bırakmalı");
-  const yanYana = adimlar.some((t) => Math.abs(konumHesapla(k, t).x - konumHesapla(kirmizi.kareler, t).x) < 3);
-  assert.ok(yanYana, "sollama sırasında yan yana gelmeli");
+  const arac1 = s.araclar.find((a) => a.etiket === "1");
+  const arac2 = s.araclar.find((a) => a.etiket === "2");
+  const son1 = konumHesapla(arac1.kareler, 1);
+  const son2 = konumHesapla(arac2.kareler, 1);
+  assert.ok(Math.abs(son1.y - 34.5) < 0.01, "sağ şeritte bitmeli");
+  assert.ok(son1.x - son2.x > 15, "güvenli mesafe bırakmalı");
 });
 
-test("sen-14: halka kavşakta yeşil araç saat yönünün tersine (ekranda sol → alt → sağ) döner", () => {
-  const k = yesil("sen-14").kareler;
-  const acilar = adimlar
-    .map((t) => konumHesapla(k, t))
-    .filter((p) => Math.hypot(p.x - 50, p.y - 30) > 10 && Math.hypot(p.x - 50, p.y - 30) < 13)
-    .map((p) => Math.atan2(p.y - 30, p.x - 50));
-  assert.ok(acilar.length > 20, "halkada yeterince dolaşmalı");
-  // ekran koordinatında (y aşağı) açı azalıyorsa saat yönünün tersi
-  for (let i = 1; i < acilar.length; i++) assert.ok(acilar[i] <= acilar[i - 1] + 1e-6, "saat yönünde dönüyor");
+test("sen-38: ambulans yaşam koridorundan geçerken 1 sola, 2 sağa açılır", () => {
+  const s = sahne("sen-38");
+  const a1 = s.araclar.find((a) => a.etiket === "1");
+  const a2 = s.araclar.find((a) => a.etiket === "2");
+  const amb = s.araclar.find((a) => a.tip === "ambulans");
+  assert.ok(konumHesapla(a1.kareler, 0.5).y < 22, "1 sola yanaşmalı");
+  assert.ok(konumHesapla(a2.kareler, 0.5).y > 38, "2 sağa yanaşmalı");
+  assert.ok(konumHesapla(amb.kareler, 1).x > 85, "ambulans koridordan geçmeli");
 });

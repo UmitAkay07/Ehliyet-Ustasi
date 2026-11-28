@@ -6,13 +6,16 @@ import { Ionicons } from "@expo/vector-icons";
 import { Button } from "@/components/ui";
 import { useTheme, ICERIK_MAX_GENISLIK } from "@/theme";
 import { useAppStore } from "@/store/useAppStore";
+import { SORULAR } from "@/data/sorular";
 import type { IconName } from "@/types";
 
+const TOPLAM_SORU = SORULAR.length;
+
 const OZELLIKLER: { ikon: IconName; baslik: string; altBaslik: string }[] = [
-  { ikon: "book-outline", baslik: "32 Konu", altBaslik: "Sade anlatım" },
-  { ikon: "help-circle-outline", baslik: "595 Soru", altBaslik: "Gerçek havuz" },
+  { ikon: "book-outline", baslik: "32 Konu", altBaslik: "Çizgi film + animasyon" },
+  { ikon: "help-circle-outline", baslik: `${TOPLAM_SORU} Soru`, altBaslik: "MEB kalitesinde" },
   { ikon: "car-sport-outline", baslik: "9 Ders", altBaslik: "İnteraktif direksiyon" },
-  { ikon: "checkmark-done-outline", baslik: "Prova Sınavı", altBaslik: "MEB formatında" },
+  { ikon: "checkmark-done-outline", baslik: "Prova Sınavı", altBaslik: "Animasyonlu + görselli" },
 ];
 
 export default function OnboardingScreen() {
@@ -63,8 +66,8 @@ export default function OnboardingScreen() {
               maxWidth: 300,
             }}
           >
-            595 soruluk gerçek soru havuzu, MEB formatında prova sınavları ve interaktif
-            direksiyon dersleriyle sınava tam hazırlan.
+            {TOPLAM_SORU} soruluk kapsamlı soru havuzu, animasyonlu MEB tarzı prova sınavları ve
+            interaktif direksiyon dersleriyle sınava tam hazırlan.
           </Text>
         </View>
 

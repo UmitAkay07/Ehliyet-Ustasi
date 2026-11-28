@@ -4,632 +4,555 @@ export const TRAFIK_KONULARI: Konu[] = [
   {
     id: "trafik-kavramlar",
     dersId: "trafik",
-    baslik: "Temel Trafik Kavramları ve Tanımlar",
+    baslik: "Trafik ve Karayolu Temel Kavramları",
     ozet:
-      "Trafik, karayolu, taşıt, sürücü, yerleşim yeri gibi sınavda sık geçen temel tanımlar ve yol yapı elemanları.",
-    ikon: "book",
-    okumaSuresiDk: 10,
+      "KTK tanımları: karayolu, platform, banket, şerit, otoyol, sürücü-şoför ayrımı, gabari ve taşıma sınırı.",
+    ikon: "map",
+    okumaSuresiDk: 9,
     kapakGorsel: "yol-kesit",
     bolumler: [
       {
-        baslik: "Trafik ve karayolu nedir?",
+        baslik: "Trafik, Karayolu ve Platform Yapısı",
         metin:
-          "Trafik; yayaların, hayvanların ve araçların karayolları üzerindeki hâl ve hareketleridir. Karayolu ise trafik için kamunun yararlanmasına açık olan, arazi şeridi, köprüler ve alanların tümüdür. Karayolu Trafik Kanunu'na göre bu tanımların bilinmesi, hem sınavda hem gerçek sürüşte kuralların doğru yorumlanması için gereklidir. Karayolu yalnızca asfalt yol değildir; kaldırım hariç, taşıtların ve yayaların ortak kullanımına açık her bölüm bu tanımın içine girer.",
+          "2918 sayılı Karayolları Trafik Kanunu'na (KTK) göre trafik; yayaların, hayvanların ve araçların karayolları üzerindeki hâl ve hareketleridir. Karayolu ise trafik için kamunun yararlanmasına açık olan arazi şeridi, köprüler ve alanların bütünüdür (yaya kaldırımları ve banketler de karayoluna dâhildir).\n\nPlatform, karayolunun taşıt yolu (kaplama) ile yaya yolu (kaldırım) veya banketlerden oluşan bölümüdür. Banket, yaya yolu ayrılmamış karayolunda taşıt yolu kenarı ile şev başı veya hendek iç üst kenarı arasında kalan, olağan olarak yayaların ve hayvanların kullanacağı, zorunlu hâllerde araçların da faydalanabileceği kısımdır. Şerit ise taşıtların bir dizi hâlinde güvenle seyredebilmeleri için taşıt yolunun çizgilerle ayrılmış her bir bölümüdür.",
+        gorsel: "yol-kesit",
+        egitmenNotu:
+          "Platform kelimesini duyunca aklına hemen şu denklem gelsin: Platform = Taşıt Yolu + Banket (veya Kaldırım). Sınavda bu tanım doğrudan sorulur!",
       },
       {
-        baslik: "Trafiğin üç temel unsuru",
+        baslik: "Yol Türleri: Bölünmüş Yol, Otoyol, Ana Yol ve Tali Yol",
         metin:
-          "Trafiğin üç temel unsuru vardır: insan (sürücü ve yaya), araç (taşıt) ve yol (çevre). Yapılan kaza istatistiklerinde en büyük pay her zaman insan kaynaklı kusurlara aittir; hız, dikkatsizlik, kural ihlali ve yorgunluk bu grubun başlıca nedenleridir. Araçtan kaynaklanan kusurlar (fren arızası, lastik patlaması) ve yoldan kaynaklanan kusurlar (kaygan zemin, bozuk asfalt, yetersiz aydınlatma) diğer iki unsuru oluşturur. Bu nedenle bir sürücünün kendi davranışını kontrol etmesi, kazaların önlenmesinde en belirleyici etkendir.",
+          "Bölünmüş karayolu, bir yöndeki trafiğe ait taşıt yolunun bir ayırıcı (refüj, bariyer veya çift devamlı çizgi) ile diğer taşıt yolundan ayrılmasıyla oluşan yoldur. Bölünmüş yolda karşı şeride geçmek kesinlikle yasaktır.\n\nErişme kontrollü karayolu (otoyol), özellikle transit trafiğe tahsis edilmiş, belirli yerler ve şartlar dışında giriş-çıkışın yasaklandığı yoldur. Otoyollara yayalar, hayvanlar, motorsuz taşıtlar (bisiklet, at arabası), lastik tekerlekli traktörler (LTT) ve iş makineleri kesinlikle giremez.\n\nAna yol, ana trafiğe açık olan ve bunu kesen karayolundaki trafiğin bu yolu geçerken veya bu yola girerken ilk geçiş hakkını vermesi gereken yoldur. Tali yol ise genel olarak üzerindeki trafik yoğunluğu bakımından bağlandığı yoldan daha az önemde olan yoldur. Geçiş yolu ise araçların bir mülke (ev, garaj, akaryakıt istasyonu) girip çıkması için yapılmış olan yolun karayoluna bağlanan kısmıdır.",
+        sinavTuzagi:
+          "Otoyollarda duraklamak, park etmek, geri gitmek ve U dönüşü yapmak kesinlikle yasaktır. Zorunlu arıza hâlinde araç yalnızca sağ emniyet şeridine çekilir.",
       },
       {
-        baslik: "Sürücü, yaya ve yolcu tanımları",
+        baslik: "Kavşak, Hemzemin Geçit ve Durma-Duraklama-Park Farkı",
         metin:
-          "Sürücü: Karayolunda, motorlu veya motorsuz bir aracı sevk ve idare eden kişidir.\nYaya: Taşıt trafiğinde bulunmayan, yürüyerek hareket eden kişidir; elle taşınan araçları (bisiklet iterek yürüyen kişi gibi) kullananlar da bazı hükümlerde yaya sayılır.\nYolcu: Sürücü dışında araçta bulunan kişidir.\nBu üç kavram sınavda genellikle karıştırılan sorularda birlikte sorulur; sürücü aracı 'idare eden', yolcu ise sadece 'bulunan' kişidir.",
+          "Kavşak, iki veya daha fazla karayolunun kesişmesi veya birleşmesiyle oluşan ortak alandır. Hemzemin geçit, karayolu ile demir yolunun aynı seviyede kesiştiği bariyerli veya bariyersiz geçittir.\n\nTrafikte aracın durdurulması üç ayrı kavramla tanımlanır:\n• Durma: Trafik zorunlulukları (kırmızı ışık, trafik polisi işareti, önümüzdeki aracın durması) sebebiyle aracın durdurulmasıdır.\n• Duraklama: Trafik zorunluluğu dışında; yolcu indirip bindirme, eşya yükleyip boşaltma veya bekleme amacıyla aracın en fazla 5 dakika süreyle durdurulmasıdır.\n• Park Etme: Araçların durma ve duraklama hâlleri dışında (5 dakikayı aşan veya sürücünün araçtan ayrıldığı) genel olarak bırakılmasıdır.",
       },
       {
-        baslik: "Taşıt türleri",
+        baslik: "Sürücü-Şoför, Taşıt-Araç ve Moped-Motosiklet Ayrımı",
         metin:
-          "Taşıt: Karayolunda insan, hayvan ve yük taşımaya yarayan araçtır. İki ana grupta incelenir:\n1. Motorlu taşıt: Motor gücüyle hareket eden taşıtlardır (otomobil, motosiklet, otobüs, kamyon).\n2. Motorsuz taşıt: İnsan veya hayvan gücüyle hareket eden taşıtlardır (bisiklet, at arabası, el arabası).\nAyrıca özel amaçlı taşıtlar (iş makinesi, traktör) ve okul taşıtı gibi özel kurallara tabi araç sınıfları da mevcuttur.",
-      },
-      {
-        baslik: "Yol yapı elemanları: banket, şerit, platform",
-        metin:
-          "Banket: Yaya ve zorunlu hâllerde araçların da kullanabileceği, taşıt yolu dışında kalan kısımdır; genellikle yol kenarındaki toprak veya stabilize şerittir.\nŞerit: Taşıtların bir dizi hâlinde güvenle gidebilmesi için yol çizgileriyle ayrılmış bölümdür.\nPlatform: Taşıt yolu ile bunun dışında kalan banketlerden oluşan yol bölümüdür.\nTaşıt yolu (kaplama): Karayolunun, taşıtların gidiş-gelişine ayrılmış kısmıdır ve bir veya birden çok şerit içerebilir.",
-      },
-      {
-        baslik: "Yerleşim yeri, geçiş yolu ve bölünmüş yol",
-        metin:
-          "Yerleşim yeri: Kavşak, tünel, köprü gibi yerlerin bulunduğu, giriş ve çıkışı 'yerleşim yeri başlıyor/bitiyor' levhalarıyla belirlenmiş yerdir. Yerleşim yeri içinde hız sınırları daha düşüktür.\nGeçiş yolu: Araçların karayolundan bir mülke (bina, tesis, arazi) girip çıkması için yapılmış yoldur.\nBölünmüş yol: Gidiş ve gelişin, orta refüj, ada veya benzer bir tertiple birbirinden ayrıldığı yoldur; bu yollarda karşı yönden araç gelme riski yoktur, bu nedenle hız sınırı daha yüksektir (otomobil için 110 km/s).",
-      },
-      {
-        baslik: "Kavşak, ada ve refüj",
-        metin:
-          "Kavşak: İki veya daha fazla karayolunun kesişmesi, birleşmesi veya ayrılması ile oluşan ortak alandır. Kavşaklarda geçiş önceliği kuralları özellikle önemlidir.\nAda: Yayaların ve/veya taşıtların güvenliği için düzenlenmiş, kot veya çizgilerle ayrılmış alandır.\nRefüj: Karayolunu, gidiş ve geliş yönünden ayıran, üzerinde çoğunlukla bitki veya bariyer bulunan bölümdür. Bu terimlerin karışıklığı sınavda görsel sorularla test edilir; şekil üzerinde tanıma çalışmak faydalıdır.",
+          "Sürücü, karayolunda motorlu veya motorsuz bir aracı veya taşıtı sevk ve idare eden kişidir. Şoför ise karayolunda ticari olarak tescil edilmiş bir motorlu taşıtı süren kişidir (her şoför sürücüdür ama her hususi araç sürücüsü şoför değildir).\n\nAraç, karayolunda kullanılabilen motorlu, motorsuz ve özel amaçlı taşıtlar ile iş makineleri ve traktörlerin genel adıdır. Taşıt ise karayolunda insan, hayvan ve yük taşımaya yarayan araçlardır.\n\nMoped (motorlu bisiklet), azami hızı saatte 45 km'yi ve silindir hacmi 50 cc'yi (elektriklide 4 kW) geçmeyen iki veya üç tekerlekli araçtır. Bu değerleri aşan iki/üç tekerlekli motorlu araçlar ise motosiklet sınıfına girer.",
+        tablo: {
+          baslik: "Sınavda En Çok Karıştırılan KTK Kavramları",
+          kolonlar: ["Kavram", "Doğru KTK Tanımı"],
+          satirlar: [
+            ["Sürücü / Şoför", "Sürücü her aracı süren; şoför ticari aracı sürendir."],
+            ["Gabari", "Araçların yüklü veya yüksüz uzunluk, genişlik ve yükseklik ölçüsü."],
+            ["Taşıma Sınırı (Kapasite)", "Bir aracın güvenle taşıyabileceği en çok yük ağırlığı veya yolcu sayısı."],
+            ["Dingil Ağırlığı", "Aynı dingile bağlı tekerleklerden karayolu yapısına aktarılan ağırlık."],
+            ["Azami Ağırlık", "Taşıtın güvenle taşıyabileceği yükle birlikte en fazla toplam ağırlığı."],
+          ],
+        },
+        egitmenNotu:
+          "Gabari = BOYUT (metre), Taşıma Sınırı (Kapasite) = AĞIRLIK / YOLCU (kg veya kişi). Bu iki kavram MEB sınavında neredeyse her dönem sorulur!",
       },
     ],
     anahtarNoktalar: [
-      "Trafiğin üç unsuru: insan, araç, yol; kazaların çoğu insan kaynaklıdır.",
-      "Sürücü aracı idare eden, yolcu ise araçta sadece bulunan kişidir.",
-      "Banket, yayaların ve zorunlu hâllerde araçların kullandığı kısımdır.",
-      "Şerit çizgilerle ayrılmış tek dizi taşıt yoludur, platform ise taşıt yolu + banket toplamıdır.",
-      "Yerleşim yerinin başı ve sonu özel levhalarla belirtilir.",
-      "Bölünmüş yolda karşı yön ayrıldığından hız sınırı daha yüksektir.",
-      "Kavşak, ada ve refüj tanımları görsel sorularda sık test edilir.",
+      "Platform = Taşıt yolu + banketler (veya yaya kaldırımı).",
+      "Otoyola yaya, hayvan, bisiklet, traktör (LTT) ve iş makinesi giremez.",
+      "Durma trafik zorunluluğudur; duraklama en fazla 5 dk'dır; 5 dk'yı aşarsa park sayılır.",
+      "Şoför yalnızca ticari olarak tescil edilmiş aracı süren kişidir.",
+      "Gabari araçların boyut (yükseklik/genişlik/uzunluk) sınırı; kapasite ise yük/yolcu ağırlık sınırıdır.",
+      "Moped en fazla 50 cc ve 45 km/s hızla sınırlıdır; üstü motosiklettir.",
     ],
   },
   {
     id: "trafik-isaretleri",
     dersId: "trafik",
-    baslik: "Trafik İşaretleri ve Levhalar",
+    baslik: "Trafik İşaret Levhaları ve Trafik Polisi İşaretleri",
     ozet:
-      "Levhaların şekil ve renklerine göre anlamları: tehlike uyarı, yasaklama, mecburiyet ve bilgi işaretleri.",
+      "5 temel levha grubunun şekil-renk mantığı ile trafik polisinin gündüz ve gece el-kol hareketleri.",
     ikon: "warning",
-    okumaSuresiDk: 12,
+    okumaSuresiDk: 10,
     kapakGorsel: "levha-sekilleri",
     bolumler: [
       {
-        baslik: "Şekle ve renge göre anlam",
+        baslik: "Trafik Levhalarının 5 Temel Grubu (Şekil ve Renk Dili)",
         metin:
-          "Trafik levhaları, karayolunda trafiği düzenleyen en görünür araçlardır ve şekil-renk kombinasyonuyla anlam kazanır. Bu dört grubu ayırt etmek soruların büyük bölümünü çözer:\n1. Üçgen, kırmızı çerçeveli, beyaz zemin → Tehlike uyarı işaretleri\n2. Yuvarlak, kırmızı çerçeveli, beyaz zemin → Yasaklama ve kısıtlama işaretleri\n3. Yuvarlak, mavi zemin → Mecburiyet (yapma zorunluluğu) işaretleri\n4. Kare veya dikdörtgen, mavi/yeşil zemin → Bilgi işaretleri\nBu genel kurala iki istisna vardır: 'Dur' işareti sekizgen, 'Yol ver' işareti ters üçgendir; ikisi de kırmızı renklidir ve karıştırılmaması özellikle önemlidir.",
+          "Trafik levhaları, sürücünün yüksek hızda dahi saniyeler içinde anlamını kavrayabilmesi için uluslararası şekil ve renk kodlarıyla tasarlanmıştır:\n\n1. Tehlike Uyarı İşaretleri (T Grubu): Kırmızı çerçeveli, beyaz zeminli eşkenar üçgenlerdir. İlerideki yol tehlikesini (viraj, kasis, kaygan yol, yaya/okul geçidi, kontrolsüz kavşak, hemzemin geçit) önceden bildirir. Görüldüğünde hız azaltılır, sollama yapılmaz, dikkat artırılır.\n2. Trafik Tanzim İşaretleri (TT Grubu): Kırmızı çerçeveli daireler yasak ve kısıtlamaları (hız sınırı, girilmez, sola dönülmez, sollama yasak) bildirir. İstisna olarak DUR (kırmızı sekizgen), YOL VER (ters üçgen) ve ANA YOL (sarı eşkenar dörtgen) de bu gruptadır.\n3. Mecburiyet İşaretleri: Mavi zeminli dairelerdir; zorunlu yönü (sağa mecburi yön, ileriden sola, yaya yolu, zincir takmak mecburidir) belirtir.\n4. Bilgi İşaretleri (B Grubu): Kare veya dikdörtgen levhalardır. Mavi zemin devlet yolu/şehir içi, yeşil zemin otoyol, kahverengi zemin turistik yer, sarı zemin ise yol yapım/onarım bilgisini verir.\n5. Duraklama ve Park İşaretleri (P Grubu): Mavi zeminli kırmızı kenarlı dairelerde tek çapraz çizgi 'Park Etmek Yasak', çift çapraz (X) ise 'Duraklamak ve Park Etmek Yasak' demektir.",
         gorsel: "levha-sekilleri",
+        sinavTuzagi:
+          "'Girişi Olmayan Yol' (kırmızı daire içinde beyaz yatay çubuk) tek yönlü yola ters yönden girmeyi yasaklar; 'Taşıt Trafiğine Kapalı Yol' (içi boş kırmızı çerçeveli beyaz daire) ise her iki yönden tüm taşıt girişini yasaklar. İkisini karıştırma!",
       },
       {
-        baslik: "Tehlike uyarı işaretleri",
+        baslik: "Trafik Görevlisinin (Polis) Gündüz El-Kol İşaretleri",
         metin:
-          "Tehlike uyarı işaretleri, yolda ileride karşılaşılabilecek bir tehlikeyi önceden bildirir; sürücüyü yavaşlamaya, dikkatli olmaya ve gerektiğinde durmaya hazır olmaya çağırır. Yaygın örnekler: kasisli yol, kaygan yol, sağa/sola tehlikeli viraj, önde yaya geçidi, okul geçidi, yayaların dolaştığı yol, gizli buzlanma, taşıt trafiğine kapalı yol devamı. Şehir dışı yollarda bu levhalar tehlikenin başlangıcından belirli bir mesafe önce (genellikle 150-250 m), şehir içinde daha yakın mesafede konulur.",
+          "Trafik görevlisinin işaretleri; trafik ışığı, levha ve yol çizgilerinin tamamından üstündür. Yeşil ışık yanıyor olsa bile trafik polisi dur işareti veriyorsa mutlaka durulur.\n\n• Kollar iki yana açık (veya tek kol yana uzatılmış): Görevlinin OMUZ HİZASINDAKİ (kollarının gösterdiği yöndeki) trafik GEÇER; görevlinin ÖN VE ARKA CEPHESİNDEKİ araçlar DURUR.\n• Bir kol yukarı dikey kaldırılmış: BÜTÜN YÖNLERDEKİ trafik durur (kavşaktaki araçlar kavşağı boşaltır, bekleyenler harekete hazırlanır).\n• Bir kol yatay olarak aşağı-yukarı sallanıyor: Trafiği YAVAŞLATMA işaretidir.\n• Bir kol dirsekten bükülerek kendine doğru hızlıca çekiliyor: Trafiği HIZLANDIRMA işaretidir.\n• Sağ veya sol kolun işaret ettiği yöne ve avuç içi sürücüye dönük olarak yan tarafa yönlendirme: Aracı sağa/sola yanaştırıp DURDURMA işaretidir.",
+        gorsel: "polis-isaretleri",
+        egitmenNotu:
+          "Altın kural: Polisin kolları omuzlarını birleştiren çizgi boyunca trafiğe AÇIKTIR. Yüzünü veya sırtını görüyorsan mutlaka DUR!",
       },
       {
-        baslik: "Trafik tanzim (yasaklama) işaretleri",
+        baslik: "Trafik Görevlisinin Gece Işıklı Çubuk İşaretleri",
         metin:
-          "Bir hareketi tamamen yasaklar veya belirli bir şekilde sınırlar. Örnekler: taşıt trafiğine kapalı yol, sağa/sola dönülmez, öndeki taşıtı geçmek yasaktır, azami hız sınırı, duraklamak ve park etmek yasaktır. Bu grup genellikle yuvarlak biçimli, kırmızı çerçeveli, beyaz zeminlidir; üzerindeki sembol kırmızı veya siyah olabilir. Grubun en özel üyesi olan 'Dur' işareti sekizgen biçimiyle diğerlerinden ayrılır ve önündeki her aracın tam olarak durmasını mecbur kılar; sadece yavaşlamak yeterli değildir.",
-      },
-      {
-        baslik: "Mecburiyet işaretleri",
-        metin:
-          "Mecburiyet işaretleri bir yöne dönmeyi, bir şeridi kullanmayı veya belirli bir davranışı zorunlu kılar; mavi zemin üzerine beyaz ok veya sembol ile gösterilir. Örnekler: ileri mecburi yön, sağa mecburi yön, taşıt yolu ayrımı, zincir takma mecburiyeti, asgari hız sınırı. Bu işaretler yasaklama işaretlerinden farklı olarak 'yapmayı zorunlu kılar', 'yapmayı yasaklamaz'.",
-      },
-      {
-        baslik: "Bilgi işaretleri",
-        metin:
-          "Bilgi işaretleri sürücüye yol, yerleşim yeri, hastane, park yeri, otoyol girişi-çıkışı gibi bilgileri verir; genellikle mavi (şehir içi/otoyol) veya yeşil (şehirler arası) dikdörtgen biçimlidir. Bu grup yasaklama veya mecburiyet doğurmaz, sadece yönlendirme ve bilgilendirme amaçlıdır. Otoyollarda yeşil renk, şehir içi anayollarda mavi renk kullanılması tercih edilir.",
-      },
-      {
-        baslik: "Levhaların yerleşim mantığı",
-        metin:
-          "Levhalar, etkili oldukları bölgenin başında konulur ve etkisi aksi belirtilmedikçe bir sonraki kavşağa veya levhaya kadar sürer. Bir levhanın altına eklenen ek levha (örneğin mesafe veya 'kamyonlar hariç' yazısı), üstteki levhanın kapsamını daraltır ya da açıklar. Sınavda 'levha hangi mesafede geçerlidir' türü sorularda bu mantık kullanılır.",
+          "Gece veya görüşün yetersiz olduğu durumlarda trafik görevlisi ışıklı işaret çubuğu kullanır:\n• Işıklı çubuk baş hizasından sağa-sola 45 derecelik yay çizerek sallanıyorsa: GEÇ işareti.\n• Işıklı çubuk göğüs/omuz hizasında yere dikey olarak 45 derecelik açıyla aşağı-yukarı hareket ettiriliyorsa: DUR işareti.\n• Işıklı çubukla belirli bir yöne dönüş dairesi çiziliyorsa: O yöne DÖNÜŞ işareti.",
+        tablo: {
+          baslik: "Trafik Polisi İşaretleri Hızlı Özet",
+          kolonlar: ["Hareket", "Trafikteki Anlamı"],
+          satirlar: [
+            ["İki kol yana açık", "Omuz yönü GEÇER · Ön ve arka cephe DURUR"],
+            ["Tek kol havada", "Bütün yönler DURUR (kavşak boşaltılır)"],
+            ["Kol aşağı-yukarı", "Trafiği YAVAŞLAT"],
+            ["Kol kendine çekilir", "Trafiği HIZLANDIR"],
+            ["Gece 45° yay (yatay)", "GEÇ işareti (dikey hareket: DUR)"],
+          ],
+        },
       },
     ],
     anahtarNoktalar: [
-      "Üçgen = tehlike uyarısı, yuvarlak kırmızı çerçeveli = yasak.",
-      "Mavi yuvarlak = mecburiyet, mavi/yeşil dikdörtgen = bilgi.",
-      "'Dur' levhası sekizgendir ve tam durmayı gerektirir; 'Yol ver' ters üçgendir.",
-      "Levhanın rengi ve şekli anlamını, ek levha ise kapsamını belirler.",
-      "Tehlike levhaları tehlikeden belirli bir mesafe önce konulur.",
-      "Mecburiyet işaretleri bir davranışı zorunlu kılar, yasaklamaz.",
-      "Levha etkisi aksi belirtilmedikçe bir sonraki kavşağa kadar sürer.",
+      "Öncelik sırası: Trafik Polisi > Işıklı İşaret > Trafik Levhası > Yer İşaretlemesi.",
+      "Üçgen = Tehlike uyarısı; Kırmızı daire = Yasak/kısıt; Mavi daire = Mecburiyet; Kare/dikdörtgen = Bilgi.",
+      "Sekizgen = DUR, Ters üçgen = YOL VER, Sarı eşkenar dörtgen = ANA YOL.",
+      "Polisin omuz yönündeki araçlar geçer, ön ve arka cephesindeki araçlar durur.",
+      "Polis tek kolunu havaya kaldırdığında tüm yönlerdeki trafik durur.",
+      "P grubunda tek çizgi park yasak, X (çift çizgi) hem duraklama hem park yasak demektir.",
     ],
   },
   {
     id: "yer-isaretlemeleri",
     dersId: "trafik",
-    baslik: "Yer İşaretlemeleri (Yol Çizgileri)",
+    baslik: "Yer İşaretlemeleri ve Yol Çizgileri",
     ozet:
-      "Devamlı, kesik ve yaya çizgilerinin anlamı; şerit değiştirme ve sollama kurallarıyla ilişkisi.",
-    ikon: "reorder-four",
-    okumaSuresiDk: 9,
+      "Kesik, devamlı, çift devamlı yol çizgileri, taralı alanlar, yavaşlama çizgileri ve kenar çizgileri.",
+    ikon: "git-commit",
+    okumaSuresiDk: 8,
     kapakGorsel: "yol-cizgileri",
     bolumler: [
       {
-        baslik: "Yer işaretlemesi nedir ve hukuki değeri",
+        baslik: "Şerit Ayırıcı Çizgiler: Kesik, Devamlı ve Çift Devamlı",
         metin:
-          "Yer işaretlemeleri, karayolu yüzeyine çizilen çizgi, ok, yazı ve sembollerdir; levhalar ve ışıklı işaretlerle aynı hukuki bağlayıcılığa sahiptir. Gece ve yağmurda görünürlüğü artırmak için genellikle yansıtıcı (reflektif) boya kullanılır. Bir yerde levha ile yer işaretlemesi çakışırsa öncelik sıralamasında yer işaretlemesi en sonda yer alır; ama pratikte ikisi birbirini destekleyecek şekilde uygulanır.",
+          "Taşıt yolu üzerine boyanan çizgiler, sürücüye şerit disiplinini ve sollama izinlerini anlık olarak bildirir:\n\n• Kesik Yol Çizgisi: Kurallara uymak, görüş ve karşı şeridin boş olmasından emin olmak şartıyla öndeki araç geçilebilir (sollama yapılabilir) ve şerit değiştirilebilir.\n• Devamlı Yol Çizgisi: Hiçbir sebeple bu çizginin üzerinden geçilemez, şerit değiştirilemez ve öndeki araç sollanamaz. Genellikle viraj, tepe üstü, kavşak ve yaya geçidi yaklaşımlarında bulunur.\n• Kesik ve Devamlı Çizgi Yan Yana: Sürücü yalnızca KENDİ ŞERİDİNE EN YAKIN olan çizgiye göre hareket eder. Kendi tarafındaki kesikse geçebilir, devamlıysa geçemez.\n• Çift Devamlı (Yan Yana İki Devamlı) Çizgi: Taşıt yolunu BÖLÜNMÜŞ YOL durumuna getirir. Her iki yönden gelen araçların da bu çizgilerin soluna geçmesi kesinlikle yasaktır.",
         gorsel: "yol-cizgileri",
+        sinavTuzagi:
+          "MEB'in en sevdiği sorulardan biri: 'Yan yana iki devamlı çizgi ne anlama gelir?' Cevap: Yolu BÖLÜNMÜŞ YOL durumuna getirir, hiçbir yön karşı şeride geçemez!",
       },
       {
-        baslik: "Devamlı (tek/çift) çizgi",
+        baslik: "Taralı Alanlar, Yavaşlama Çizgileri ve Kenar Çizgileri",
         metin:
-          "Devamlı çizgiyi geçmek, üzerinden gitmek ve bu çizgiyi izleyerek şerit değiştirmek yasaktır. Tek devamlı çizgi bir yönü diğerinden ayırırken, çift devamlı çizgi iki yönlü yolda karşı şeride kesinlikle geçilemeyeceğini ve sollama yapılamayacağını gösterir. Devamlı çizgi genellikle görüşün kısıtlı olduğu viraj, tepe üstü ve kavşak yaklaşımlarında kullanılır.",
+          "• Taralı Alanlar (Çapraz Çizgili Bölgeler): Yol ayrım, kavşak veya ada başlarında bulunan çapraz taralı alanlara araçla girmek, duraklamak ve park etmek kesinlikle yasaktır.\n• Yavaşlama Uyarı Çizgileri: Otoyol çıkışları, gişeler veya tehlikeli virajlar öncesinde yola enine çizilen ve ilerledikçe aralıkları sıklaşan beyaz çizgilerdir. Sürücüye hızını düşürmesi gerektiğini görsel ve titreşimle hatırlatır.\n• Sarı Kenar Çizgileri: Kaldırım veya yol kenarındaki devamlı sarı çizgi duraklama ve park etmenin yasak olduğunu; kesik sarı çizgi ise park etmenin yasak, kısa süreli duraklamanın (5 dk) serbest olduğunu gösterir.\n• Tırmanma Şeridi: Dik yokuşlarda ağır ve yavaş araçların sağdan çıkması, hızlı araçların orta şeritten geçmesi için ayrılan ek şerittir. Orta şerit sürekli işgal edilmez, yalnızca geçiş için kullanılır.",
+        egitmenNotu:
+          "Taralı alanları asfaltın üzerinde örülü bir duvar gibi düşün: ne kestirme için üzerinden geçilir ne de beklemek için üzerine çıkılır.",
       },
       {
-        baslik: "Kesik çizgi ve kombine çizgiler",
+        baslik: "Dur Çizgisi, Yön Okları ve Kasisler",
         metin:
-          "Kesik çizgi, trafik ve görüş şartları uygun olduğunda şerit değiştirmeye ve öndeki aracı geçmeye (sollamaya) izin verir. Bir yönde kesik, diğer yönde devamlı olan kombine çizgilerde; çizgi kendi tarafınıza göre kesikse geçiş yapabilir, devamlıysa yapamazsınız. Kesik çizginin devamlı çizgiye yaklaştığı ve sıklaştığı bölüm, ileride devamlı çizginin başlayacağını, dolayısıyla sollamanın bitmesi gerektiğini haber verir.",
-      },
-      {
-        baslik: "Yaya geçidi ve dur çizgisi",
-        metin:
-          "Yol üzerine çizilen kalın beyaz paralel şeritler (zebra) yaya geçidini gösterir; buralarda geçen veya geçmek üzere olan yayaya ilk geçiş hakkı verilir, araç durdurulmaz. Işıklı kavşaklarda yaya geçidinden önce çizilen enine çizgi 'dur çizgisi'dir; kırmızı ışıkta veya dur levhasında araç bu çizgiyi geçmeden durmalıdır.",
-      },
-      {
-        baslik: "Yön okları ve şerit yazıları",
-        metin:
-          "Şeritler üzerine çizilen yön okları, o şeritten hangi yöne gidilebileceğini gösterir; ok bir yöne işaret ediyorsa sürücü sadece o yöne gitmek zorundadır. Ayrıca yol yüzeyine 'DUR', 'YAVAŞ', 'OKUL' gibi yazılar ile hız kasişleri öncesi uyarı işaretlemeleri de bulunur. Bisiklet şeridi genellikle yeşil zeminle ve bisiklet sembolüyle ayrılır; motorlu araçlar bu şeride giremez.",
-      },
-      {
-        baslik: "Kenar çizgileri ve otoyol uygulamaları",
-        metin:
-          "Yolun her iki kenarında bulunan kenar çizgileri, taşıt yolunun sınırını gösterir ve gece sürüşte yön bulmaya yardımcı olur. Otoyollarda şerit değiştirmeyi kolaylaştırmak için kesik çizgiler daha uzun aralıklı çizilir; şerit daralması öncesinde ise sıklaşan, huni biçimli çizgilerle sürücü uyarılır.",
+          "• Dur Çizgisi: Işıklı veya DUR levhalı kavşaklarda aracın ön tamponunun geçmemesi gereken kalın beyaz enine çizgidir. Yaya geçidinden önce çizilir.\n• Yön Okları: Şeride çizilen düz, sağa veya sola oklar o şeritten yalnızca okun gösterdiği yöne gidileceğini belirtir. Kavşağa yaklaşmadan (kesik çizgi varken) doğru şeride geçilmelidir.\n• Hız Kesici Kasisler: Okul, hastane ve yaya yoğunluğu olan bölgelerde hızı düşürmek için yerleştirilir. Kasislere yaklaşırken önceden frenle yavaşlanır; kasis üzerinden geçerken fren bırakılarak süspansiyon korunur.",
       },
     ],
     anahtarNoktalar: [
-      "Devamlı çizgi geçilemez, üzerinden sollama yapılamaz.",
-      "Kesik çizgide kurallara uygun şerit değişimi ve sollama serbesttir.",
-      "Kombine çizgide kendi tarafınızdaki çizgi türü geçerlidir.",
-      "Yaya geçidinde (zebra) yayaya ilk geçiş hakkı verilir.",
-      "Dur çizgisi, kırmızı ışıkta veya dur levhasında geçilmemesi gereken sınırdır.",
-      "Şerit yön okları o şeritten gidilebilecek yönü zorunlu kılar.",
-      "Yer işaretlemeleri levhalarla aynı hukuki bağlayıcılığa sahiptir.",
+      "Kesik çizgi: uygunsa sollama serbest · Devamlı çizgi: şerit değiştirme ve sollama yasak.",
+      "Kesik + devamlı yan yana ise kendi aracına yakın olan çizgiye uyulur.",
+      "Çift devamlı çizgi yolu bölünmüş yol durumuna getirir; karşıya geçilmez.",
+      "Taralı alanlara girilmez, duraklanmaz ve park edilmez.",
+      "Enine sıklaşan çizgiler yavaşlama uyarı çizgileridir.",
+      "Sarı devamlı kenar çizgisi duraklama/park yasağını bildirir.",
     ],
   },
   {
     id: "isikli-isaretler",
     dersId: "trafik",
-    baslik: "Işıklı Trafik İşaretleri",
+    baslik: "Işıklı Trafik İşaretleri ve Fasılalı Işıklar",
     ozet:
-      "Kırmızı, sarı, yeşil ışıkların anlamı, oklu ışık düzenleri ve trafik görevlisi önceliği.",
-    ikon: "flashlight",
-    okumaSuresiDk: 9,
-    kapakGorsel: "gecis-onceligi",
+      "Kırmızı, kırmızı+sarı, yeşil, sarı ışıkların anlamı; fasılalı kırmızı-sarı ile oklu ışık kuralları.",
+    ikon: "radio-button-on",
+    okumaSuresiDk: 7,
+    kapakGorsel: "isik-sirasi",
     bolumler: [
       {
-        baslik: "Üç renkli ışık sistemi",
+        baslik: "Standart Işık Döngüsü ve Renklerin KTK Anlamları",
         metin:
-          "Kırmızı ışık 'dur' anlamındadır; araç dur çizgisinden önce tam olarak durmalıdır, çizgi yoksa kavşağa girmeden durulur.\nSarı ışık, kırmızıya geçileceğini haber verir; bu ışıkta yola çıkılmaz, güvenle durulabiliyorsa durulur. Kırmızı ile birlikte yanan sarı ışık ise 'yeşile hazırlan, harekete geçmeye hazır ol' anlamındadır.\nYeşil ışık 'geç' anlamındadır; ancak kavşak boşsa, güvenliyse ve geçiş yaparken kavşakta tıkanıklık oluşturmayacaksa geçilir. Kavşak doluysa yeşil yansa bile girilmez.",
+          "Işıklı trafik işaret cihazlarında standart sıralama yukarıdan aşağıya Kırmızı → Sarı → Yeşil biçimindedir:\n\n• Kırmızı Işık: Yolun trafiğe kapalı olduğunu bildirir. Araç, dur çizgisinin (yoksa yaya geçidinin veya kavşak girişinin) gerisinde tamamen durur.\n• Kırmızı ile Birlikte Yanan Sarı Işık: Yolun trafiğe açılmak üzere (yeşil yanmak üzere) olduğunu bildirir. Sürücü harekete hazırlanır ancak yeşil yanmadan kavşağa girmez.\n• Yeşil Işık: Yolun trafiğe açık olduğunu bildirir. Sürücü, kavşak içinde kalmış araç veya yaya yoksa yoluna devam eder.\n• Yeşilden Sonra Tek Başına Yanan Sarı Işık: Yolun trafiğe kapanmak üzere (kırmızı yanmak üzere) olduğunu bildirir. Güvenle durabilecek mesafedeysen durulur; kavşak içindeysen veya ani fren arkadan çarpma tehlikesi yaratacaksa dikkatle geçilerek kavşak boşaltılır.",
+        gorsel: "isik-sirasi",
+        sinavTuzagi:
+          "'Kırmızı + Sarı birlikte yanıyorsa ne anlama gelir?' sorusu MEB klasiğidir: Yol trafiğe AÇILMAK üzeredir (harekete hazırlanılır). Tek başına sarı ise kapanmak üzeredir!",
       },
       {
-        baslik: "Oklu ışıklar ve yön kısıtlaması",
+        baslik: "Fasılalı (Yanıp Sönen) Kırmızı ve Sarı Işıklar",
         metin:
-          "Ok biçimli ışıklar, yalnızca gösterdikleri yön için geçerlidir ve o şerit için normal dairesel ışığın yerini alır. Örneğin sola dönüş oku yeşilse, o şeritten sadece sola dönülebilir; düz gidilemez. Birden fazla ok aynı anda yanabilir; bu durumda her ok kendi yönü için ayrı bir izin niteliğindedir.",
+          "Gece geç saatlerde veya düşük yoğunluklu kavşaklarda trafik lambaları yanıp sönen (fasılalı) moda geçebilir. Bu iki ışığın anlamı trafik levhalarıyla birebir eşdeğerdir:\n\n• Fasılalı Yanıp Sönen Kırmızı Işık: 'DUR' (sekizgen) trafik levhası ile aynı anlamdadır. Sürücü MUTLAKA tam olarak durmak, yolu kontrol etmek ve ilk geçiş hakkını diğer yoldaki araçlara verdikten sonra güvenli olduğunda geçmek zorundadır.\n• Fasılalı Yanıp Sönen Sarı Işık: 'YOL VER' (ters üçgen) trafik levhası ile aynı anlamdadır. Bu yerin yavaş ve dikkatli geçilmesini bildirir; tam durma zorunlu değildir ancak tehlike varsa durulur.",
+        egitmenNotu:
+          "Kolay kodlama: Fasılalı KIRMIZI = DUR (Kırmızı durdurur), Fasılalı SARI = YOL VER (Sarı uyarır ve yavaşlatır)!",
       },
       {
-        baslik: "Yanıp sönen ışıklar",
+        baslik: "Oklu Işıklar, Sesli Uyarılar ve Arızalı Işıklar",
         metin:
-          "Yanıp sönen sarı ışık, ışıklandırmanın devre dışı olduğu veya trafiğin az olduğu saatlerde kullanılır; sürücü kavşağa yaklaşırken yavaşlamalı ve dikkatle geçmelidir, bu bir 'kontrolsüz kavşak' uyarısı gibi değerlendirilir. Yanıp sönen kırmızı ışık ise 'dur' anlamındadır ve dur işareti gibi davranılır; genellikle hemzemin geçit ve özel tesis çıkışlarında görülür.",
-      },
-      {
-        baslik: "Yaya ışıkları",
-        metin:
-          "Yaya sinyalizasyonunda kırmızı insan figürü 'geçme', yeşil insan figürü 'geçebilirsin' anlamına gelir. Yeşil figür yanıp sönmeye başladığında yeni geçişe başlanmaz, geçiş yapmakta olan tamamlar. Bu sistem özellikle okul ve kalabalık kavşaklarda yaya güvenliğini artırır.",
-      },
-      {
-        baslik: "Öncelik sıralaması: görevli, ışık, levha, çizgi",
-        metin:
-          "Trafiği düzenlemede kesin bir öncelik hiyerarşisi vardır:\n1. Trafik görevlisinin (polis/zabıta) işaret ve talimatları\n2. Işıklı trafik işaretleri\n3. Trafik işaret levhaları\n4. Yer işaretlemeleri (yol çizgileri)\nBu sıralamada üstte olan, alttakini geçersiz kılar. Yani kavşakta bir trafik görevlisi varsa, ışık kırmızı bile olsa görevlinin işareti geçerlidir; görevli 'geç' derse sürücü geçer.",
-        gorsel: "gecis-onceligi",
-      },
-      {
-        baslik: "Arıza ve elektrik kesintisi durumları",
-        metin:
-          "Işıklı işaretin arızalı olduğu veya elektrik kesintisi yaşanan kavşaklarda, kavşak 'kontrolsüz kavşak' gibi değerlendirilir; sürücüler yavaşlar, sağdan gelene ve ana yoldaki araca öncelik verilerek dikkatle geçilir. Bu tür durumlarda hız kesmemek ciddi kazalara yol açar.",
+          "• Işıklı Oklar: Yalnızca okun gösterdiği yöne dönecek araçlar için geçerlidir. Düz geçişe kırmızı yanarken sağa/sola yeşil ok yanıyorsa o yöne dönülebilir; ancak dönüş yönündeki yaya geçidinde yeşil ışık alan yayalara ilk geçiş hakkı verilir.\n• Yeşil Işıkta Kavşağı Tıkama Yasağı: Yeşil ışık yansa dahi önümüzdeki trafik sıkışıksa ve kavşak ortasında kalma riski varsa kavşağa girilmez.\n• Trafik Işığı Arızalı/Sönükse: Sürücü sıradaki yetkiye bakar: varsa trafik levhalarına (DUR / YOL VER), levha da yoksa kontrolsüz kavşak (sağdan gelen) kurallarına göre dikkatle geçer.",
       },
     ],
     anahtarNoktalar: [
-      "Öncelik sırası: trafik görevlisi > ışıklı işaret > levha > yer işaretlemesi.",
-      "Sarı ışıkta yola çıkılmaz; güvenle durulabiliyorsa durulur.",
-      "Yeşilde bile kavşak doluysa girilmez.",
-      "Oklu yeşil ışık sadece gösterdiği yöne izin verir.",
-      "Yanıp sönen sarı = dikkatle yavaşlayarak geç, yanıp sönen kırmızı = dur.",
-      "Yeşil yaya figürü yanıp sönerken yeni geçişe başlanmaz.",
-      "Işık arızalıysa kavşak kontrolsüz kavşak kuralına göre geçilir.",
+      "Kırmızı + Sarı birlikte = yeşil yanmak üzere (harekete hazırlan).",
+      "Tek başına Sarı = kırmızı yanmak üzere (durabiliyorsan dur).",
+      "Fasılalı Kırmızı = DUR levhası (mutlaka dur, kontrol et, sonra geç).",
+      "Fasılalı Sarı = YOL VER levhası (yavaşla ve dikkatli geç).",
+      "Yeşil ışık yanıyor olsa da trafik polisi dur derse durulur; kavşak sıkışıksa kavşağa girilmez.",
     ],
   },
   {
     id: "gecis-ustunlugu",
     dersId: "trafik",
-    baslik: "Geçiş Hakkı ve Geçiş Üstünlüğü",
+    baslik: "Geçiş Üstünlüğü, Kavşak Kuralları ve Dar Yollar",
     ozet:
-      "Kavşaklarda kimin önce geçeceği, kontrolsüz kavşak kuralları ve öncelikli araçlara yol verme.",
-    ikon: "git-compare",
+      "CİPS geçiş üstünlüğü sırası, yaşam koridoru, kontrolsüz kavşaklar, dönel kavşak ve dar yolda karşılaşma.",
+    ikon: "git-merge",
     okumaSuresiDk: 11,
     kapakGorsel: "gecis-onceligi",
     bolumler: [
       {
-        baslik: "Geçiş hakkı ve geçiş üstünlüğü ayrımı",
+        baslik: "İşaret Öncelik Sırası ve Geçiş Üstünlüğü (CİPS)",
         metin:
-          "Geçiş hakkı, belirli trafik kurallarına göre bir yaya veya sürücünün diğerlerinden önce geçme hakkıdır (örneğin kontrolsüz kavşakta sağdaki araç). Geçiş üstünlüğü ise kanunla tanınmış, görev hâlindeki bazı araçların normal kuralların dışında öncelikli geçebilmesidir. İkisi farklı kavramlardır: geçiş hakkı durum bağımlıdır, geçiş üstünlüğü ise araca (görevliyse) tanınan sabit bir ayrıcalıktır.",
+          "Trafikte herhangi bir çelişki doğduğunda uyulacak mutlak hiyerarşi şudur: 1. Trafik Görevlisi → 2. Işıklı İşaret → 3. Trafik Levhası → 4. Yer İşaretlemesi.\n\nGeçiş üstünlüğü; görev sırasında belirli araç sürücülerinin can ve mal güvenliğini tehlikeye sokmamak şartıyla trafik kısıtlama ve yasaklarına bağlı olmamalarıdır. Bir aracın geçiş üstünlüğünü kullanabilmesi için GÖREV HÂLİNDE olması, sesli (siren) ve ışıklı (tepe lambası) uyarılarını aynı anda çalıştırması ve başkasının can-mal güvenliğini tehlikeye atmaması şarttır.\n\nBu araçlar bir kavşakta aynı anda karşılaşırlarsa öncelik sırası 'CİPS' kodlamasıyla ezberlenir:\n1. C — Cankurtaran (Ambulans) ve Organ/Doku Nakil Araçları\n2. İ — İtfaiye (Yangın ve kurtarma araçları)\n3. P — Polis, Jandarma, Trafik Zabıta ve Suçlu Takip/Koruma Araçları\n4. S — Sivil Savunma (AFAD) ve Acil Afet Araçları",
+        gorsel: "gecis-onceligi",
+        sinavTuzagi:
+          "DİKKAT: Cenaze araçlarının, belediye otobüslerinin, okul servislerinin ve kargo araçlarının GEÇİŞ ÜSTÜNLÜĞÜ YOKTUR! Organ ve doku nakil araçlarının ise 1. sırada geçiş üstünlüğü vardır.",
       },
       {
-        baslik: "Kontrolsüz kavşak kuralları",
+        baslik: "Yaşam (Fermuar) Koridoru ve Geçiş Üstünlüğüne Yol Verme",
         metin:
-          "Işık, levha veya görevli bulunmayan kontrolsüz kavşaklarda uygulanan temel kurallar:\n1. Ana yol - tali yol ilişkisi varsa, ana yoldaki araç geçiş hakkına sahiptir.\n2. Taşıtlar aynı önemde yoldaysa, sağdan gelen araca yol verilir.\n3. Dönüş yapan araç, doğrultusunu değiştirmeyen (düz giden) araca yol verir.\n4. Bölünmüş yola çıkan araç, bölünmüş yoldaki araca yol verir.\n5. Dar yoldan gelen araç, geniş yoldaki araca yol verir (eşit önemde yol varsayımı geçerli değilse).",
+          "Geçiş üstünlüğüne sahip bir aracın (örneğin ambulansın) sesli veya ışıklı uyarısını alan sürücüler derhal taşıt yolu üzerinde yer açmak, gerekirse durmak ve bu araçların tamamen geçmesini beklemek zorundadır.\n\nYoğun veya durmuş trafikte 'Fermuar (Yaşam Koridoru)' sistemi uygulanır: İki şeritli yollarda sol şeritteki araçlar sola, sağ şeritteki araçlar sağa yanaşarak ortada koridor açar. Üç veya daha fazla şeritli yollarda en sol şeritteki araçlar sola, diğer tüm şeritlerdeki araçlar sağa yanaşır; böylece acil araç en sol ile yan şerit arasından kesintisiz ilerler.",
+        gorsel: "cips-sirasi",
+        egitmenNotu:
+          "Ambulansın hemen arkasına takılıp 'peşinden hızlı geçeyim' demek hem ağır kural ihlalidir hem de ani frenle büyük kazaya yol açar!",
       },
       {
-        baslik: "Kavşakta dönüş öncelikleri",
+        baslik: "Kontrolsüz Kavşaklarda İlk Geçiş Hakkı Kuralları",
         metin:
-          "Kavşakta sola dönecek araç, karşıdan gelen ve düz geçecek veya sağa dönecek araca yol vermelidir. Kavşağa yaklaşırken şerit değiştirmeden, doğru şeritten ve zamanında sinyal vererek dönüş yapılmalıdır. Dönel (göbekli) kavşaklarda ise göbekteki (dönel kavşak içindeki) araç, göbeğe girmek isteyen araca göre önceliklidir.",
+          "Trafik polisi, ışık veya levha bulunmayan (kontrolsüz) kavşaklarda MEB sınavlarının en sık çıkan kuralları sırasıyla uygulanır:\n\n1. Bütün sürücüler doğru geçmekte olan TRAMVAYLARA ve bu yoldan geçen diğer araçlara yol verir.\n2. BÖLÜNMÜŞ YOLA çıkan araçlar, bu yoldan geçen araçlara yol verir.\n3. TALİ YOLDAN ana yola çıkanlar, ana yoldan geçenlere yol verir.\n4. GEÇİŞ YOLUNDAN (mülk, garaj, benzinlik) karayoluna çıkanlar, karayolundakilere yol verir.\n5. DÖNEL KAVŞAK dışındaki araçlar, dönel kavşak İÇİNDEKİ araçlara yol verir.\n6. MOTORSUZ TAŞITLAR (bisiklet, at arabası), LASTİK TEKERLEKLİ TRAKTÖR (LTT) ve İŞ MAKİNELERİ diğer tüm motorlu taşıtlara yol verir.\n7. DÖNÜŞ YAPAN sürücüler, doğru geçmekte olan araçlara (ve dönüş yönündeki yaya/bisikletlilere) yol verir.\n8. Yukarıdaki şartlar eşitse, HERKES SAĞINDAN GELEN ARACA ilk geçiş hakkını verir!",
+        sinavTuzagi:
+          "Kavşak sorularında önce 4 şeye bak: 1) Levha (DUR/YOL VER) var mı? 2) Traktör/iş makinesi/motorsuz araç var mı? 3) Dönen araç var mı? 4) Kalan eşit araçlarda kimin sağı boşsa o İLK geçer!",
       },
       {
-        baslik: "Yayaya geçiş hakkı",
+        baslik: "Eğimli ve Eğimsiz Dar Yollarda Karşılaşma",
         metin:
-          "Taşıt yoluna girmiş veya girmek üzere olan yayaya, özellikle yaya geçidinde, dönüş yapan tüm araçlar yol vermek zorundadır. Bu kural kırmızı ışıkta sağa dönüşe izin verilen kavşaklarda özellikle kritik önem taşır; sağa dönerken karşıdan gelen yayaya öncelik verilmelidir.",
-      },
-      {
-        baslik: "Geçiş üstünlüğü olan araçlar",
-        metin:
-          "Görev hâlindeyken şu araçlar geçiş üstünlüğüne sahiptir: ambulans, itfaiye, polis ve jandarma araçları, sivil savunma araçları, cenaze ve kan/organ/doku taşıyan araçlar. Bu araçlar sesli (siren) ve/veya ışıklı (led/flaşör) uyarı verdiğinde, diğer tüm sürücüler hızını azaltıp mümkünse sağa yanaşarak yol vermek zorundadır. Bu araçlar görev hâlinde kırmızı ışıkta bile, kavşağı kontrol ederek dikkatli biçimde geçebilir; ancak bu, diğer sürücülere onlara yol verme yükümlülüğünü kaldırmaz.",
-      },
-      {
-        baslik: "Geçiş üstünlüğünün sınırları",
-        metin:
-          "Geçiş üstünlüğü, o aracın her türlü kural ihlaline hakkı olduğu anlamına gelmez; sürücü yine de dikkatli olmalı ve trafik güvenliğini tehlikeye atmamalıdır. Diğer sürücüler ise siren/flaşör sesini duyduklarında panik yapmadan, aniden fren yapmadan güvenli şekilde sağa çekilmelidir.",
+          "İki aracın yan yana geçemeyeceği kadar dar yollarda karşılaşma hâlinde:\n• Eğimli (rampa) dar yollarda: İNEN araç sürücüsü, ÇIKAN araç sürücüsüne yol vermek zorundadır (gerekirse geri manevra yapıp sığınma cebine girer).\n• Eğimsiz (düz) dar yollarda: Büyük ve ağır araçlar küçük ve manevrası kolay araçlara yol verir. Geçiş önceliği sırası: Otomobil → Minibüs → Kamyonet → Otobüs → Kamyon → Arazi Taşıtı → LTT (Traktör) → İş Makinesi → Motorsuz Taşıt.",
+        tablo: {
+          baslik: "Dar Yolda Geçiş Önceliği Özeti",
+          kolonlar: ["Yol Durumu", "İlk Geçiş Hakkı Kimdedir?"],
+          satirlar: [
+            ["Eğimli dar yol", "ÇIKAN araç önceliklidir (inen araç yol verir)."],
+            ["Eğimsiz dar yol (Otomobil vs Kamyon)", "Otomobil önce geçer (Kamyon yol verir)."],
+            ["Eğimsiz dar yol (Otobüs vs Minibüs)", "Minibüs önce geçer (Otobüs yol verir)."],
+            ["Her türlü dar yol (Traktör / Motorsuz)", "Traktör ve motorsuz taşıtlar diğerlerine yol verir."],
+          ],
+        },
       },
     ],
     anahtarNoktalar: [
-      "Kontrolsüz kavşakta eşit yollarda sağdaki araca öncelik verilir.",
-      "Ana yoldaki araç, tali yoldaki araca göre her zaman önceliklidir.",
-      "Dönüş yapan araç, düz gidene ve karşıdan gelene yol verir.",
-      "Ambulans, itfaiye, polis görevdeyken geçiş üstünlüğüne sahiptir.",
-      "Öncelikli araç sireni duyulduğunda sağa yanaşıp yol verilir.",
-      "Sağa dönerken karşıdan gelen yayaya her zaman öncelik verilir.",
-      "Dönel kavşakta göbekteki araç, girmek isteyene göre önceliklidir.",
+      "CİPS sırası: 1-Cankurtaran/Organ Nakil, 2-İtfaiye, 3-Polis/Zabıta, 4-Sivil Savunma.",
+      "Cenaze aracının geçiş üstünlüğü yoktur; görev + siren/tepe lambası şarttır.",
+      "Kontrolsüz kavşakta tramvay, ana yol, dönel kavşak içi ve düz giden önceliklidir.",
+      "Traktör (LTT), iş makinesi ve motorsuz taşıtlar diğer motorlu araçlara yol verir.",
+      "Eşit şartlarda her zaman sağdan gelen araca yol verilir (sağı boş olan önce geçer).",
+      "Eğimli dar yolda inen çıkana, eğimsiz dar yolda ağır araç hafif araca yol verir.",
     ],
   },
   {
     id: "hiz-kurallari",
     dersId: "trafik",
-    baslik: "Hız Kuralları ve Takip Mesafesi",
+    baslik: "Hız Sınırları, Takip Mesafesi ve Araç Çekme",
     ozet:
-      "Yol ve araç türüne göre hız sınırları, güvenli takip mesafesi ve fren/duruş mesafesi hesabı.",
+      "Araç türlerine göre güncel hız sınırları, YİD 140 km/s, okul önü 30 km/s, takip mesafesi ve çekme-çekilme.",
     ikon: "speedometer",
-    okumaSuresiDk: 12,
+    okumaSuresiDk: 10,
     kapakGorsel: "hiz-tablosu",
     bolumler: [
       {
-        baslik: "Otomobil için azami hız sınırları",
+        baslik: "Araç Türlerine Göre Güncel Yasal Hız Sınırları",
         metin:
-          "Otomobiller için Karayolu Trafik Yönetmeliği'nde belirlenen genel azami hızlar şöyledir:\n• Yerleşim yeri içi: 50 km/s\n• Yerleşim yeri dışı, şehirler arası çift yönlü (bölünmemiş) yol: 90 km/s\n• Bölünmüş yol (yön ayrımı yapılmış yol): 110 km/s\n• Otoyol: 130 km/s\nBu sınırlar 'azami', yani en fazla izin verilen hızlardır; hava, yol ve trafik durumu kötüyse (sis, yağmur, kar, yoğun trafik) bu sınırların altına inilmesi zorunludur.",
+          "Hız sınırları, yolun sınıfına (yerleşim içi, şehirler arası çift yönlü, bölünmüş yol, otoyol) ve aracın türüne göre belirlenir. Türkiye'de otomobiller için KGM otoyollarında hız sınırı 130 km/s, Yap-İşlet-Devret (YİD) otoyollarında ise 140 km/s olarak uygulanmaktadır. Okul, hastane ve yaya yoğunluklu bölgelerde levha ile 30 km/s sınırı getirilir.\n\nOtoyollarda asgari (en az) hız sınırı 40 km/s, şehirler arası normal yollarda ise 15 km/s'dir. Römork veya yarı römork takılı araçlar, kendi sınıfının azami hız sınırından 10 km/s daha düşük hızla gitmek zorundadır. Hız denetimlerinde mevzuat gereği %10 tolerans uygulanır.",
         gorsel: "hiz-tablosu",
+        tablo: {
+          baslik: "KTK Güncel Azami Hız Sınırları (km/s)",
+          kolonlar: ["Araç Türü", "Yerleşim İçi", "Çift Yön", "Bölünmüş", "Otoyol"],
+          satirlar: [
+            ["Otomobil (M1)", "50", "90", "110", "130 / 140*"],
+            ["Minibüs / Otobüs", "50", "80", "90", "100"],
+            ["Kamyonet", "50", "80", "85", "95"],
+            ["Panelvan", "50", "85", "100", "110"],
+            ["Kamyon / Çekici", "50", "80", "85", "90"],
+            ["Motosiklet (L3)", "50", "80", "90", "100"],
+            ["Tehlikeli Madde", "30", "50", "60", "70"],
+            ["Traktör (LTT)", "20", "30", "40", "Giremez"],
+          ],
+        },
+        sinavTuzagi:
+          "Tehlikeli madde taşıyan araçların hız sınırlarını ezberle: 30 - 50 - 60 - 70 km/s! Ve yerleşim dışı yollarda öndeki aracı EN AZ 50 METRE mesafeden takip etmek zorundadırlar.",
       },
       {
-        baslik: "Diğer araç türlerinde hız",
+        baslik: "Takip Mesafesi ve 2 Saniye (88-89) Kuralı",
         metin:
-          "Minibüs, kamyonet gibi araçlarda hız sınırları otomobile göre biraz daha düşük olabilir; kamyon, otobüs ve römork çeken araçlarda ise otoyol ve bölünmüş yollarda daha da düşük sınırlar uygulanır çünkü bu araçların durma mesafesi ve devrilme riski daha yüksektir. Motosikletler için sınırlar otomobillere göre daha düşüktür (örneğin otoyol 100 km/s). Yeni sürücüler (ilk 1 yıl) için bazı hız sınırları daha da düşük tutulabilir.",
-      },
-      {
-        baslik: "Asgari (minimum) hız sınırı",
-        metin:
-          "Otoyollarda ve bazı bölünmüş yollarda çok düşük hızla seyretmek de trafiği tehlikeye atar; bu nedenle asgari hız sınırı konulabilir ve mavi mecburiyet levhasıyla gösterilir. Asgari hızın altında seyretmek gerektiğinde (arıza, yavaş araç) dörtlü flaşör yakılıp sağ şeride geçilmelidir.",
-      },
-      {
-        baslik: "Takip mesafesi ve 2 saniye kuralı",
-        metin:
-          "Takip mesafesi, öndeki araca güvenle tepki verilebilecek uzaklıktır. Klasik kural, aracın hızının en az yarısı kadar metre bırakılmasıdır (örneğin 90 km/s'te en az 45 metre). Günümüzde daha pratik olan '2 saniye kuralı' kullanılır: öndeki araç sabit bir noktayı (levha, direk) geçtiğinde zihinden '1000-bir, 1000-iki' diye sayılır; siz o noktaya bu süre dolmadan ulaşıyorsanız takip mesafesi yetersizdir. Yağmur, sis, kar gibi olumsuz koşullarda bu süre 4-6 saniyeye çıkarılmalıdır.",
+          "Takip mesafesi, aracın hızının kilometre/saat cinsinden sayısal değerinin EN AZ YARISI kadar metredir. Bu mesafe aynı zamanda aracın 2 saniyede katettiği yola eşittir:\n• 60 km/s → en az 30 m\n• 90 km/s → en az 45 m\n• 110 km/s → en az 55 m\n• 120 km/s → en az 60 m\n\nPratik ölçüm için '88-89 kuralı' kullanılır: Öndeki araç yol kenarındaki sabit bir nesneyi (ağaç, direk, levha) geçtiğinde içinizden 'seksen sekiz, seksen dokuz' sayın. Sayım bitmeden o noktaya ulaşırsanız öndeki araca çok yakınsınız demektir. Yağmur, kar, sis, buzlanma ve ağır yük durumlarında takip mesafesi mutlaka artırılmalıdır.",
         gorsel: "takip-mesafesi",
+        egitmenNotu:
+          "Kolon hâlinde (konvoy olarak) giden araçların arasında, başka bir aracın güvenle sollayıp girebileceği kadar açıklık bırakılması da yasal zorunluluktur.",
       },
       {
-        baslik: "Duruş mesafesinin bileşenleri",
+        baslik: "Hızın Azaltılması Gereken Yerler ve Araç Çekme Kuralları",
         metin:
-          "Duruş mesafesi iki bölümden oluşur:\n1. Tepki (algılama-karar) mesafesi: Tehlikeyi görüp fren pedalına basana kadar geçen sürede alınan yoldur; sürücünün dikkat düzeyine, yorgunluğuna ve hıza bağlıdır.\n2. Fren mesafesi: Frene basıldıktan sonra aracın tamamen durana kadar aldığı yoldur; hız arttıkça bu mesafe hızın karesiyle orantılı olarak (kat kat) artar.\nBu iki mesafenin toplamı toplam duruş mesafesini verir. Örneğin 50 km/s'te birkaç metre olan fren mesafesi, 120 km/s'te çok daha fazla artar.",
-      },
-      {
-        baslik: "Zemin durumunun etkisi",
-        metin:
-          "Islak asfaltta fren mesafesi kuru asfalta göre belirgin şekilde uzar; buzlu veya karlı zeminde bu mesafe kat kat daha da artar ve lastik-yol tutunması ciddi biçimde azalır. Bu koşullarda hem hız düşürülmeli hem takip mesafesi artırılmalıdır. Yağışın ilk dakikalarında yol yüzeyindeki yağ ve toz kalıntıları suyla karışıp yolu daha da kaygan hâle getirebilir.",
-      },
-      {
-        baslik: "Hız ve çarpma etkisi",
-        metin:
-          "Hız arttıkça çarpma anındaki kinetik enerji karesel olarak büyür; bu yüzden hızı iki katına çıkarmak, çarpma etkisini yaklaşık dört katına çıkarır. Bu fiziksel gerçek, hız sınırlarının neden bu kadar sıkı uygulandığını ve şehir içinde 50 km/s sınırının neden hayat kurtardığını açıklar.",
+          "Sürücüler; kavşaklara, dönemeçlere (virajlara), tepe üstlerine, yaya/okul geçitlerine, hemzemin geçitlere, tünellere, dar köprü ve menfezlere ve yol yapım alanlarına yaklaşırken hızlarını mutlaka azaltmak zorundadır.\n\nArızalı Bir Aracın Çekilmesi (MEB Klasik Kuralları):\n• Çekilen aracın ağırlığı, çeken aracın taşıma sınırından fazla olamaz ve çekilen araçta sürücü dışında YOLCU BULUNMAZ.\n• İki araç arasındaki bağlantı (halat/zincir) en fazla 5 METRE olabilir; uzunluk 2,5 metreyi aşarsa ortaya gündüz kırmızı bez, gece kırmızı ışık/yansıtıcı bağlanır.\n• Normal arızalı araç çekilirken azami hız 20 km/s'dir.\n• Çekilen aracın FRENİ BOZUKSA halat kullanılmaz; en fazla 1 METRE uzunluğunda çeki demiri ile bağlanır ve hız en fazla 15 km/s olur.",
       },
     ],
     anahtarNoktalar: [
-      "Yerleşim yeri içi otomobil hızı 50 km/s.",
-      "Bölünmüş yolda 110 km/s, otoyolda azami 130 km/s.",
-      "Takip mesafesi için pratik yöntem: 2 saniye kuralı.",
-      "Duruş mesafesi = tepki mesafesi + fren mesafesi.",
-      "Hız iki katına çıkınca çarpma etkisi yaklaşık dört katına çıkar.",
-      "Islak/buzlu yolda fren mesafesi uzar; hız düşürülmelidir.",
-      "Kötü hava/yol/trafik koşulunda azami hızın altına inilmesi zorunludur.",
+      "Otomobil hız sınırları: 50 (yerleşim) / 90 (çift yön) / 110 (bölünmüş) / 130 (KGM) - 140 (YİD otoyol).",
+      "Okul ve hastane önlerinde hız sınırı 30 km/s, otoyolda asgari hız 40 km/s'dir.",
+      "Tehlikeli madde taşıyan araç: 30/50/60/70 km/s ve en az 50 metre takip mesafesi.",
+      "Takip mesafesi = Hız ÷ 2 metre = 2 saniye (88-89 kuralı).",
+      "Çekme: halat max 5 m (20 km/s); freni bozuk araçta max 1 m çeki demiri (15 km/s), yolcu alınmaz.",
     ],
   },
   {
     id: "sollama",
     dersId: "trafik",
-    baslik: "Geçme (Sollama) Kuralları",
+    baslik: "Sollama (Öndeki Aracı Geçme) ve Manevra Kuralları",
     ozet:
-      "Sollamanın güvenli yapılış sırası, yasak olduğu yerler ve sollanan aracın sorumlulukları.",
+      "5 adımlı güvenli sollama tekniği, sollamanın yasak olduğu yerler, sağdan geçiş istisnaları ve dönüş kuralları.",
     ikon: "swap-horizontal",
     okumaSuresiDk: 9,
     kapakGorsel: "sollama-kural",
     bolumler: [
       {
-        baslik: "Sollama nedir ve genel kural",
+        baslik: "Güvenli Sollama Aşamaları (5 Altın Adım)",
         metin:
-          "Sollama (geçme), aynı yönde seyreden ve önde bulunan bir aracın yanından geçilerek önüne geçilmesidir. Türkiye'de trafik sağdan akar, bu nedenle sollama kural olarak soldan yapılır. Sağdan geçme yalnızca öndeki aracın sola dönüş sinyali verip yavaşladığı veya şerit sayısı buna uygun olduğu özel durumlarda mümkündür.",
+          "Öndeki bir aracı geçme (sollama) kural olarak SOLDAN yapılır ve en yüksek kaza riski taşıyan manevralardan biridir. Güvenli sollama şu 5 sırayla yapılır:\n\n1. Kontrol Et: Arkadan gelen bir aracın seni sollamaya başlamadığından, öndeki aracın başka bir aracı sollamadığından ve karşı şeridin/görüşün yeterince boş olduğundan emin ol.\n2. Sol Sinyal Ver ve Uyar: Sol şeride geçmeden önce sol sinyalini yak; gece uzun-kısa far (selektör), gündüz gerekirse kısa korna ile niyetini bildir.\n3. Geçiş Yap: Öndeki araca takip mesafesi kadar yaklaşıp yumuşak direksiyonla sol şeride çık ve hız farkı oluşturarak aracı geç.\n4. Aynada Gör: Geçtiğin aracı iç dikiz aynasından (tamamını) görünceye kadar sol şeritte ilerle; asla hemen önüne kırma.\n5. Sağ Sinyalle Dön: Sağ sinyalini vererek kendi şeridine güvenli şekilde dön ve sinyali kapat.",
+        gorsel: "sollama-kural",
+        egitmenNotu:
+          "Sınav sorusu: 'Geçilen araç sürücüsü ne yapmalıdır?' Cevap: Hızını ARTIRMAZ, yolun sağına yanaşır, gerekirse yavaşlayarak sollayan araca yardımcı olur!",
       },
       {
-        baslik: "Doğru sollama sırası",
+        baslik: "Sollamanın Kesinlikle Yasak Olduğu Yerler",
         metin:
-          "Güvenli bir sollama şu adımlarla yapılır:\n1. Arka ve yan aynalar ile kör nokta kontrol edilir.\n2. Sol sinyal verilir.\n3. Karşı yön ve sol şerit tamamen boşsa hızlanarak şeride geçilir.\n4. Öndeki araç güvenle geçildikten sonra sağ sinyal verilerek eski şeride dönülür.\n5. Şeride dönüldükten sonra sinyal kapatılır.\nSollama sırasında hız, geri dönüşü güvenle tamamlayacak kadar yeterli olmalıdır; yetersiz hızla başlanan sollama karşıdan gelen araçla çarpışma riski oluşturur.",
+          "Aşağıdaki yerlerde görüş kısıtlılığı ve yüksek çarpışma riski nedeniyle öndeki aracı geçmek KESİNLİKLE YASAKTIR:\n1. Geçmenin herhangi bir trafik işareti (levha veya devamlı çizgi) ile yasaklandığı yerlerde\n2. Görüş yetersizliği olan TEPE ÜSTÜNE ve DÖNEMEÇLERE (virajlara) yaklaşırken\n3. YAYA VE OKUL GEÇİTLERİNE yaklaşırken\n4. KAVŞAKLARDA ve kavşak yaklaşımlarında\n5. HEMZEMİN (demir yolu) geçitlerinde\n6. Gidiş-gelişe ayrılmış tek şeritli DAR KÖPRÜ ve TÜNELLERDE\n\nSağdan Geçişin Serbest Olduğu İstisnalar: Sola dönüş yapmak için yolun soluna yanaşmış araçların sağından, yolun ortasından giden tramvayların sağından ve görev hâlinde sağ şeridi yavaş akan çok şeritli yollarda kendi şeridinden geçilebilir.",
+        sinavTuzagi:
+          "Motosiklet ve bisikletlileri sollarken rüzgâr savrulmasına karşı en az 1–1,5 metre yanal güvenlik boşluğu bırakılmalıdır.",
       },
       {
-        baslik: "Sollamanın yasak olduğu yerler",
+        baslik: "Sağa ve Sola Dönüş Kuralları",
         metin:
-          "Sollama şu yerlerde yasaktır:\n1. Dönemeç (viraj) ve tepe üstü gibi görüşün kısıtlı olduğu yerlerde\n2. Yaya ve okul geçitlerinde\n3. Kavşaklarda (ışıklı kavşaklarda geçiş serbestse istisna olabilir)\n4. Köprü ve tünellerde, bunlara yaklaşım bölgelerinde\n5. Devamlı yer işaretlemesi (çizgi) bulunan yerlerde\n6. Görüş mesafesinin yetersiz olduğu sis, kar, şiddetli yağmur gibi hava koşullarında\nBu yerlerin ortak özelliği, karşıdan gelebilecek bir aracın önceden görülememesi veya ani hareket riskinin yüksek olmasıdır.",
-      },
-      {
-        baslik: "Sollanan aracın görevleri",
-        metin:
-          "Sollanmakta olan araç sürücüsü hızını artırmamalı, mümkünse sağa yanaşarak sollayan aracın işini kolaylaştırmalıdır. Sollama tamamlanana kadar şerit değiştirmemeli ve ani manevralardan kaçınmalıdır. Karşıdan araç geliyorsa veya sollayan araç henüz güvenle tamamlayamamışsa, sollanan araç hız kesip yol vermelidir.",
-      },
-      {
-        baslik: "Kolon (sıra) hâlinde sollama",
-        metin:
-          "Birden fazla aracın art arda gittiği bir kolonu sollarken, tüm kolonu bir kerede geçmeye çalışmak yerine karşı şeridin uzun süre boş olduğundan kesin emin olunmalıdır. Kalabalık kolonlarda sollamaya başlamak, ortada karşıdan araç çıkması hâlinde geri dönüşü zorlaştırdığından yüksek risklidir.",
-      },
-      {
-        baslik: "Motosiklet ve bisikletlileri sollama",
-        metin:
-          "Motosiklet ve bisikletlileri sollarken normal bir otomobile göre daha fazla yanal boşluk (en az 1-1,5 metre) bırakılmalıdır; çünkü bu araçlar rüzgâr, çukur gibi etkenlerle ani denge kaybedebilir. Sollama sonrası hemen öne kesmek yerine güvenli mesafe bırakılarak şeride dönülmelidir.",
+          "• Sağa Dönüş (DAR KAVİSLE): Sağ şeride geçilir, sağ sinyal verilir, hız azaltılır, dar bir kavisle girilecek yolun en sağ şeridine dönülür. Dönüş yönündeki yaya ve bisikletlilere ilk geçiş hakkı verilir.\n• Sola Dönüş (GENİŞ KAVİSLE): Sol şeride (veya gidişe ayrılan en sol şeride) geçilir, sol sinyal verilir, hız azaltılır, kavşağa gelince karşıdan düz gelen araçlara yol verilir ve geniş bir kavisle girilecek yolun sağ şeridine (çok şeritlide uygun şeride) dönülür.\n• Dönel Kavşaklarda Dönüş: Kavşak içine girmeden önce dönel kavşak içindeki araçlara yol verilir; sola veya geriye (U) dönülecekse orta adaya yakın şeritten girilir.",
       },
     ],
     anahtarNoktalar: [
-      "Sollama kural olarak soldan yapılır.",
-      "Doğru sıra: aynaları kontrol et, sinyal ver, geç, sinyal ver, dön.",
-      "Viraj, tepe üstü, kavşak, köprü ve tünelde sollama yasaktır.",
-      "Devamlı çizgi bulunan yerde sollama yapılamaz.",
-      "Sollanan araç hızını artırmaz, sağa yanaşarak kolaylaştırır.",
-      "Motosiklet/bisiklet sollarken en az 1-1,5 m yanal boşluk bırakılır.",
-      "Kalabalık kolon sollamada karşı şeridin uzun süre boş olması gerekir.",
+      "Sollama kural olarak soldan yapılır: Ayna/kontrol → Sol sinyal → Geçiş → Aynada gör → Sağ sinyalle dön.",
+      "Sollanan araç hızını artırmaz, sağa yanaşır ve şerit değiştirmez.",
+      "Viraj, tepe üstü, kavşak, yaya/okul geçidi, köprü, tünel ve hemzemin geçitte sollama yasaktır.",
+      "Sağa dönüş DAR kavisle, sola dönüş GENİŞ kavisle yapılır.",
+      "Dönüş yapan sürücü her zaman karşıdan düz gidene ve yaya/bisikletliye yol verir.",
     ],
   },
   {
     id: "duraklama-park",
     dersId: "trafik",
-    baslik: "Duraklama ve Park Etme Kuralları",
+    baslik: "Duraklama, Park Etme ve Kritik Mesafeler",
     ozet:
-      "Duraklama ile park arasındaki fark, yasak olan yerler ve park etme tekniklerinde dikkat edilecekler.",
+      "5 dakikalık duraklama sınırı, KTK'nın 5m-15m-30m-100m-150m yasak mesafeleri ve eğimli yolda park tekniği.",
     ikon: "car",
     okumaSuresiDk: 9,
     kapakGorsel: "park-yasak",
     bolumler: [
       {
-        baslik: "Duraklama ve park etme farkı",
+        baslik: "Duraklama ve Park Yasakları ile Kritik KTK Mesafeleri",
         metin:
-          "Duraklama, trafik ve yol durumunun gerektirdiği hâller dışında; yolcu indirme/bindirme, yükleme/boşaltma gibi nedenlerle aracın kısa süreli (genellikle sürücüsü araçtan ayrılmadan) durdurulmasıdır. Park etme ise sürücünün araçtan ayrılarak aracı belirsiz bir süre için bırakmasıdır. Bu ayrım, hangi yerlerde hangi yasakların uygulanacağını belirlemede önemlidir; duraklama yasağı olan her yerde park da yasaktır ama bunun tersi değildir (bazı yerlerde kısa duraklama serbestken park yasak olabilir).",
-      },
-      {
-        baslik: "Duraklamanın yasak olduğu yerler",
-        metin:
-          "Duraklamak şu yerlerde yasaktır:\n1. Yaya ve okul geçitleri üzerinde\n2. Kavşaklar, kavşak yakını ve dönemeçlerde\n3. Tünel, köprü ve bunlara yaklaşım bölgelerinde\n4. Görüş mesafesinin yetersiz olduğu tepe üstü ve viraj gibi yerlerde\n5. Duraklamanın yasaklandığını belirten levha bulunan yerlerde\n6. Işıklı veya işaretli kavşaklarda geçişi engelleyecek şekilde",
+          "Duraklama en fazla 5 dakika süren kısa beklemedir; 5 dakikayı aşarsa park etme sayılır. Duraklamanın yasak olduğu her yerde park etmek de kesinlikle yasaktır; ancak park yasağı olan bazı yerlerde (örneğin kesik sarı kenar çizgisinde) kısa süreli duraklama yapılabilir.\n\nKTK'ya göre sınavda en çok çıkan mesafe kuralları şunlardır:\n• Kavşak, tünel, köprü, rampa ve bağlantı yollarına: Yerleşim yeri içinde 5 METRE, yerleşim yeri dışında 100 METRE mesafe içinde duraklama ve park yasaktır.\n• Yangın musluklarına her iki yönden 5 METRE mesafe içinde park yasaktır.\n• Kamu hizmeti yapan yolcu taşıtlarının (otobüs, minibüs, tramvay) durak levhalarına her iki yönden 15 METRE mesafe içinde park yasaktır.\n• Alt ve üst geçitler ile köprülere 10 METRE, bina/okul/hastane/garaj giriş-çıkışlarına 5 METRE mesafe içinde park yasaktır.\n• Engelli park yerlerine yetkisiz park etmek ve çift sıra park yapmak yasaktır.",
         gorsel: "park-yasak",
+        tablo: {
+          baslik: "MEB Sınavında En Sık Sorulan Mesafeler",
+          kolonlar: ["Yer / Durum", "Yasal Mesafe"],
+          satirlar: [
+            ["Kavşak / geçit / bağlantı (yerleşim içi)", "5 metre"],
+            ["Yangın musluğu & bina giriş-çıkışı", "5 metre"],
+            ["Alt/üst geçit ve köprü", "10 metre"],
+            ["Otobüs / tramvay durak levhası", "15 metre"],
+            ["Arıza reflektörü (yerleşim içi / dışı)", "30 m / 150 m"],
+            ["Kavşak / tepe / viraj (yerleşim dışı)", "100 metre"],
+          ],
+        },
       },
       {
-        baslik: "Park etmenin ek yasakları",
+        baslik: "Eğimli (Yokuş) Yollarda Doğru Park Tekniği",
         metin:
-          "Duraklamanın yasak olduğu her yerde park etmek de yasaktır. Bunlara ek olarak park etmek şu yerlerde de yasaktır:\n1. Yangın musluğu, hidrant çevresinde belirli bir mesafe içinde\n2. Engelli park yerlerinde (yetkisiz kullanım)\n3. Otobüs, taksi ve dolmuş duraklarında\n4. Bina ve tesislerin araç giriş-çıkış (geçiş) yolları önünde\n5. Başka bir aracın çıkışını veya trafik akışını engelleyecek şekilde\n6. Taşıt yolunun karşı tarafında park edilmiş araçla çift sıra oluşturarak",
-      },
-      {
-        baslik: "Engelli ve yaşlı bireylere yönelik park kuralları",
-        metin:
-          "Engelli park yerleri, üzerinde tekerlekli sandalye sembolü bulunan alanlardır ve sadece uygun engelli park kartı olan araçlar için ayrılmıştır. Bu alanları yetkisiz kullanmak trafik cezasına tabidir. Bazı yerleşim yerlerinde ücretli/kontrollü park alanları (mavi kart, parkomat) bulunur; süre aşımı ayrıca cezalandırılır.",
-      },
-      {
-        baslik: "Doğru park teknikleri",
-        metin:
-          "Park ederken araç, yol kenarına paralel, dik veya çapraz olacak şekilde levha ve çizgilerle belirtilen düzene uygun bırakılmalıdır. Yokuş yukarı park ederken ön tekerlekler yola doğru (yoldan uzağa) çevrilir; yokuş aşağı park ederken tekerlekler kaldırıma doğru çevrilir; bu, el freni boşalsa bile aracın kontrolsüz kaymasını önler. Park sonrası el freni çekilmeli, vites (özellikle manuel araçlarda) uygun konuma alınmalıdır.",
-      },
-      {
-        baslik: "Gece park etme kuralları",
-        metin:
-          "Yerleşim yeri dışındaki yollarda gece park edilen araçlarda park lambaları (veya yansıtıcı işaretler) açık bırakılmalı, mümkünse araç yol dışına çekilmelidir; aksi hâlde geceleyin fark edilmeyen park edilmiş araç ciddi kazalara neden olabilir.",
+          "Eğimli yollarda park ederken el freninin boşalması ihtimaline karşı tekerlek yönü ve vites seçimi hayati önem taşır:\n\n• Yokuş YUKARI Park: Motor durdurulur, el freni çekilir, vites 1. VİTESE (otomatikte P) alınır ve ön tekerlekler YOLA DOĞRU (sola) çevrilir. Böylece araç geriye kayarsa sağ ön lastik kaldırıma yaslanıp aracı durdurur.\n• Yokuş AŞAĞI Park: Motor durdurulur, el freni çekilir, vites GERİ VİTESE (R) alınır ve ön tekerlekler KALDIRIMA DOĞRU (sağa) çevrilir. Araç öne kayarsa lastik kaldırıma dayanır.\n• Yerleşim Dışında Gece Park: Araç mümkünse taşıt yolu dışına (banket dışına) alınır; zorunlu olarak yol kenarında bırakılırsa park lambaları yakılır ve gerekli hâlde reflektör konur.",
+        gorsel: "park-egim",
+        egitmenNotu:
+          "Kaldırımsız bir yokuşta park ediyorsan tekerlekleri her iki durumda da yolun dışına (sağa) çevir ki kayarsa trafiğin içine girmesin!",
       },
     ],
     anahtarNoktalar: [
-      "Duraklama kısa süreli beklemedir, park ise aracı bırakmaktır.",
+      "Duraklama en fazla 5 dakikadır; aşarsa park sayılır.",
       "Duraklamanın yasak olduğu her yerde park da yasaktır.",
-      "Kavşak, geçit, köprü, tünel ve virajlarda duraklama yasaktır.",
-      "Yangın musluğu, engelli yeri ve durak önüne park edilmez.",
-      "Başkasının çıkışını engelleyecek park yapılamaz.",
-      "Yokuşta park ederken tekerlekler yola veya kaldırıma çevrilir.",
-      "Yerleşim yeri dışında gece park edilen araçta park lambası açılır.",
+      "Kavşak/yangın musluğu/giriş-çıkışa 5 m, durak levhasına 15 m, yerleşim dışı kavşağa 100 m yaklaşma.",
+      "Yokuş yukarı park: tekerlekler YOLA (sola) + 1. vites; yokuş aşağı: tekerlekler KALDIRIMA (sağa) + geri vites.",
+      "Arıza reflektörü yerleşim içinde 30 m, yerleşim dışında 150 m mesafeden görünecek şekilde konur.",
     ],
   },
   {
     id: "yaya-gecit",
     dersId: "trafik",
-    baslik: "Yaya, Okul ve Hemzemin Geçitler",
+    baslik: "Yaya, Okul ve Hemzemin (Demir Yolu) Geçitleri",
     ozet:
-      "Yaya önceliği, okul geçidinde dikkatli davranış ve demir yolu geçitlerinde güvenlik kuralları.",
+      "Yayaya mutlak ilk geçiş hakkı, görme engelli yayalar, okul servisi DUR ışığı ve hemzemin geçit güvenliği.",
     ikon: "walk",
     okumaSuresiDk: 8,
     kapakGorsel: "yaya-gecit-diyagram",
     bolumler: [
       {
-        baslik: "Yaya geçidinde temel kural",
+        baslik: "Yaya Geçidinde Mutlak Öncelik ve Görme Engelli Yayalar",
         metin:
-          "Yaya geçidine yaklaşan sürücü hızını azaltmalı; geçitte olan veya geçmek üzere olan yayaya her koşulda ilk geçiş hakkını vermelidir. Yaya geçidi üzerine hiçbir şekilde araç durdurulamaz, park edilemez; trafik sıkışıklığında bile geçit boş tutulmalıdır. Işıksız yaya geçitlerinde sürücü, yaya geçitten geçmeye başlamamış olsa da yaklaşan yayanın niyetini gözeterek yavaşlamalıdır.",
-        gorsel: "yol-cizgileri",
+          "Görevli kişi veya ışıklı trafik işareti bulunmayan ancak trafik işareti veya levhalarla belirlenmiş yaya ve okul geçitlerine yaklaşan bütün sürücüler hızlarını azaltmak, geçitten geçen veya geçmek üzere olan yayalara DURARAK ilk geçiş hakkını vermek zorundadır.\n\nYaya geçidi üzerinde duraklamak, park etmek ve öndeki aracı sollamak kesinlikle yasaktır. Trafik sıkışıklığında dahi geçit çizgileri boş bırakılır. Beyaz baston taşıyan görme engelli yayalar ile tekerlekli sandalyeli, yaşlı veya çocuk yayalar görüldüğünde araç tam olarak durdurulur ve güvenle karşıya geçmeleri beklenir.",
+        gorsel: "yaya-gecit-diyagram",
+        egitmenNotu:
+          "Yan şeritteki bir araç yaya geçidi önünde durduysa sen asla yanından hızlı geçme — muhtemelen göremediğin bir yaya karşıdan karşıya geçiyordur!",
       },
       {
-        baslik: "Görme ve hareket engelli yayalar",
+        baslik: "Okul Geçidi ve Okul Taşıtı 'DUR' Işığı Kuralı",
         metin:
-          "Beyaz baston kullanan görme engelli yayalar geçitte veya yol kenarında görüldüğünde araç tamamen durdurulmalı ve güvenle geçmesi sağlanmalıdır. Tekerlekli sandalye kullanan veya yürümekte güçlük çeken yayalara da ekstra süre ve öncelik tanınmalıdır.",
+          "Okul geçitlerine yaklaşırken hız 30 km/s'ye kadar düşürülür. Okul geçidi görevlisi (reflektörlü yelek ve 'DUR' levhası taşıyan öğrenci veya öğretmen) işaret verdiğinde kesinlikle durulur.\n\nOkul servis araçları öğrenci indirip bindirirken arkalarındaki kırmızı ışıklı 'DUR' işaretini yakarlar. Bu ışık yanıyorken diğer araçların okul taşıtını geçmesi YASAKTIR; ışık sönüp yolun güvenli olduğundan emin olunduktan sonra dikkatle hareket edilir.",
+        sinavTuzagi:
+          "Sınavda çok çıkar: Okul taşıtının arkasındaki 'DUR' ışığı yandığında ne yapılır? Cevap: Diğer araçlar durmak zorundadır, kesinlikle geçilmez!",
       },
       {
-        baslik: "Okul geçidi ve okul taşıtı kuralları",
+        baslik: "Hemzemin (Demir Yolu) Geçitlerinde Davranış Kuralları",
         metin:
-          "Okul geçidi levhası veya yer işaretlemesi bulunan bölgelerde çocukların ani ve öngörülemez hareketlerine karşı hız iyice düşürülmeli, gerekirse tam olarak durulmalıdır. Okul geçiş görevlisi (trafik gönüllüsü öğrenci veya öğretmen) geçiş yaptırırken kesinlikle beklenmelidir. Duran bir okul servisinin önünde/yanında dörtlü flaşörü yanıyorsa, karşı yönden gelen araçlar dahil dikkatle ve düşük hızla geçilmelidir çünkü çocuklar servisin önünden veya arkasından aniden çıkabilir.",
-      },
-      {
-        baslik: "Hemzemin (demir yolu) geçidi genel kuralları",
-        metin:
-          "Hemzemin geçit, karayolu ile demir yolunun aynı seviyede kesiştiği yerdir. Bariyerli (bekçili) geçitte bariyer kapanmaya başladığı anda veya kapalıyken kesinlikle geçit üzerine girilmez ve beklenir. Işıklı-sesli uyarı (çan sesi, kırmızı yanıp sönen ışık) aktifse de aynı şekilde durulur.",
-      },
-      {
-        baslik: "Bariyersiz geçitlerde davranış",
-        metin:
-          "Bariyer ve görevli bulunmayan hemzemin geçitlerde sürücü, geçide yaklaşırken yavaşlamalı, her iki yöne de bakarak tren gelip gelmediğini kontrol etmeli ve emin olduktan sonra dikkatle geçmelidir. Geçit üzerinde asla durulmaz, vites değiştirilmez ve geçit tamamen boşaltılmadan bir sonraki araç geçide girmemelidir; trafik sıkışıksa geçit üzerinde kalma riski varsa geçide hiç girilmemelidir.",
-      },
-      {
-        baslik: "Geçit üzerinde arıza durumu",
-        metin:
-          "Araç hemzemin geçit üzerinde arızalanır veya durursa, öncelik yolcuların ve sürücünün hemen araçtan inip güvenli bölgeye çekilmesidir; ardından mümkünse araç iteklenerek geçit dışına çıkarılmalı, mümkün değilse yetkililer ve tren idaresi en hızlı şekilde bilgilendirilmelidir.",
+          "Hemzemin geçit, karayolu ile demir yolunun aynı seviyede kesiştiği noktadır:\n• Kontrollü (Bariyerli / Işıklı-Sesli) Geçit: Bariyer inmekteyken veya kapalıyken, kırmızı ışıklı/sesli uyarı aktifken kesinlikle durulur ve bariyer tamamen açılmadan geçilmez.\n• Kontrolsüz (Bariyersiz) Geçit: Geçide yaklaşırken hız iyice düşürülür, makul mesafede DURULUR, her iki yöne bakılıp dinlenerek tren gelmediğinden kesin emin olduktan sonra geçilir.\n• Geçit Üzerinde Yasaklar: Hemzemin geçit üzerinde duraklamak, park etmek, öndeki aracı geçmek (sollamak) ve vites değiştirmek yasaktır. Öndeki araç geçidi tamamen terk etmeden arkadaki araç rayların üzerine girmez.\n• Ray Üzerinde Arıza: Araç geçitte stop ederse ilk iş yolcuların derhal araçtan inip raylardan uzaklaşmasıdır; ardından araç güvenle itilebilir veya yetkililere haber verilir.",
       },
     ],
     anahtarNoktalar: [
-      "Yaya geçidinde yayaya her koşulda ilk geçiş hakkı verilir.",
-      "Görme engelli yaya görüldüğünde araç tam olarak durdurulur.",
-      "Okul geçidinde hız iyice düşürülür, görevli varsa beklenir.",
-      "Duran okul servisi yanından çok dikkatli ve yavaş geçilir.",
-      "Hemzemin geçitte bariyer kapalı/kapanıyorsa kesinlikle beklenir.",
-      "Geçit üzerinde asla durulmaz veya vites değiştirilmez.",
-      "Geçitte arıza olursa önce yolcular güvenli bölgeye alınır.",
+      "Işıksız yaya/okul geçidinde sürücü yavaşlar ve yayaya durarak ilk geçiş hakkını verir.",
+      "Yaya geçidi önünde duran başka bir aracın yanından geçmek çok tehlikeli ve yasaktır.",
+      "Okul servisinin kırmızı 'DUR' ışığı yanarken servis geçilmez, beklenir.",
+      "Kontrolsüz hemzemin geçitte durulur, iki yön kontrol edilir, sonra geçilir.",
+      "Hemzemin geçit üzerinde durulmaz, sollama yapılmaz ve vites değiştirilmez.",
     ],
   },
   {
     id: "aydinlatma-sinyal",
     dersId: "trafik",
-    baslik: "Aydınlatma ve Sinyal Kullanımı",
+    baslik: "Aydınlatma, Far, Sinyal ve Korna Kullanımı",
     ozet:
-      "Far, sinyal, dörtlü flaşör ve korna kullanım kuralları; gündüz ve gece sürüşte görünürlük yönetimi.",
+      "Kısa (25 m) ve uzun (100 m) far kuralları, sis farı, sinyal verme mesafeleri, dörtlü flaşör ve korna adabı.",
     ikon: "sunny",
-    okumaSuresiDk: 10,
+    okumaSuresiDk: 8,
     kapakGorsel: "far-turleri",
     bolumler: [
       {
-        baslik: "Far çeşitleri ve görevleri",
+        baslik: "Kısa Far, Uzun Far ve Sis Farı Kullanım Kuralları",
         metin:
-          "Kısa far (yakın far): Karanlıkta, yerleşim yeri içinde ve görüşün azaldığı her durumda kullanılan standart aydınlatmadır; karşıdan gelen sürücüyü kamaştırmaz.\nUzun far (selektör/far ışıldatma): Yerleşim yeri dışında, karşıdan veya önden araç yokken, kısa farın yeterli görüş sağlayamadığı boş yollarda kullanılır. Karşıdan araç gelince veya öndeki araca yaklaşınca hemen kısa fara geçilmelidir; aksi hâlde karşı sürücünün gözü kamaşır ve ciddi kaza riski oluşur.\nSis farı: Yalnızca sis, kar, şiddetli yağmur veya toz gibi görüşü ciddi biçimde azaltan hava koşullarında yakılır; hava açıkken kullanılması diğer sürücüleri yanıltır ve yasaktır.",
+          "Araç ışıklarının doğru kullanımı hem kendi görüşünü hem de karşıdan gelen sürücünün güvenliğini belirler:\n\n• Yakını Gösteren Farlar (Kısa Far — 25 metre aydınlatır, yeşil gösterge): Yerleşim yerleri içinde, aydınlatması yeterli yollarda, karşıdan araç gelirken, öndeki aracı yakından takip ederken ve gündüz görüşü azaltan tünel, sis, yoğun yağış durumlarında yakılır.\n• Uzağı Gösteren Farlar (Uzun Far — 100 metre aydınlatır, mavi gösterge): Yerleşim yeri dışındaki yeterince aydınlatılmamış boş yollarda ve karanlık tünellerde kullanılır. Karşıdan bir araç göründüğünde veya öndeki araca yaklaşıldığında DERHAL kısa fara geçilir.\n• Sis Farları: Yalnızca sis, kar ve şiddetli yağmur nedeniyle görüşün ciddi biçimde azaldığı hâllerde yakılır. Açık havada sis farı yakmak karşı sürücülerin gözünü kamaştırdığı için yasaktır.\n• Gece Tepe Üstü ve Viraj Yaklaşımı: Karşıdan gelen sürücüyü önceden uyarmak için uzun ve kısa farlar ardışık (selektör) yakılıp söndürülerek geliş bildirilir.",
         gorsel: "far-turleri",
+        sinavTuzagi:
+          "Kısa far en az 25 metre, uzun far en az 100 metre ileriyi aydınlatacak şekilde ayarlanır. Öndeki aracı takip ederken uzun far yakmak dikiz aynasından öndeki sürücüyü kör eder — kesinlikle yasaktır!",
       },
       {
-        baslik: "Gündüz far kullanımı",
+        baslik: "Sinyal, Dörtlü Flaşör ve Korna Kullanımı",
         metin:
-          "Gündüz normal koşullarda far kullanımı zorunlu değildir; ancak uzun tünel, yoğun sis, şiddetli yağmur veya toz fırtınası gibi görüşün belirgin biçimde azaldığı durumlarda gündüz de kısa far yakılmalıdır. Bazı araçlarda bulunan gündüz sürüş lambaları (DRL), aracın diğer sürücüler tarafından fark edilirliğini artırır.",
-      },
-      {
-        baslik: "Sinyal (dönüş göstergesi) kullanımı",
-        metin:
-          "Sağa/sola dönüş, şerit değiştirme, park manevrası ve yoldan çıkış öncesinde ilgili yönde sinyal verilmesi zorunludur. Sinyal, manevraya başlamadan yeterli bir süre önce (yaklaşık 30 metre veya birkaç saniye önce) verilmeli, manevra tamamlanınca hemen kapatılmalıdır. Sinyali açık unutmak veya manevradan hemen önce vermek diğer sürücüleri yanıltır ve tehlikelidir; bu nedenle sinyal, niyetin erkenden ve doğru şekilde bildirilmesi anlamına gelir.",
-      },
-      {
-        baslik: "Dörtlü flaşör (dörtlü ikaz) kullanımı",
-        metin:
-          "Dörtlü flaşör; ani arıza, kaza, trafik kazası sonrası bekleme, çekilen araç veya zorunlu ani duruş gibi durumlarda diğer sürücüleri uyarmak için kullanılır. Bazı sürücüler yoğun sis veya ani yavaşlama durumunda arkadan gelenleri uyarmak için de kısa süreli dörtlü flaşör kullanır. Normal seyir hâlinde sürekli dörtlü flaşör yakmak (örneğin park hâlinde değilken) yanlış bir alışkanlıktır ve diğer sürücülerin sinyal niyetini anlamasını zorlaştırır.",
-      },
-      {
-        baslik: "Korna kullanımı",
-        metin:
-          "Korna yalnızca tehlike anında diğer yol kullanıcılarını uyarmak amacıyla ve kısa süreli olarak kullanılır. Yerleşim yeri içinde, gece saatlerinde ve hastane/okul gibi yerlerde gereksiz korna kullanımı hem yasal hem de görgü açısından uygunsuzdur; gürültü kirliliği yaratır. Kavşakta sıkışan trafikte sabırsızlıkla korna çalmak nezaketsizliktir ve genellikle hiçbir sorunu çözmez.",
-      },
-      {
-        baslik: "Gece sürüşte far disiplini",
-        metin:
-          "Gece yerleşim yeri içinde kısa far tercih edilmelidir. Şehirler arası boş yollarda uzun far kullanılabilir ancak arkadan/karşıdan gelen bir araç fark edildiğinde vakit geçirmeden kısa fara dönülmelidir. Öndeki aracı takip ederken de uzun far kapatılmalı; aksi hâlde öndeki sürücünün dikiz aynasından gözü kamaşır.",
+          "• Sinyal (Dönüş Işıkları): Sağa/sola dönüş, şerit değiştirme, sollama ve park manevralarından önce sinyal verilmesi zorunludur. Sinyal yerleşim yeri içinde en az 30 metre, yerleşim yeri dışında en az 150 metre önce verilmeli ve manevra bitince hemen kapatılmalıdır.\n• Dörtlü İkaz Flaşörleri: Yalnızca arıza, kaza, çekilme veya ani trafik duruşu gibi tehlike durumlarında diğer sürücüleri uyarmak için kullanılır. Park yasağı olan yerde 'hemen döneceğim' bahanesiyle dörtlü yakıp beklemek veya normal seyirde dörtlü yakmak yanlıştır.\n• Sesli Uyarı (Korna): Yalnızca yakın bir tehlikeyi önlemek için kısa süreli kullanılır. Yerleşim içi gereksiz korna, okul/hastane çevresi korna ve gece korna kullanımı yasaktır.",
+        egitmenNotu:
+          "Sinyal vermek sana geçiş önceliği kazandırmaz! Sinyal sadece niyetini bildirir; aynanı kontrol edip yolun boş olduğundan emin olduktan sonra manevraya başla.",
       },
     ],
     anahtarNoktalar: [
-      "Karşıdan veya önden araç gelince uzun far kapatılıp kısa fara geçilir.",
-      "Sis farı yalnızca sis/kar/şiddetli yağmur gibi görüş azlığında kullanılır.",
-      "Sinyal manevradan yeterince önce verilir, bitince kapatılır.",
-      "Dörtlü flaşör arıza, kaza veya zorunlu ani duruş uyarısıdır.",
-      "Korna sadece tehlike anında ve kısa süreli kullanılır.",
-      "Gündüz görüş azalırsa (tünel, sis) far yakılmalıdır.",
-      "Öndeki aracı takip ederken uzun far kapatılmalıdır.",
+      "Kısa far 25 m (yeşil simge), uzun far 100 m (mavi simge) ileriyi aydınlatır.",
+      "Karşıdan araç gelirken ve öndeki aracı takip ederken mutlaka kısa far kullanılır.",
+      "Sis farı yalnızca sis, kar ve şiddetli yağmurda yakılır; açık havada yasaktır.",
+      "Sinyal yerleşim içinde 30 m, yerleşim dışında 150 m önce verilir.",
+      "Dörtlü flaşör arıza/kaza uyarısıdır; korna yalnızca tehlike anında kısa çalınır.",
     ],
   },
   {
     id: "cevre-guvenlik",
     dersId: "trafik",
-    baslik: "Çevreye Duyarlılık ve Trafik Güvenliği",
+    baslik: "Çevreye Duyarlı Sürüş ve Güvenlik Sistemleri",
     ozet:
-      "Yakıt tasarrufu, gürültü ve egzoz kirliliği ile emniyet kemeri, kask gibi güvenli sürüş alışkanlıkları.",
+      "Ekonomik (ekolojik) sürüş, egzoz-gürültü kirliliği, emniyet kemeri, çocuk koltuğu ve motosiklet kaskı.",
     ikon: "leaf",
     okumaSuresiDk: 8,
     kapakGorsel: "emniyet-kemeri",
     bolumler: [
       {
-        baslik: "Çevreci (ekonomik) sürüş alışkanlıkları",
+        baslik: "Çevreci ve Ekonomik Sürüş İlkeleri",
         metin:
-          "Düzenli bakım, doğru lastik basıncı ve dengeli, öngörülü hız yönetimi yakıt tüketimini ve egzoz emisyonunu belirgin şekilde azaltır. Ani hızlanma ve ani frenleme, sabit hızlı sürüşe göre çok daha fazla yakıt tüketir ve motor/fren aşınmasını hızlandırır. Trafik ışığında veya uzun beklemelerde gereksiz yere rölantide çalıştırmak da hem yakıt kaybı hem de gereksiz emisyon anlamına gelir.",
+          "Doğru sürüş alışkanlıkları yakıt tüketimini %15–20 oranında düşürür ve zararlı egzoz salınımını azaltır:\n• Ani gaz ve ani fren yerine sabit, öngörülü hızda sürmek.\n• Motoru yüksek devirde zorlamak yerine yol ve eğime uygun en yüksek viteste, ekonomik devir bandında kullanmak.\n• Lastik basınçlarını düzenli kontrol etmek (düşük basınç yuvarlanma direncini ve yakıt tüketimini artırır).\n• Araçta gereksiz ağırlık ve kullanılmayan tavan bagajı (portbagaj) taşımamak.\n• Uzun süreli duraklamalarda (örneğin 1 dakikadan uzun beklemelerde) motoru rölantide çalıştırmayıp stop etmek.\n• Hava filtresi ve periyodik bakımları zamanında yaptırmak, yüksek hızda camları açık bırakmak yerine klimayı dengeli kullanmak.",
+        egitmenNotu:
+          "Motorlu araçların egzoz gazlarında karbonmonoksit (CO), azot oksitler (NOx) ve partikül bulunur. Katalitik konvertör bu zararlı gazları daha zararsız gazlara dönüştürür.",
       },
       {
-        baslik: "Egzoz emisyonu ve hava kalitesi",
+        baslik: "Gürültü ve Çevre Kirliliğini Önleme",
         metin:
-          "Motorlu taşıtların egzoz gazları karbonmonoksit, azot oksitler ve partikül madde içerir; bu kirleticiler hava kalitesini düşürür ve sağlığı olumsuz etkiler. Düzenli motor bakımı, temiz hava filtresi ve uygun yakıt kullanımı emisyonu azaltır. Egzoz muayenesi periyodik araç muayenesinin önemli bir parçasıdır.",
+          "Gereksiz korna çalmak, egzoz susturucusunu söktürmek veya standart dışı (modifiye) egzoz kullanmak, yüksek sesle müzik dinlemek gürültü kirliliğine yol açar ve trafik cezası gerektirir. Araçtan dışarı çöp, şişe veya sigara izmariti atmak hem çevre kirliliğine ve orman yangınlarına hem de arkadaki araçların görüşünü bozarak kazalara neden olduğu için kesinlikle yasaktır.",
       },
       {
-        baslik: "Gürültü kirliliği",
+        baslik: "Emniyet Kemeri, Hava Yastığı, Çocuk Koltuğu ve Kask",
         metin:
-          "Gereksiz korna kullanımı, modifiye edilmiş (susturucusuz veya değiştirilmiş egzoz) araçlar ve yüksek sesle müzik çalma gürültü kirliliği yaratır; özellikle gece saatlerinde ve yerleşim bölgelerinde bu davranışlar hem yasal hem toplumsal açıdan uygunsuzdur.",
-      },
-      {
-        baslik: "Atık ve çevre temizliği",
-        metin:
-          "Araçtan dışarı çöp, sigara izmariti veya herhangi bir atık atmak yasaktır; bu davranış çevreyi kirletir, yangın riskini artırır ve diğer sürücüler için trafik güvenliğini tehlikeye atabilir (örneğin fırlatılan bir cisim başka bir aracın camını kırabilir).",
-      },
-      {
-        baslik: "Emniyet kemeri kullanımı",
-        metin:
-          "Emniyet kemeri, kaza anında sürücü ve yolcunun aracın içinde savrulmasını, ön cama veya direksiyona çarpmasını önler; hayatta kalma ve yaralanmayı azaltma şansını büyük ölçüde artırır. Kemer, tüm koltuklardaki (ön ve arka) yolcular için zorunludur; kısa mesafe veya şehir içi sürüşte de takılmalıdır çünkü kazaların büyük bölümü kısa mesafelerde meydana gelir.",
+          "• Emniyet Kemeri: Kaza anında araçtan fırlamayı ve direksiyon/ön cama çarpmayı engelleyen en etkili pasif güvenlik donanımıdır. Şehir içi ve şehir dışı fark etmeksizin ÖN VE ARKA TÜM KOLTUKLARDA takılması zorunludur.\n• Baş Desteği (Kafalık): Arkadan çarpmalarda boynun geriye savrulmasını (kamçı/whiplash yaralanması) önler; üst hizası başın tepesi/kulak üst hizasına ayarlanmalıdır.\n• Hava Yastığı (Airbag): Yalnızca emniyet kemeri takılıyken tam koruma sağlar. Kemersiz yolcularda açılan hava yastığı ciddi yüz/göğüs yaralanmasına neden olabilir.\n• Çocuk Koruyucu Sistemleri (Oto Koltuğu): Boyu 135 cm'den kısa ve ağırlığı 36 kg'ın altındaki çocuklar arka koltukta boy/kilosuna uygun çocuk bağlama sisteminde taşınmalıdır. Bebek puseti ön yolcu koltuğuna ters bağlanacaksa ÖN HAVA YASTIĞI MUTLAKA DEVRE DIŞI bırakılmalıdır.\n• Kask ve Koruma Gözlüğü: Motosiklet ve mopedlerde hem sürücü hem de arkasındaki yolcu için standartlara uygun koruma başlığı (kask) ve gözlüğü zorunludur.",
         gorsel: "emniyet-kemeri",
-      },
-      {
-        baslik: "Kask ve çocuk koruyucu sistemleri",
-        metin:
-          "Motosiklet ve moped kullanan sürücü ve arkasındaki yolcu için kask kullanımı zorunludur; kask baş ve kafatası yaralanmalarını büyük oranda azaltır. Küçük çocuklar için boy ve kiloya uygun çocuk koltuğu (oto koltuğu) kullanılmalı, çocuk asla ön koltukta hava yastığına karşı korumasız taşınmamalıdır.",
+        sinavTuzagi:
+          "Ön koltukta hava yastığı aktifken ters bebek koltuğu bağlamak ölümcül tehlike yaratır! Ayrıca emniyet kemeri arka koltuklarda da yasal olarak zorunludur.",
       },
     ],
     anahtarNoktalar: [
-      "Dengeli hız, düzenli bakım yakıt tüketimini ve kirliliği azaltır.",
-      "Ani hızlanma/frenleme yakıt tüketimini artırır.",
-      "Gereksiz korna ve modifiye egzoz gürültü kirliliği yaratır.",
-      "Araçtan dışarı atık/çöp atmak yasaktır ve tehlikelidir.",
-      "Emniyet kemeri ön ve arka koltukta tüm yolcular için zorunludur.",
-      "Motosiklette sürücü ve yolcu için kask kullanımı zorunludur.",
-      "Çocuklar boy/kiloya uygun çocuk koltuğunda taşınmalıdır.",
+      "Dengeli hız, doğru vites, temiz hava filtresi ve doğru lastik basıncı yakıt ve emisyonu azaltır.",
+      "Emniyet kemeri şehir içinde de ön ve arka tüm koltuklarda zorunludur.",
+      "Hava yastığı yalnızca emniyet kemeri takılıyken tam koruma sağlar.",
+      "135 cm ve 36 kg altı çocuklar arka koltukta çocuk bağlama sisteminde taşınır.",
+      "Motosiklet ve mopedlerde sürücü ve yolcu için kask takmak zorunludur.",
     ],
   },
   {
     id: "belgeler-cezalar",
     dersId: "trafik",
-    baslik: "Sürücü Belgeleri ve Trafik Cezaları",
+    baslik: "Sürücü Belgeleri, Muayene ve Trafik Cezaları",
     ozet:
-      "Ehliyet sınıfları, araç belgeleri, ceza puanı sistemi ve alkol/madde kullanımına ilişkin yasal sınırlar.",
+      "Ehliyet sınıfları, geçerlilik süreleri, aday sürücülük (2 yıl/75 puan), 100 ceza puanı, muayene ve asli kusurlar.",
     ikon: "document-text",
-    okumaSuresiDk: 10,
+    okumaSuresiDk: 11,
     kapakGorsel: "belge-kontrol",
     bolumler: [
       {
-        baslik: "Araçta bulundurulması gereken belgeler",
+        baslik: "Araçta Bulundurulması Zorunlu Belgeler ve Muayene",
         metin:
-          "Araç kullanırken yanında bulunması gereken temel belgeler:\n1. Sürücü belgesi (ehliyet): İlgili araç sınıfını kullanma yetkisini gösterir.\n2. Araç tescil belgesi (ruhsat): Aracın kayıtlı sahibini ve teknik bilgilerini gösterir.\n3. Zorunlu mali sorumluluk sigortası (trafik sigortası): Kazada üçüncü şahıslara verilecek zararları karşılar.\nBu belgeler trafik denetimlerinde görevliye ibraz edilmek zorundadır; eksikliği idari para cezasına yol açar.",
+          "Trafiğe çıkan her araçta şu belgelerin güncel olması zorunludur:\n1. Sürücü Belgesi (Ehliyet) — kullanılan aracın sınıfına uygun olmalıdır.\n2. Araç Tescil Belgesi (Ruhsat).\n3. Zorunlu Mali Sorumluluk Sigortası (Trafik Sigortası) — kazada karşı tarafın (3. şahısların) can ve mal zararını karşılar. (Kasko ise sürücünün kendi aracını güvenceye alan isteğe bağlı sigortadır.)\n4. Geçerli Araç Muayenesi ve Egzoz Gazı Emisyon Ölçümü.\n\nPeriyodik Araç Muayene Süreleri:\n• Hususi otomobiller ve motosikletler: İlk 3 yaş sonunda, devamında her 2 YILDA BİR.\n• Ticari araçlar (taksi, minibüs, otobüs, kamyon, kamyonet): İlk 1 yaş sonunda ve devamında HER YIL.\n• Lastik tekerlekli traktörler (LTT): İlk 3 yaş sonunda, devamında her 3 YILDA BİR.",
+        gorsel: "belge-kontrol",
       },
       {
-        baslik: "Sürücü belgesi sınıfları",
+        baslik: "Sürücü Belgesi Sınıfları ve Geçerlilik Süreleri",
         metin:
-          "Sürücü belgeleri kullanılacak araç türüne göre sınıflandırılır (örneğin M, A1/A2, B, C, D, E gibi sınıflar); her sınıf farklı asgari yaş ve araç ağırlığı/kapasitesi şartına bağlıdır. B sınıfı otomobil, C sınıfı kamyon, D sınıfı otobüs, E sınıfı ise römork çekebilen ağır araç sürücülerini kapsar. Sürücü belgesi olmadan veya sınıfı uymayan araç kullanmak ağır idari ve cezai sonuçlar doğurur.",
+          "Sürücü belgeleri kullanılan araç türüne göre sınıflandırılır ve yenilenme süreleri sınıfa göre değişir:\n• M, A1, A2, A, B1, B, BE, F, G sınıfları: 10 YIL geçerlidir.\n• C1, C1E, C, CE, D1, D1E, D, DE (ağır vasıta ve yolcu taşıma) sınıfları: 5 YIL geçerlidir.",
+        tablo: {
+          baslik: "Temel Sürücü Belgesi Sınıfları",
+          kolonlar: ["Sınıf", "Kullanabileceği Araç", "Yaş / Süre"],
+          satirlar: [
+            ["M", "Motorlu bisiklet (Moped ≤50cc)", "16 yaş · 10 yıl"],
+            ["A1 / A2 / A", "Motosiklet (125cc / 35kW / Sınırsız)", "16 / 18 / 20-24 · 10 yıl"],
+            ["B", "Otomobil ve kamyonet (M, B1, F dahil)", "18 yaş · 10 yıl"],
+            ["C / CE", "Kamyon ve çekici (TIR)", "21 yaş · 5 yıl"],
+            ["D / DE", "Otobüs (yolcu taşıma)", "24 yaş · 5 yıl"],
+            ["F / G", "F: Traktör (LTT) · G: İş makinesi", "18 yaş · 10 yıl"],
+          ],
+        },
+        egitmenNotu:
+          "B sınıfı ehliyet alan kişi ek sınavsız olarak M (moped), B1 (ATV/4 teker) ve F (traktör) sınıfı araçları da kullanabilir!",
       },
       {
-        baslik: "Ceza puanı sistemi",
+        baslik: "Aday Sürücülük (Stajyer), Ceza Puanı ve Alkol Yaptırımları",
         metin:
-          "Trafik kurallarını ihlal eden sürücüye, ihlalin ağırlığına göre belirlenen ceza puanı yazılır. Bir yıl içinde toplam 100 ceza puanını dolduran sürücünün belgesi belirli bir süre için geri alınır; tekrarında bu süre uzar ve sürücü psikoteknik değerlendirme/eğitim programına yönlendirilebilir. Bu sistem, tekrarlanan kural ihlallerini caydırmayı amaçlar.",
+          "• Aday Sürücülük (2 Yıl): İlk kez sürücü belgesi alanlar 2 yıl boyunca aday sürücü sayılır. Bu 2 yılda; 75 CEZA PUANINI dolduran, 0.20 promil üzerinde alkollü araç kullanan, 3 kez kırmızı ışık / hız sınırı / emniyet kemeri / yaya önceliği ihlali yapan veya ölümle sonuçlanan kazada asli kusurlu olan aday sürücünün belgesi İPTAL EDİLİR (tekrar sürücü kursuna kayıt ve sınav gerekir).\n\n• Normal Sürücüde 100 Ceza Puanı: 1 yıl içinde 100 ceza puanını dolduran sürücünün belgesi 1. kez 2 ay geri alınır ve trafik adabı eğitimi zorunludur. Aynı yıl içinde 2. kez 100 puan dolarsa 4 ay geri alınır ve psikoteknik + psikiyatri muayenesi gerekir. Aynı yıl 3. kez dolarsa belge süresiz iptal edilir.\n\n• Alkol ve Uyuşturucu Yaptırımları: Hususi otomobilde sınır 0.50 promil; ticari araçlarda ve aday sürücülerde 0.20 promildir. 5 yıl içinde alkollü araç kullanmada: 1. kez 6 AY, 2. kez 2 YIL, 3. ve üzeri kez 5 YIL belgeye el konur. Alkol/uyuşturucu testini reddetmenin cezası 2 YIL belge geri almadır. Uyuşturucu/uyarıcı madde etkisinde araç kullanmada belge 5 YIL geri alınır. 1.00 promil üzerinde alkol tespitinde ayrıca adli (ceza davası) işlem uygulanır.",
+        sinavTuzagi:
+          "Aday sürücüde sınırlar çok keskindir: Süre 2 YIL, ceza puanı 75 PUAN, alkol sınırı 0.20 PROMİL! Normal sürücüde 100 puan ve 0.50 promil ile sakın karıştırma.",
       },
       {
-        baslik: "Alkol ve madde kullanımı sınırları",
+        baslik: "Trafik Kazalarında Asli Kusur Sayılan Hâller",
         metin:
-          "Yasal promil sınırının üzerinde alkollü araç kullanmak trafik güvenliğini doğrudan tehdit eder ve yasaktır; sınırın üzerinde alkol tespit edilen sürücüye idari para cezası uygulanır, belgesi geçici olarak geri alınır ve tekrarında ceza ağırlaşır. Hususi otomobillerde sınır 0.50 promildir. Yeni sürücülerde (belirli bir süre) ve toplu taşıma/ticari araç sürücülerinde alkol sınırı 0.20 promildir. Uyuşturucu/uyarıcı madde etkisinde araç kullanmak ise çok daha ağır yaptırımlara (belge iptali, cezai kovuşturma) tabidir.",
-      },
-      {
-        baslik: "Belge iptali ve geri alma süreci",
-        metin:
-          "Ağır kusurlu kazaya sebep olma, alkollü/uyuşturucu etkisinde araç kullanma, hız limitini çok aşma gibi ciddi ihlallerde belge belirli bir süre geri alınabilir veya tamamen iptal edilebilir. Belgesi geri alınan sürücü, bu süre boyunca hiçbir sınıf araç kullanamaz; buna uymamak ayrı bir suç oluşturur.",
-      },
-      {
-        baslik: "Denetim ve teknik muayene",
-        metin:
-          "Araçların periyodik teknik muayeneden geçmesi zorunludur; muayenesi geçmiş araç trafiğe çıkarılamaz ve idari para cezası uygulanır. Denetimlerde sürücü belgesi, ruhsat, sigorta poliçesi ve muayene durumu birlikte kontrol edilir.",
+          "KTK'ya göre aşağıdaki ihlaller bir kazaya sebep olduğunda sürücü doğrudan ASLİ KUSURLU sayılır:\n1. Kırmızı ışıkta veya trafik polisinin dur işaretinde geçmek\n2. Taşıt giremez / tek yönlü yola ters yönden girmek\n3. Arkadan çarpmak (takip mesafesine uymamak)\n4. Geçme yasağı olan yerlerde öndeki aracı sollamak\n5. Kavşaklarda geçiş önceliğine uymamak ve dönüş kurallarını ihlal etmek\n6. Şerit izleme ve değiştirme kurallarına uymamak\n7. Kurallara uygun park etmiş araçlara çarpmak.",
       },
     ],
     anahtarNoktalar: [
-      "Ehliyet, ruhsat ve trafik sigortası her zaman araçta bulundurulmalıdır.",
-      "Sürücü belgesi sınıfları kullanılan araç türüne göre değişir.",
-      "Bir yılda 100 ceza puanı dolunca belge belirli süre geri alınır.",
-      "Yasal sınır üstü alkollü araç kullanmak yasaktır; hususi 0.50, stajyer ve ticari sürücülerde 0.20 promildir.",
-      "Uyuşturucu etkisinde araç kullanmak çok ağır yaptırımlara tabidir.",
-      "Ağır ihlallerde sürücü belgesi iptal edilebilir.",
-      "Muayenesi geçmiş araç trafiğe çıkarılamaz.",
+      "Zorunlu trafik sigortası 3. şahıs zararını karşılar; kasko isteğe bağlıdır.",
+      "Otomobil muayenesi ilk 3 yıl + 2 yılda bir; ticari araçlar her yıl muayeneye girer.",
+      "B sınıfı ehliyet 10 yıl, C ve D sınıfları 5 yıl geçerlidir.",
+      "Aday sürücülük 2 yıldır: 75 puan veya 0.20 promil üstünde belge iptal edilir.",
+      "1 yılda 100 ceza puanı: 1. kez 2 ay, 2. kez 4 ay (+psikoteknik), 3. kez iptal.",
+      "Alkol (5 yılda): 1. kez 6 ay, 2. kez 2 yıl, 3. kez 5 yıl; testi reddetme 2 yıl el koymadır.",
     ],
   },
 ];

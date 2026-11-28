@@ -13,7 +13,8 @@ import { MIN_SORGU_UZUNLUGU, aramaDizini, dizindeAra } from "@/utils/arama";
 import type { AramaDizini } from "@/utils/arama";
 
 /**
- * 595 soru, konular, işaretler ve cezaların sadeleştirilmiş metinleri ilk aramada bir kez hazırlanır;
+ * Tüm sorular, konular (bölüm başlıkları, tablolar, eğitmen notları ve sınav tuzakları dâhil),
+ * işaretler ve cezaların sadeleştirilmiş metinleri ilk aramada bir kez hazırlanır;
  * sonraki her harfte yalnızca bu hazır metinlerde aranır (zayıf telefonda yazarken takılmasın).
  */
 let dizinler: {
@@ -25,7 +26,17 @@ let dizinler: {
 function dizinleriAl() {
   if (!dizinler) {
     dizinler = {
-      konular: aramaDizini(KONULAR, (k) => [k.baslik, k.ozet, ...k.anahtarNoktalar]),
+      konular: aramaDizini(KONULAR, (k) => [
+        k.baslik,
+        k.ozet,
+        ...k.anahtarNoktalar,
+        ...k.bolumler.flatMap((b) => [
+          b.baslik ?? "",
+          b.egitmenNotu ?? "",
+          b.sinavTuzagi ?? "",
+          ...(b.tablo ? [b.tablo.baslik ?? "", ...b.tablo.satirlar.flat()] : []),
+        ]),
+      ]),
       sorular: aramaDizini(SORULAR, (s) => [s.metin, ...s.secenekler, s.aciklama]),
       isaretler: aramaDizini(TRAFIK_ISARETLERI, (i) => [i.ad, i.anlam]),
       cezalar: aramaDizini(TRAFIK_CEZALARI, (c) => [c.ihlal, c.aciklama, c.tipikSonuc]),

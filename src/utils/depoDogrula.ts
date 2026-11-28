@@ -5,7 +5,7 @@
  * döner; diğer alanlar korunur. Böylece bozuk tek bir alan uygulamayı her açılışta çökertmez.
  */
 
-export type AlanTuru = "nesne" | "dizi" | "mantiksal" | "nesneVeyaNull";
+export type AlanTuru = "nesne" | "dizi" | "mantiksal" | "nesneVeyaNull" | "sayi";
 
 export function nesneMi(deger: unknown): deger is Record<string, unknown> {
   return typeof deger === "object" && deger !== null && !Array.isArray(deger);
@@ -21,6 +21,8 @@ function uygunMu(deger: unknown, tur: AlanTuru): boolean {
       return typeof deger === "boolean";
     case "nesneVeyaNull":
       return deger === null || nesneMi(deger);
+    case "sayi":
+      return typeof deger === "number" && Number.isFinite(deger);
   }
 }
 

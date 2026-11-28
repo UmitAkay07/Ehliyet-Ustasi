@@ -6,6 +6,7 @@ import type { DersId, Soru } from "@/types";
 import { kalanGunHesapla, tekrarGuncelle } from "@/utils/tekrar";
 import type { TekrarKaydi } from "@/utils/tekrar";
 import { kayitliDurumuAyikla, type AlanTuru } from "@/utils/depoDogrula";
+import { puanIstegiSayisi } from "@/utils/puanKurali";
 
 export type ThemeMode = "auto" | "light" | "dark";
 
@@ -31,6 +32,12 @@ export interface ProvaSonucu {
   puan: number;
   gecti: boolean;
   sureSaniye: number;
+}
+
+export interface AvRekor {
+  enYuksekSkor: number;
+  enYuksekSeri: number;
+  oynananOyun: number;
 }
 
 interface Settings {
@@ -59,11 +66,20 @@ interface AppState {
   yolHaritasi: Record<string, number>;
   /** Uygulamayı puanlama isteği gösterildi mi (kabul ya da ret fark etmez, bir daha sorulmaz; sıfırlamada da korunur) */
   puanIstegiGosterildi: boolean;
-  sonProvaDetayi: any | null;
+  /** Puan isteği kaç kez gösterildi, en son ne zaman, kullanıcı "Puan ver"e dokundu mu (kurallar: utils/puanKurali.ts; sıfırlamada korunur) */
+  puanIstegiSayisi: number;
+  puanIstegiSon: number;
+  puanVerildi: boolean;
+  sonProvaDetayi: unknown | null;
+  /** 60 Saniyede Levha ve Gösterge Avı rekor kaydı */
+  avRekor: AvRekor;
+  /** Hızlı Tekrar Cep Kartları: öğrenildi işaretli kartlar (kartId -> zaman) */
+  ogrenilenCepKartlari: Record<string, number>;
 
   setThemeMode: (mode: ThemeMode) => void;
   setSimulasyonSesi: (acik: boolean) => void;
   puanIstegiGosterildiIsaretle: () => void;
+  puanVerildiIsaretle: () => void;
   setSinavTarihi: (tarih: string | null) => void;
   gununSorusuIsaretle: (gun: string, soruId: string) => void;
   favoriDegistir: (soruId: string) => void;
@@ -73,7 +89,9 @@ interface AppState {
   soruCevapla: (soru: Soru, secilenIndex: number) => boolean;
   hataSil: (soruId: string) => void;
   provaKaydet: (sonuc: Omit<ProvaSonucu, "id" | "tarih">) => void;
-  setSonProvaDetayi: (detay: any | null) => void;
+  setSonProvaDetayi: (detay: unknown | null) => void;
+  avSkorKaydet: (skor: number, enYuksekSeri: number) => void;
+  cepKartiDurumDegistir: (kartId: string, ogrenildi: boolean) => void;
   herseyiSifirla: () => void;
 }
 
@@ -88,6 +106,12 @@ const baslangicSettings: Settings = {
   onboardingTamam: false,
   sinavTarihi: null,
   simulasyonSesi: true,
+};
+
+const baslangicAvRekor: AvRekor = {
+  enYuksekSkor: 0,
+  enYuksekSeri: 0,
+  oynananOyun: 0,
 };
 
 const DEPO_ADI = "ehliyet-ustasi-store-v1";
@@ -105,7 +129,12 @@ const KAYIT_SEMASI: Record<string, AlanTuru> = {
   favoriler: "nesne",
   yolHaritasi: "nesne",
   puanIstegiGosterildi: "mantiksal",
+  puanIstegiSayisi: "sayi",
+  puanIstegiSon: "sayi",
+  puanVerildi: "mantiksal",
   sonProvaDetayi: "nesneVeyaNull",
+  avRekor: "nesne",
+  ogrenilenCepKartlari: "nesne",
 };
 
 /**
@@ -162,9 +191,20 @@ export const useAppStore = create<AppState>()(
       favoriler: {},
       yolHaritasi: {},
       puanIstegiGosterildi: false,
+      puanIstegiSayisi: 0,
+      puanIstegiSon: 0,
+      puanVerildi: false,
       sonProvaDetayi: null,
+      avRekor: baslangicAvRekor,
+      ogrenilenCepKartlari: {},
 
-      puanIstegiGosterildiIsaretle: () => set({ puanIstegiGosterildi: true }),
+      puanIstegiGosterildiIsaretle: () =>
+        set((s) => ({
+          puanIstegiGosterildi: true,
+          puanIstegiSayisi: puanIstegiSayisi({ sayi: s.puanIstegiSayisi, gosterildi: s.puanIstegiGosterildi }) + 1,
+          puanIstegiSon: Date.now(),
+        })),
+      puanVerildiIsaretle: () => set({ puanVerildi: true }),
 
       setThemeMode: (mode) =>
         set((s) => ({ settings: { ...s.settings, themeMode: mode } })),
@@ -281,6 +321,26 @@ export const useAppStore = create<AppState>()(
 
       setSonProvaDetayi: (detay) => set({ sonProvaDetayi: detay }),
 
+      avSkorKaydet: (skor, enYuksekSeri) =>
+        set((s) => {
+          const onceki = s.avRekor ?? baslangicAvRekor;
+          return {
+            avRekor: {
+              enYuksekSkor: Math.max(onceki.enYuksekSkor ?? 0, skor),
+              enYuksekSeri: Math.max(onceki.enYuksekSeri ?? 0, enYuksekSeri),
+              oynananOyun: (onceki.oynananOyun ?? 0) + 1,
+            },
+          };
+        }),
+
+      cepKartiDurumDegistir: (kartId, ogrenildi) =>
+        set((s) => {
+          const kopya = { ...(s.ogrenilenCepKartlari ?? {}) };
+          if (ogrenildi) kopya[kartId] = Date.now();
+          else delete kopya[kartId];
+          return { ogrenilenCepKartlari: kopya };
+        }),
+
       herseyiSifirla: () => {
         Notifications.cancelAllScheduledNotificationsAsync().catch(() => {});
         set((s) => ({
@@ -294,6 +354,8 @@ export const useAppStore = create<AppState>()(
           favoriler: {},
           yolHaritasi: {},
           sonProvaDetayi: null,
+          avRekor: baslangicAvRekor,
+          ogrenilenCepKartlari: {},
           settings: { ...baslangicSettings, themeMode: s.settings.themeMode },
         }));
       },
@@ -316,7 +378,12 @@ export const useAppStore = create<AppState>()(
         favoriler: s.favoriler,
         yolHaritasi: s.yolHaritasi,
         puanIstegiGosterildi: s.puanIstegiGosterildi,
+        puanIstegiSayisi: s.puanIstegiSayisi,
+        puanIstegiSon: s.puanIstegiSon,
+        puanVerildi: s.puanVerildi,
         sonProvaDetayi: s.sonProvaDetayi,
+        avRekor: s.avRekor,
+        ogrenilenCepKartlari: s.ogrenilenCepKartlari,
       }),
       merge: (persisted, current) => {
         const { gecerli, atilan } = kayitliDurumuAyikla(persisted, KAYIT_SEMASI);
@@ -329,6 +396,10 @@ export const useAppStore = create<AppState>()(
             ...baslangicSettings,
             ...current.settings,
             ...(p.settings ?? {}),
+          },
+          avRekor: {
+            ...baslangicAvRekor,
+            ...(p.avRekor ?? {}),
           },
         };
       },

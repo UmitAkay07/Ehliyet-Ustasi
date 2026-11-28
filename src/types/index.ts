@@ -15,11 +15,23 @@ export interface Ders {
   sinavSoruSayisi: number;
 }
 
+export interface KonuTablo {
+  baslik?: string;
+  kolonlar: string[];
+  satirlar: string[][];
+}
+
 export interface KonuBolumu {
   baslik?: string;
   metin: string;
   /** KonuGorseli şablon kimliği (diyagram / tablo / animasyonlu görsel) */
   gorsel?: string;
+  /** Sürücü kursu eğitmeni (Usta Kemal / Dr. Elif / Usta Ali / Deniz) pratik ipucu */
+  egitmenNotu?: string;
+  /** MEB sınavında sık düşülen tuzak veya kritik kural uyarısı */
+  sinavTuzagi?: string;
+  /** Yapılandırılmış hızlı başvuru tablosu */
+  tablo?: KonuTablo;
 }
 
 export interface Konu {

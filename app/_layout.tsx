@@ -124,6 +124,9 @@ function RootNavigator() {
         <Stack.Screen name="konu/[id]" />
         <Stack.Screen name="test/[konuId]" />
         <Stack.Screen name="ders-test/[dersId]" />
+        <Stack.Screen name="animasyonlu-test" />
+        <Stack.Screen name="hizli-test" />
+        <Stack.Screen name="zor-sorular" />
         <Stack.Screen name="prova" options={{ animation: "slide_from_bottom" }} />
         <Stack.Screen name="prova-sonuc" />
         <Stack.Screen name="hatalar" />
@@ -134,6 +137,8 @@ function RootNavigator() {
         <Stack.Screen name="yol-haritasi" />
         <Stack.Screen name="direksiyon/[id]" />
         <Stack.Screen name="isaretler" />
+        <Stack.Screen name="levha-avi" />
+        <Stack.Screen name="cep-kartlari" />
         <Stack.Screen name="gunun-sorusu" />
         <Stack.Screen name="cezalar" />
         <Stack.Screen name="bilgi-bankasi" />

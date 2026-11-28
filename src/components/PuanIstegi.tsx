@@ -5,10 +5,11 @@ import * as StoreReview from "expo-store-review";
 import { Button } from "@/components/ui";
 import { useTheme } from "@/theme";
 import { usePuanPenceresi } from "@/store/usePuanIstegi";
+import { useAppStore } from "@/store/useAppStore";
 
 const PAKET_ADI = "com.ehliyetustasi.app";
 
-async function magazayiAc(): Promise<void> {
+export async function magazayiAc(): Promise<void> {
   if (Platform.OS !== "android") {
     await StoreReview.requestReview().catch(() => {});
     return;
@@ -21,15 +22,17 @@ async function magazayiAc(): Promise<void> {
 }
 
 /**
- * Uygulamayı puanlama isteği (kök düzende bir kez bulunur, usePuanIstegiTetikle ile açılır).
+ * Uygulamayı puanlama isteği (kök düzende bir kez bulunur, usePuanIstegiTetikle ile açılır; kurallar utils/puanKurali.ts).
  * Görüş sorusu sormaz ve puanı filtrelemez: "Puan ver" herkesi doğrudan Play Store sayfasına götürür.
  */
 export function PuanIstegi() {
   const { colors, fontSize, fontFamily, spacing, radius } = useTheme();
   const acik = usePuanPenceresi((s) => s.acik);
   const kapat = usePuanPenceresi((s) => s.kapat);
+  const puanVerildiIsaretle = useAppStore((s) => s.puanVerildiIsaretle);
 
   const puanVer = () => {
+    puanVerildiIsaretle();
     kapat();
     magazayiAc();
   };
@@ -125,7 +128,7 @@ export function PuanIstegi() {
               marginTop: spacing.sm,
             }}
           >
-            Bunu yalnızca bir kez soruyoruz.
+            İstersen daha sonra Profil'den de puan verebilirsin.
           </Text>
         </Pressable>
       </Pressable>

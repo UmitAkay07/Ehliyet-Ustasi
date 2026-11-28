@@ -8,3 +8,4 @@ export { ScreenHeader } from "./ScreenHeader";
 export { SectionTitle } from "./Typography";
 export { ConfirmDialog } from "./ConfirmDialog";
 export type { DialogButton } from "./ConfirmDialog";
+export { useKaydirIpucu, KaydirIpucu } from "./KaydirIpucu";

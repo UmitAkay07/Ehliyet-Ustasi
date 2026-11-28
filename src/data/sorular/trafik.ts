@@ -8,7 +8,7 @@ export const TRAFIK_SORULARI: Soru[] = [
     metin: "Aksine bir işaret bulunmadıkça, yerleşim yeri dışındaki bölünmüş karayollarında otomobiller için azami (en yüksek) hız sınırı saatte kaç kilometredir?",
     secenekler: ["90", "110", "120", "130"],
     dogruIndex: 1,
-    aciklama: "Otomobiller için hız sınırları: Yerleşim yeri içi 50 km/s, Şehirler arası çift yönlü yollar 90 km/s, Bölünmüş yollar 110 km/s, Otoyollar (otoban) 130 km/s'dir.",
+    aciklama: "Otomobiller için hız sınırları: Yerleşim yeri içi 50 km/s, şehirler arası çift yönlü yollar 90 km/s, bölünmüş yollar 110 km/s, KGM otoyolları 130 km/s (Yap-İşlet-Devret otoyollarında 140 km/s)'dir.",
     zorluk: "kolay"
   },
   {
@@ -125,10 +125,15 @@ export const TRAFIK_SORULARI: Soru[] = [
     id: "tr-013",
     dersId: "trafik",
     konuId: "trafik-isaretleri",
-    metin: "Trafik görevlisinin her iki kolunu veya tek kolunu omuz hizasında yere paralel olarak uzattığı duruş pozisyonu sürücülere neyi ifade eder?",
-    secenekler: ["Bütün yönler için trafiğin açık olduğunu", "Görevlinin kollarının gösterdiği istikametteki (ön ve arka) araçların durması gerektiğini, yan taraflardaki trafiğin açık olduğunu", "Sadece görevlinin arkasından gelenlerin geçebileceğini", "Tüm araçların motoru durdurması gerektiğini"],
+    metin: "Trafik görevlisinin her iki kolunu omuz hizasında yere paralel olarak iki yana açtığı duruş pozisyonu sürücülere neyi ifade eder?",
+    secenekler: [
+      "Bütün yönler için trafiğin durması gerektiğini",
+      "Kolların gösterdiği istikametteki (omuz hizasındaki) trafiğin açık, görevlinin ön ve arka cephesindeki trafiğin kapalı olduğunu",
+      "Görevlinin ön ve arka cephesindeki trafiğin açık, kolların gösterdiği yönlerin kapalı olduğunu",
+      "Yalnızca sağa ve sola dönüşlerin serbest olduğunu"
+    ],
     dogruIndex: 1,
-    aciklama: "Polisin kollarını uzattığı yöne bakan araçlar (polisin önü ve arkasında kalanlar) durmak zorundadır. Polisin omuz hizasına (sağ ve soluna) denk gelen yollar ise trafiğe açıktır.",
+    aciklama: "Trafik görevlisinin kollarını iki yana açtığı pozisyonda, kolların gösterdiği doğrultudaki (sağ ve sol omuz hizası) yollar trafiğe AÇIK, görevlinin ön ve arka cephesine bakan yollar trafiğe KAPALIDIR.",
     zorluk: "orta"
   },
   {
@@ -155,10 +160,15 @@ export const TRAFIK_SORULARI: Soru[] = [
     id: "tr-016",
     dersId: "trafik",
     konuId: "gecis-ustunlugu",
-    metin: "Döner kavşaklara yaklaşan bir sürücü nasıl davranmalıdır?",
-    secenekler: ["Kavşak içindeki araca ilk geçiş hakkını vermeli ve yavaşlamalıdır", "Hızını artırarak kavşağa ilk giren olmaya çalışmalıdır", "Kavşak içindeki aracı kornayla durdurmalıdır", "Durup dörtlükleri yakmalıdır"],
+    metin: "Aksine bir işaret bulunmayan dönel kavşaklara yaklaşan bir sürücü nasıl davranmalıdır?",
+    secenekler: [
+      "Kavşak içindeki araçlara ilk geçiş hakkını vermeli ve yavaşlamalıdır",
+      "Sağdan yaklaştığı için geçiş hakkını kendi kullanıp kavşağa girmelidir",
+      "Kavşak içindeki aracın sağ şeride geçmesini bekleyip sol şeritten girmelidir",
+      "Hızını koruyarak kavşak adasının solundan dönüş yapmalıdır"
+    ],
     dogruIndex: 0,
-    aciklama: "Döner kavşaklarda aksine bir işaret (örneğin yol ver levhası) yoksa, ilk geçiş hakkı her zaman kavşak İÇİNDE dönmekte olan aracındır.",
+    aciklama: "Dönel kavşaklarda aksine bir işaret yoksa, ilk geçiş hakkı her zaman kavşak İÇİNDE dönmekte olan araçlarındır.",
     zorluk: "orta"
   },
   {
@@ -215,10 +225,15 @@ export const TRAFIK_SORULARI: Soru[] = [
     id: "tr-022",
     dersId: "trafik",
     konuId: "belgeler-cezalar",
-    metin: "Ülkemizde araçların tescil belgesi (ruhsat) ve plakası olmadan karayoluna çıkarılması durumunda uygulanacak yaptırım nedir?",
-    secenekler: ["Sadece sözlü uyarı yapılır", "Araç trafikten men edilir", "Sürücünün ehliyetine ömür boyu el konur", "Araç yeniden boyanır"],
+    metin: "Ülkemizde tescil belgesi (ruhsat) ve tescil plakası olmadan karayoluna çıkarılan araçlar hakkında uygulanacak yaptırım nedir?",
+    secenekler: [
+      "Sürücüye 7 gün tescil süresi tanınarak yola devam etmesine izin verilir",
+      "İdari para cezası uygulanır ve araç trafikten men edilir",
+      "Yalnızca sürücünün ehliyetine 20 ceza puanı işlenir, araç bırakılır",
+      "Araç yalnızca şehirler arası yollarda trafikten men edilir"
+    ],
     dogruIndex: 1,
-    aciklama: "Plakasız ve ruhsatsız trafiğe çıkmak yasaktır; tespit edilmesi halinde araç çekici ile otoparka çekilerek trafikten men edilir.",
+    aciklama: "Plakasız ve tescilsiz olarak karayoluna çıkmak yasaktır; tespit edilmesi halinde idari para cezası uygulanır ve araç trafikten men edilir.",
     zorluk: "orta"
   },
   {

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
 import { useAppStore } from "@/store/useAppStore";
+import { puanIstegiAcilmali } from "@/utils/puanKurali";
 
 /** Sonuç ekranı önce görünsün, istek ardından açılsın */
 const GECIKME_MS = 1200;
@@ -28,20 +29,29 @@ export const usePuanPenceresi = create<PuanPenceresi>()((set) => ({
 }));
 
 /**
- * `tamamlandi` true olunca (test bitti, simülasyon bitti) puan isteğini hayatta bir kez açar.
- * Açıldığı anda gösterildi olarak işaretlenir: kullanıcı puan verse de, kapatsa da bir daha sorulmaz.
+ * `tamamlandi` true olunca (test bitti, simülasyon bitti, oyun bitti, günün sorusu çözüldü) puan isteğini açar.
+ * Kullanıcı puan vermezse en fazla 3 kez, en az 24 saat arayla tekrar sorulur; "Puan ver"e dokunan bir daha görmez
+ * (kurallar: utils/puanKurali.ts). Açıldığı anda gösterim kaydedilir.
  * Kullanıcı gecikme dolmadan ekrandan çıkarsa açılmaz; bir sonraki tamamlamada açılır.
  */
 export function usePuanIstegiTetikle(tamamlandi: boolean): void {
   useEffect(() => {
-    if (!tamamlandi || useAppStore.getState().puanIstegiGosterildi) return;
+    if (!tamamlandi) return;
+    const uygunMu = (eskiGorüldü: boolean) => {
+      const m = useAppStore.getState();
+      return puanIstegiAcilmali(
+        { sayi: m.puanIstegiSayisi, gosterildi: m.puanIstegiGosterildi, son: m.puanIstegiSon, verdi: m.puanVerildi },
+        Date.now(),
+        eskiGorüldü
+      );
+    };
+    if (!uygunMu(false)) return;
     let iptal = false;
     const zamanlayici = setTimeout(async () => {
       const eskisiGosterildi = await eskiIstekGosterildiMi();
-      const magaza = useAppStore.getState();
-      if (iptal || magaza.puanIstegiGosterildi) return;
-      magaza.puanIstegiGosterildiIsaretle();
-      if (!eskisiGosterildi) usePuanPenceresi.setState({ acik: true });
+      if (iptal || usePuanPenceresi.getState().acik || !uygunMu(eskisiGosterildi)) return;
+      useAppStore.getState().puanIstegiGosterildiIsaretle();
+      usePuanPenceresi.setState({ acik: true });
     }, GECIKME_MS);
     return () => {
       iptal = true;

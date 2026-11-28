@@ -56,3 +56,14 @@ credentials.json
 docs/SENIN-NOTLARIN.md
 docs/TELEFON-TEST-LISTESI.md
 docs/DEVIR-TESLIM.md
+docs/REKLAM-SENARYOLARI.md
+reklam/
+
+# Ic notlar, rakip analizi ve yapay zeka arac ayarlari (GitHub'a gitmez, yalnizca bu bilgisayarda)
+.claude/
+CLAUDE.md
+docs/CLAUDE-DEVIR-RAPORU.md
+docs/ECC-AJANLAR-KAYNAK.md
+docs/ECC-LICENSE.txt
+docs/YOL-HARITASI.md
+docs/TUZAK-NOTLARI-INCELEME.md

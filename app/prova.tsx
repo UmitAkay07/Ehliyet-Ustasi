@@ -3,7 +3,7 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
-import { Screen, ScreenHeader, Button, ProgressBar, ConfirmDialog } from "@/components/ui";
+import { Screen, ScreenHeader, Button, ProgressBar, ConfirmDialog, useKaydirIpucu } from "@/components/ui";
 import type { DialogButton } from "@/components/ui";
 import { SoruBileseni } from "@/components/SoruBileseni";
 import { ProvaOzeti } from "@/components/ProvaOzeti";
@@ -24,6 +24,7 @@ export default function ProvaScreen() {
   const { colors, fontSize, fontFamily, spacing, radius } = useTheme();
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const kaydirIpucu = useKaydirIpucu();
   const soruCevapla = useAppStore((s) => s.soruCevapla);
   const provaKaydet = useAppStore((s) => s.provaKaydet);
 
@@ -263,20 +264,25 @@ export default function ProvaScreen() {
         })}
       </ScrollView>
 
-      <ScrollView
-        contentContainerStyle={{ padding: spacing.lg, paddingBottom: 32 }}
-        showsVerticalScrollIndicator={false}
-      >
-        <SoruBileseni
-          soru={soru}
-          secilenIndex={cevaplar[index]}
-          cevaplandi={cevaplar[index] !== null}
-          geriBildirimGoster={false}
-          onSecim={secim}
-          siraNo={index + 1}
-          toplam={sorular.length}
-        />
-      </ScrollView>
+      <View style={{ flex: 1 }}>
+        <ScrollView
+          ref={kaydirIpucu.ref}
+          {...kaydirIpucu.scrollProps}
+          contentContainerStyle={{ padding: spacing.lg, paddingBottom: 32 }}
+          showsVerticalScrollIndicator={false}
+        >
+          <SoruBileseni
+            soru={soru}
+            secilenIndex={cevaplar[index]}
+            cevaplandi={cevaplar[index] !== null}
+            geriBildirimGoster={false}
+            onSecim={secim}
+            siraNo={index + 1}
+            toplam={sorular.length}
+          />
+        </ScrollView>
+        {kaydirIpucu.ipucu}
+      </View>
 
       {/* Alt navigasyon */}
       <View

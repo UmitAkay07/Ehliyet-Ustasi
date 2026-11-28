@@ -245,10 +245,15 @@ export const MOTOR_SORULARI: Soru[] = [
     id: "mt-025",
     dersId: "motor",
     konuId: "mt-elektrik-aku",
-    metin: "Bir araca takviye (aküden aküye şarj) yapılırken kabloların bağlantısı nasıl olmalıdır?",
-    secenekler: ["Artı (+) kutup eksi (-) kutba bağlanır", "Artı (+) kutup artı (+) kutba, eksi (-) kutup eksi (-) kutba bağlanır", "Kutupların yönü fark etmez", "Sadece eksi kutuplar bağlanır"],
+    metin: "Aküsü boşalan bir araca başka bir araçtan akü takviyesi yapılırken kabloların kutup bağlantısı nasıl olmalıdır?",
+    secenekler: [
+      "Artı (+) kutup eksi (-) kutba seri olarak bağlanır",
+      "Artı (+) kutup artı (+) kutba, eksi (-) kutup eksi (-) kutba (veya şasiye) paralel bağlanır",
+      "Önce eksi (-) kutup artı (+) kutba, sonra diğer uçlar bağlanır",
+      "Sadece artı (+) kutuplar birbirine bağlanır, eksi kutup boşta bırakılır"
+    ],
     dogruIndex: 1,
-    aciklama: "Akü takviyesinde (Jumper kablosu ile) mutlaka paralel bağlantı yapılır; yani Artı (+) kutup Artıya, Eksi (-) kutup Eksiye bağlanmalıdır. Aksi takdirde kısa devre olur.",
+    aciklama: "Akü takviyesinde paralel bağlantı yapılır: artı (+) kutup artı (+) kutba, eksi (-) kutup eksi (-) kutba (tercihen boş aracın motor bloğu/şasisine) bağlanır. Ters bağlantı kısa devreye ve beyin hasarına yol açar.",
     zorluk: "orta"
   }
 ];

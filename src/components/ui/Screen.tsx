@@ -2,6 +2,7 @@ import React from "react";
 import { ScrollView, StyleProp, View, ViewStyle } from "react-native";
 import { SafeAreaView, Edge, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme, ICERIK_MAX_GENISLIK } from "@/theme";
+import { useKaydirIpucu } from "./KaydirIpucu";
 
 interface ScreenProps {
   children: React.ReactNode;
@@ -10,6 +11,8 @@ interface ScreenProps {
   edges?: Edge[];
   contentStyle?: StyleProp<ViewStyle>;
   footer?: React.ReactNode;
+  /** Altta görünmeyen içerik varsa "aşağı kaydır" ipucu göster (uzun soru ekranları için) */
+  kaydirmaIpucu?: boolean;
 }
 
 export function Screen({
@@ -19,9 +22,11 @@ export function Screen({
   edges = ["top"],
   contentStyle,
   footer,
+  kaydirmaIpucu = false,
 }: ScreenProps) {
   const { colors, spacing } = useTheme();
   const insets = useSafeAreaInsets();
+  const ipucuKancasi = useKaydirIpucu();
 
   const inner = (
     <View
@@ -44,13 +49,18 @@ export function Screen({
       style={{ flex: 1, width: "100%", maxWidth: ICERIK_MAX_GENISLIK, alignSelf: "center", backgroundColor: colors.background }}
     >
       {scroll ? (
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ paddingBottom: spacing.xxxl }}
-          keyboardShouldPersistTaps="handled"
-        >
-          {inner}
-        </ScrollView>
+        <View style={{ flex: 1 }}>
+          <ScrollView
+            ref={kaydirmaIpucu ? ipucuKancasi.ref : undefined}
+            {...(kaydirmaIpucu ? ipucuKancasi.scrollProps : {})}
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={{ paddingBottom: spacing.xxxl }}
+            keyboardShouldPersistTaps="handled"
+          >
+            {inner}
+          </ScrollView>
+          {kaydirmaIpucu ? ipucuKancasi.ipucu : null}
+        </View>
       ) : (
         <View style={{ flex: 1 }}>{inner}</View>
       )}

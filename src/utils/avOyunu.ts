@@ -1,0 +1,183 @@
+/**
+ * 60 Saniyede Levha ve Gösterge Avı — Saf Oyun Mantığı (sıfır runtime import).
+ * Node testleriyle doğrudan doğrulanır (scripts/test-av-oyunu.mjs).
+ */
+
+import type { GostergeLambasi } from "@/data/gostergeler";
+import type { IsaretKategori, TrafikIsareti } from "@/types";
+
+export type AvModu = "karma" | "levha" | "gosterge";
+
+export const AV_SURE_SN = 60;
+export const AV_BASLANGIC_CAN = 3;
+export const AV_BONUS_SERI = 5;
+export const AV_BONUS_SURE_SN = 3;
+
+export interface AvSorusu {
+  tur: "levha" | "gosterge";
+  id: string;
+  hedefAd: string;
+  anlam: string;
+  secenekler: string[];
+  dogruIndex: number;
+  /** Levha ise kategori, gösterge ise renk */
+  altBilgi: string;
+  kategori?: IsaretKategori;
+  gostergeRenk?: GostergeLambasi["renk"];
+}
+
+export interface AvPuanSonucu {
+  kazanilanPuan: number;
+  carpan: number;
+  bonusSureSn: number;
+}
+
+/** Üst üste doğru sayısına göre kombo çarpanı (1x, 2x, 3x, 4x) */
+export function komboCarpani(seri: number): number {
+  if (seri >= 10) return 4;
+  if (seri >= 6) return 3;
+  if (seri >= 3) return 2;
+  return 1;
+}
+
+/** Yeni seri sayısına göre (1'den başlar) puan ve bonus süre hesaplar */
+export function puanHesapla(yeniSeri: number): AvPuanSonucu {
+  const s = Math.max(1, Math.floor(yeniSeri));
+  const carpan = komboCarpani(s);
+  const kazanilanPuan = 10 * carpan;
+  const bonusSureSn = s % AV_BONUS_SERI === 0 ? AV_BONUS_SURE_SN : 0;
+  return { kazanilanPuan, carpan, bonusSureSn };
+}
+
+export interface AvDerece {
+  unvan: string;
+  mesaj: string;
+}
+
+export function avDereceHesapla(skor: number, dogru: number): AvDerece {
+  if (skor >= 260 || dogru >= 16) {
+    return { unvan: "Efsane Sürücü", mesaj: "Reflekslerin ve levha bilgin sınav seviyesinin çok üstünde!" };
+  }
+  if (skor >= 150 || dogru >= 10) {
+    return { unvan: "Keskin Göz", mesaj: "Levhaları ve göstergeleri saniyeler içinde tanıyorsun." };
+  }
+  if (skor >= 70 || dogru >= 5) {
+    return { unvan: "İyi Yoldasın", mesaj: "Birkaç tur daha oynarsan tüm göstergeler ezberine yerleşir." };
+  }
+  return { unvan: "Isınma Turu", mesaj: "Aşağıdaki kaçırdığın işaretlere göz atıp yeni bir tura başla!" };
+}
+
+function karistir<T>(dizi: readonly T[], rng: () => number): T[] {
+  const k = [...dizi];
+  for (let i = k.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [k[i], k[j]] = [k[j], k[i]];
+  }
+  return k;
+}
+
+/**
+ * Verilen mod için benzersiz 4 şıklı yeni bir av sorusu üretir.
+ * Aynı kategorideki/renkteki öğeleri öncelikli çeldirici seçerek oyunu gerçekçi kılar.
+ */
+export function avSorusuUret(
+  mod: AvModu,
+  levhalar: readonly TrafikIsareti[],
+  gostergeler: readonly GostergeLambasi[],
+  sonGorulenler: readonly string[] = [],
+  rng: () => number = Math.random
+): AvSorusu {
+  const levhaHavuzu = levhalar.slice(0, 96); // Sınav öncelikli ilk 96 levha
+  const secilenTur: "levha" | "gosterge" =
+    mod === "levha"
+      ? "levha"
+      : mod === "gosterge"
+      ? "gosterge"
+      : rng() < 0.55
+      ? "levha"
+      : "gosterge";
+
+  const sonSet = new Set(sonGorulenler.slice(-14));
+
+  if (secilenTur === "gosterge" && gostergeler.length >= 4) {
+    const taze = gostergeler.filter((g) => !sonSet.has(g.id));
+    const adayHavuz = taze.length > 0 ? taze : gostergeler;
+    const hedef = adayHavuz[Math.floor(rng() * adayHavuz.length)];
+
+    // Önce aynı renkten akıllı çeldiriciler, yetmezse diğer renklerden
+    const ayniRenk = karistir(
+      gostergeler.filter((g) => g.id !== hedef.id && g.renk === hedef.renk),
+      rng
+    );
+    const digerRenk = karistir(
+      gostergeler.filter((g) => g.id !== hedef.id && g.renk !== hedef.renk),
+      rng
+    );
+    const celdiriciler = [...ayniRenk, ...digerRenk]
+      .filter((g) => g.ad !== hedef.ad)
+      .slice(0, 3)
+      .map((g) => g.ad);
+
+    const secenekler = karistir([hedef.ad, ...celdiriciler], rng);
+    const renkEtiket =
+      hedef.renk === "kirmizi"
+        ? "Kırmızı İkaz · Acil"
+        : hedef.renk === "sari"
+        ? "Sarı İkaz · Uyarı"
+        : hedef.renk === "mavi"
+        ? "Mavi İkaz · Uzun Far"
+        : "Yeşil İkaz · Bilgi";
+
+    return {
+      tur: "gosterge",
+      id: hedef.id,
+      hedefAd: hedef.ad,
+      anlam: hedef.anlam,
+      secenekler,
+      dogruIndex: secenekler.indexOf(hedef.ad),
+      altBilgi: renkEtiket,
+      gostergeRenk: hedef.renk,
+    };
+  }
+
+  // Levha sorusu
+  const taze = levhaHavuzu.filter((l) => !sonSet.has(l.id));
+  const adayHavuz = taze.length > 0 ? taze : levhaHavuzu;
+  const hedef = adayHavuz[Math.floor(rng() * adayHavuz.length)];
+
+  const ayniKat = karistir(
+    levhaHavuzu.filter((l) => l.id !== hedef.id && l.kategori === hedef.kategori && l.ad !== hedef.ad),
+    rng
+  );
+  const digerKat = karistir(
+    levhaHavuzu.filter((l) => l.id !== hedef.id && l.kategori !== hedef.kategori && l.ad !== hedef.ad),
+    rng
+  );
+
+  const celdiriciSet = new Set<string>();
+  for (const l of [...ayniKat, ...digerKat]) {
+    if (celdiriciSet.size >= 3) break;
+    if (l.ad !== hedef.ad) celdiriciSet.add(l.ad);
+  }
+  const secenekler = karistir([hedef.ad, ...celdiriciSet], rng);
+
+  const katAd: Record<IsaretKategori, string> = {
+    tehlike: "Tehlike Uyarı Levhası",
+    yasak: "Yasaklama / Öncelik",
+    mecburiyet: "Mecburiyet Levhası",
+    bilgi: "Bilgi Levhası",
+    durakPark: "Durma · Park Levhası",
+    isikDurum: "Işıklı İşaret",
+  };
+
+  return {
+    tur: "levha",
+    id: hedef.id,
+    hedefAd: hedef.ad,
+    anlam: hedef.anlam,
+    secenekler,
+    dogruIndex: secenekler.indexOf(hedef.ad),
+    altBilgi: katAd[hedef.kategori],
+    kategori: hedef.kategori,
+  };
+}

@@ -4,256 +4,198 @@ export const ADAB_KONULARI: Konu[] = [
   {
     id: "ad-temel-degerler",
     dersId: "adab",
-    baslik: "Trafik Adabı ve Temel Değerler",
+    baslik: "Trafik Adabı, Hak İhlalleri ve Temel Değerler",
     ozet:
-      "Trafikte sorumluluk, saygı, nezaket, empati ve diğergamlık kavramları ile örnek sürücü davranışları.",
-    ikon: "heart-circle",
-    okumaSuresiDk: 9,
+      "Empati, diğerkâmlık, feragat, iç denetim-dış denetim farkı ve trafikteki 5 hak ihlali türü.",
+    ikon: "people",
+    okumaSuresiDk: 8,
     kapakGorsel: "trafik-degerler",
     bolumler: [
       {
-        baslik: "Trafik adabı nedir?",
+        baslik: "Trafik Adabı Nedir? Temel Değerler (Empati, Diğerkâmlık, Feragat)",
         metin:
-          "Trafik adabı; yazılı kuralların ötesinde, trafikte diğer insanlara saygı, nezaket ve sorumluluk gösterme kültürüdür. Bir sürücünün sadece hız sınırına uyması veya kırmızı ışıkta durması yeterli değildir; kuralların açıkça düzenlemediği anlarda (örneğin sıkışık trafikte kimin geçeceği, kimin bekleyeceği gibi durumlarda) nasıl davrandığı, o sürücünün trafik adabını yansıtır. Trafik adabı, aslında toplumun genel ahlak ve nezaket kültürünün karayolundaki yansımasıdır.",
+          "Trafik adabı; trafik içinde sorumluluk, yardımlaşma, tahammül, saygı, fedakârlık ve sabır gibi değerlere sahip olabilme yetisidir. Kurallar ceza korkusuyla değil, insan hayatına saygı bilinciyle uygulandığında trafik güvenli ve huzurlu hâle gelir.\n\nMEB Trafik Adabı Temel Kavramları:\n• Empati: Kendini karşısındaki yol kullanıcısının (yaya, engelli, acemi sürücü) yerine koyarak onun duygu ve zorluğunu anlayabilmektir.\n• Diğerkâmlık (Özgecilik): Kendi çıkarından önce başkalarının yararını ve güvenliğini gözetmektir.\n• Feragat (Fedakârlık): Bir kaza riskini önlemek veya trafik akışını kolaylaştırmak için kendi geçiş hakkından gönüllü olarak vazgeçmektir.\n• Sorumluluk: Kendi davranışlarının sonuçlarını üstlenmek ve kurallara denetim yokken de uymaktır.\n• İç Denetim vs Dış Denetim: Polis, kamera veya ceza korkusuyla kurala uymak DIŞ DENETİM; kimse görmese bile vicdan ve bilinçle kurala uymak İÇ DENETİMDİR. Trafik adabının amacı sürücüde İÇ DENETİM geliştirmektir.",
+        gorsel: "trafik-degerler",
+        egitmenNotu:
+          "Sınavda sık çıkar: 'Trafik polisi yokken bile kırmızı ışıkta durmak hangi davranışa örnektir?' Cevap: İÇ DENETİM (ve sorumluluk bilinci)!",
       },
       {
-        baslik: "Sorumluluk değeri",
+        baslik: "Trafikte 5 Temel Hak İhlali Türü (MEB Müfredatı)",
         metin:
-          "Sorumluluk, bir sürücünün kendi davranışlarının sonuçlarını üstlenmesi ve bu sonuçları önceden düşünerek hareket etmesidir. Emniyet kemeri takmak, hız sınırına uymak, aracını düzenli bakımdan geçirmek, alkollü araç kullanmamak gibi davranışlar sorumluluk bilincinin somut göstergeleridir. Sorumlu bir sürücü, 'kural ihlali yakalanmazsam sorun olmaz' değil, 'kural ihlali başkasının hayatını tehlikeye atar' mantığıyla hareket eder.",
-      },
-      {
-        baslik: "Saygı ve empati",
-        metin:
-          "Saygı, diğer sürücü, yaya ve bisikletlilerin haklarını ve güvenliğini gözetmektir; örneğin şerit değiştirirken sinyal vermek, yayaya yol vermek, yaşlı veya engelli bireylere ekstra zaman tanımak saygının göstergeleridir. Empati ise kendini diğer yol kullanıcısının yerine koyarak onun bakış açısından duruma bakabilmektir; örneğin acele eden bir sürücünün, arkasındaki aracın da acelesi olabileceğini düşünmesi empatinin bir örneğidir.",
-      },
-      {
-        baslik: "Sabır ve öngörülülük",
-        metin:
-          "Sabır, trafikte aceleci ve saldırgan davranışlardan uzak durmayı; öngörülülük ise olası riskleri önceden fark ederek tedbir almayı ifade eder. Trafikte sabırlı bir sürücü, sıkışık bir kavşakta beklemesi gerektiğinde sinirlenip kural ihlaline (örneğin karşı şeride geçme) başvurmaz; bunun yerine sırasını bekler ve genel akışa katkıda bulunur.",
-      },
-      {
-        baslik: "Diğergamlık (özgecilik)",
-        metin:
-          "Diğergamlık, kişinin kendi çıkarından önce başkalarının iyiliğini ve güvenliğini düşünmesidir. Trafikte diğergam davranış örnekleri: yaya geçidinde bekleyen yayaya durup yol vermek, ambulans veya itfaiyeye hemen yol açmak, dar bir yolda karşıdan gelen araca öncelik vermek, sıkışık trafikte fermuar kuralına (sırayla geçiş) uymak. Bu davranışlar kısa vadede küçük bir zaman kaybı gibi görünse de uzun vadede tüm trafik akışını iyileştirir ve kaza riskini azaltır.",
-      },
-      {
-        baslik: "Örnek sürücü olmanın önemi",
-        metin:
-          "Bir sürücünün davranışları, özellikle araçtaki çocuklar ve yeni sürücüler için model oluşturur. Trafik kurallarına uyan, nazik ve sakin bir sürücü, çevresindekilere de iyi bir örnek olur ve genel trafik kültürünün gelişmesine katkı sağlar. Toplumsal düzeyde trafik adabının yaygınlaşması, kaza sayılarını ve trafik kaynaklı gerginlikleri azaltan en etkili yöntemlerden biridir.",
+          "Trafikte yapılan her kural ihlali aslında doğrudan bir hak ihlalidir:",
+        tablo: {
+          baslik: "Trafik İhlalleri ve İhlal Edilen Haklar",
+          kolonlar: ["Hak Türü", "Somut Trafik Örneği"],
+          satirlar: [
+            ["Birey Hakkı", "Engelli park yerine park etmek, başkasının aracının önünü kapatmak."],
+            ["Toplum Hakkı", "Emniyet şeridini işgal etmek, ambulansa yol vermemek, makas atmak."],
+            ["Kamu Hakkı", "Trafik levhalarına, bariyerlere, kaldırıma veya kamu araçlarına zarar vermek."],
+            ["Yaşam Hakkı", "Alkollü araç sürmek, aşırı hızla ölümlü kazaya sebep olmak."],
+            ["Çevre / Doğa Hakkı", "Araçtan çöp/izmarit atmak, egzoz muayenesi yaptırmamak, gereksiz korna."],
+          ],
+        },
+        sinavTuzagi:
+          "Sınavda örnek bir davranış verilip 'hangi hak ihlal edilmiştir?' diye sorulur: Engelli yeri → Birey hakkı; Emniyet şeridi → Toplum hakkı; Bariyer/levha kırma → Kamu hakkı; Çöp/gürültü → Çevre hakkı!",
       },
     ],
     anahtarNoktalar: [
-      "Trafik adabı, kuralların ötesinde bir saygı ve nezaket kültürüdür.",
-      "Sorumluluk, davranışın sonucunu önceden düşünüp üstlenmektir.",
-      "Empati, kendini diğer yol kullanıcısının yerine koymaktır.",
-      "Sabır, aceleci ve saldırgan davranışlardan uzak durmaktır.",
-      "Diğergamlık, başkasının güvenliğini kendi çıkarının önüne koymaktır.",
-      "Yayaya, ambulansa ve dar yolda karşı araca öncelik vermek diğergam davranıştır.",
-      "Örnek sürücü davranışı, çevredekiler için model oluşturur.",
+      "Empati karşındakinin yerine kendini koymak; feragat kaza önlemek için hakkından vazgeçmektir.",
+      "İç denetim polis/kamera yokken de kurala uymaktır; trafik adabının temel hedefidir.",
+      "Engelli yerine park etmek birey hakkı, emniyet şeridi işgali toplum hakkı ihlalidir.",
+      "Trafik levhası veya bariyere zarar vermek kamu hakkı ihlalidir.",
+      "Araçtan atık atmak ve gereksiz gürültü çevre hakkı ihlalidir.",
     ],
   },
   {
     id: "ad-ofke-stres",
     dersId: "adab",
-    baslik: "Öfke, Stres ve Saldırgan Sürücülük",
+    baslik: "Trafikte Öfke Yönetimi, Stres ve İletişim",
     ozet:
-      "Yol öfkesinin nedenleri, kontrol yöntemleri ve saldırgan sürüş davranışlarının riskleri.",
-    ikon: "flame-outline",
-    okumaSuresiDk: 9,
+      "Öfke kontrolü, 'Ben dili' vs 'Sen dili', beden dili, iletişim engelleri ve güvenli sürücü psikolojisi.",
+    ikon: "happy",
+    okumaSuresiDk: 8,
     kapakGorsel: "ofke-kontrol",
     bolumler: [
       {
-        baslik: "Yol öfkesi (road rage) nedir?",
+        baslik: "Öfke ve Stresin Sürüş Güvenliğine Etkisi",
         metin:
-          "Yol öfkesi, trafikte yaşanan olaylar (başka bir sürücünün hatası, sıkışıklık, gecikme) karşısında kontrolsüz biçimde sinirlenme ve bu sinirin agresif davranışlara dönüşmesidir. Öfke anında beyin, mantıklı karar verme kapasitesini kaybederek dürtüsel tepkiler üretir; bu da hatalı manevralar, riskli sollamalar ve çarpışma riskinin artmasına yol açar.",
+          "Öfkeli veya yoğun stres altındaki bir sürücüde adrenalin yükselir, dikkat daralır, risk alma eğilimi artar ve öndeki aracı aşırı yakın takip etme, ani şerit değiştirme (makas) ve gereksiz korna gibi saldırgan davranışlar ortaya çıkar. Trafikte öfke yalnızca anlık tartışma değil, ölümlü kazaların en önemli insan faktörlerinden biridir.\n\nÖfke Anında 4 Adımlı Kontrol Tekniği:\n1. İlk 6 saniyede derin nefes al ve ani tepki (korna, el-kol hareketi, küfür) verme.\n2. Karşındaki sürücünün hatasını 'kişisel kasıt' olarak değil, insan hatası veya acil bir durum olarak yorumla.\n3. Tartışmayı büyütmek için göz teması kurma, aracını takip etme veya önünü kesme.\n4. Çok gerginsen güvenli bir yerde durup 5 dakika mola ver; sakinleşmeden trafiğe devam etme.",
+        gorsel: "ofke-kontrol",
       },
       {
-        baslik: "Öfkenin sürüşe etkileri",
+        baslik: "Doğru İletişim: 'Ben Dili', 'Sen Dili' ve Beden Dili",
         metin:
-          "Öfke; dikkati dağıtır, görüş alanını (tünel görme etkisiyle) daraltır, tepki süresini uzatır ve risk algısını bozar. Öfkeli bir sürücü, normalde asla yapmayacağı riskli manevraları (ani şerit değiştirme, aşırı hız, tehlikeli sollama) yapma eğilimine girer. Araştırmalar, öfkeli sürüşün kaza olasılığını önemli ölçüde artırdığını göstermektedir.",
-      },
-      {
-        baslik: "Öfkeyle baş etme teknikleri",
-        metin:
-          "Öfke anında etkili olan bazı teknikler:\n1. Derin ve yavaş nefes almak, birkaç saniye bekleyip tepki vermeden düşünmek.\n2. Olayı büyütmemek; başka bir sürücünün hatasının kişisel bir saldırı olmadığını hatırlamak.\n3. Karşı tarafla göz göze gelmemek, tartışmaya veya kornaya karşılık vermemek.\n4. 'Ben trafikte örnek bir sürücüyüm' gibi kendine hatırlatıcı bir düşünce geliştirmek.\n5. Gerekirse güvenli bir yerde durup birkaç dakika sakinleşmek.",
-      },
-      {
-        baslik: "Stres yönetimi ve sürüş",
-        metin:
-          "İş, aile veya kişisel sorunlardan kaynaklanan stres, trafiğe taşındığında dikkat dağınıklığına ve sabırsızlığa yol açabilir. Uzun yolculuk öncesi zaman planlaması yapmak (trafiğe erken çıkmak, mola noktaları belirlemek) stresi azaltır. Müzik dinlemek, sakin bir sürüş temposu benimsemek ve gerektiğinde mola vermek stres düzeyini kontrol altında tutmaya yardımcı olur.",
-      },
-      {
-        baslik: "Saldırgan sürücülük davranışları",
-        metin:
-          "Aşağıdaki davranışlar saldırgan sürücülük kapsamında değerlendirilir ve hem kaza riskini hem trafik gerginliğini artırır:\n1. Ani ve sinyal vermeden şerit değiştirme.\n2. Yakın takip (dip yapma) - güvenli takip mesafesini kasıtlı olarak ihlal etme.\n3. Gereksiz ve uzun süreli korna kullanımı, selektör yakma.\n4. Makas atma (bir araçtan diğerine hızlı şerit değişimleriyle geçme).\n5. Kasıtlı olarak başka bir aracın önünü kesme.\n6. Yol vermeme, kasıtlı hız kesme veya hızlanma ile diğer sürücüyü rahatsız etme.",
-      },
-      {
-        baslik: "Saldırgan sürücüyle karşılaşınca ne yapmalı?",
-        metin:
-          "Saldırgan bir sürücüyle karşılaşıldığında en güvenli tepki, ona karşılık vermemek, yol açmak ve mesafeyi korumaktır. Tartışmaya girmek veya misilleme yapmak durumu daha da tehlikeli hâle getirebilir. Ciddi bir tehdit hissedildiğinde güvenli, kalabalık bir yere (benzin istasyonu, karakol önü) gidilmeli ve gerekirse yetkililere haber verilmelidir.",
+          "Trafikte diğer sürücüler ve yayalarla kurulan iletişimde kullanılan üslup ve jestler çatışmayı ya önler ya da büyütür:\n\n• Sen Dili (Suçlayıcı — Çatışma Çıkarır): 'Sen zaten hiç aynana bakmıyorsun!', 'Sen araba kullanmayı bilmiyorsun!' gibi yargılayıcı ifadeler karşı tarafı savunmaya ve öfkeye iter.\n• Ben Dili (Sakin ve Yapıcı): 'Ani şerit değiştirilince kaza yapacağız diye çok korktum' gibi kendi duygu ve gözlemini ifade eden cümleler empati kurdurur ve gerilimi düşürür.\n• Beden Dili ve Saygı: Teşekkür etmek için kısa el kaldırmak, yayaya geçmesi için nazikçe işaret etmek trafiği yumuşatır. Sert el-kol hareketleri, uzun korna ve sellektör tacizi ise saldırgan beden dilidir ve kesinlikle kaçınılmalıdır.",
+        sinavTuzagi:
+          "MEB sorusu: 'Trafikte iletişimde hangisi çatışmayı önler?' Cevap: Empati kurmak, sakin beden dili ve 'BEN DİLİ' kullanmak!",
+        egitmenNotu:
+          "Unutma: Direksiyon başındayken karşındaki kişiyi 'eğitmek' ya da ona 'ders vermek' senin görevin değil; senin tek görevin güvenle varacağın yere ulaşmak!",
       },
     ],
     anahtarNoktalar: [
-      "Yol öfkesi mantıklı karar verme kapasitesini bozar, kaza riskini artırır.",
-      "Öfke tepki süresini uzatır ve görüş alanını daraltır.",
-      "Derin nefes alma ve olayı büyütmeme öfkeyi kontrol etmeye yardımcı olur.",
-      "Yol planlaması ve mola vermek stresi azaltır.",
-      "Yakın takip, makas atma ve gereksiz korna saldırgan sürücülüktür.",
-      "Saldırgan sürücüye karşılık vermek yerine yol açıp mesafe korunmalıdır.",
-      "Sakin sürücü davranışı hem kendi hem başkalarının güvenliğini korur.",
+      "Öfke dikkati daraltır, tepki kalitesini düşürür ve riskli manevraları tetikler.",
+      "Saldırgan sürücüye korna/selektörle karşılık verilmez, tartışma büyütülmez.",
+      "'Sen dili' suçlayıcıdır ve çatışma çıkarır; 'Ben dili' yapıcıdır ve gerilimi düşürür.",
+      "Gerginlik yükseldiğinde derin nefes alınır, gerekirse güvenli yerde mola verilir.",
     ],
   },
   {
     id: "ad-takip-mesafesi",
     dersId: "adab",
-    baslik: "Güvenli Takip Mesafesi ve Yolu Paylaşma",
+    baslik: "Güvenli Takip, Kör Nokta ve Savunmacı Sürüş",
     ozet:
-      "2 saniye kuralı, yola çıkma sorumluluğu, fermuar sistemi ve farklı yol kullanıcılarıyla paylaşım.",
+      "2 saniye (88-89) kuralı, aynalar ve kör nokta kontrolü, yağışlı/sisli hava ve savunmacı sürüş refleksi.",
     ikon: "resize",
-    okumaSuresiDk: 9,
+    okumaSuresiDk: 8,
     kapakGorsel: "2-saniye",
     bolumler: [
       {
-        baslik: "Güvenli takip mesafesinin önemi",
+        baslik: "2 Saniye (88-89) Kuralı ve Durma Mesafesi",
         metin:
-          "Güvenli takip mesafesi, öndeki araç aniden fren yaptığında veya beklenmedik bir engelle karşılaşıldığında güvenle tepki verebilmek için gereken uzaklıktır. Yetersiz takip mesafesi, zincirleme kazaların (art arda birden fazla aracın birbirine çarpması) en sık nedenlerinden biridir; bu nedenle takip mesafesi hem yasal bir zorunluluk hem de trafik adabının önemli bir parçasıdır.",
+          "Güvenli sürüşün temeli, öndeki araç aniden fren yaptığında ona çarpmadan durabilecek mesafeyi korumaktır. Toplam durma mesafesi iki parçadan oluşur: İNTİKAL (TEPKİ) MESAFESİ (tehlikeyi görüp ayağı frene götürene kadar geçen ~0,75–1 saniyede alınan yol) + FREN MESAFESİ (frene basıldıktan aracın tam durmasına kadar alınan yol).\n\n2 Saniye Kuralı: Öndeki araç sabit bir noktayı (ağaç, direk, tabela) geçtikten sonra '88 - 89' sayılır. Sayım bitmeden aynı noktaya ulaşılıyorsa takip mesafesi yetersizdir. Kötü hava (yağmur, sis, kar, buz) ve yüklü araç durumlarında bu süre 3–4 saniyeye çıkarılmalıdır.",
+        gorsel: "2-saniye",
+        egitmenNotu:
+          "Hız 2 katına çıktığında fren mesafesi 2 katına değil, 4 KATINA çıkar! (Örneğin 50 km/s'den 100 km/s'ye çıkınca fren mesafesi dört kat uzar.)",
       },
       {
-        baslik: "2 saniye kuralının uygulanışı",
+        baslik: "Kör Nokta Kontrolü ve Savunmacı (Defansif) Sürüş",
         metin:
-          "2 saniye kuralı, hıza bağlı olmayan, pratik ve her koşulda uygulanabilen bir yöntemdir:\n1. Öndeki aracın sabit bir referans noktayı (levha, direk, yol çizgisi) geçtiği anı belirleyin.\n2. Zihninizden 'bin bir, bin iki' diye sayın (yaklaşık 2 saniye).\n3. Kendi aracınız o referans noktaya bu süre dolmadan ulaşıyorsa, takip mesafeniz yetersizdir ve mesafeyi artırmalısınız.\nBu yöntem hem şehir içinde hem şehirler arası yolda kolayca uygulanabilir ve sürücüye objektif bir geri bildirim sağlar.",
-      },
-      {
-        baslik: "Koşullara göre mesafe artırma",
-        metin:
-          "Kötü hava koşullarında (yağmur, sis, kar), gece sürüşte, yorgunluk hissedildiğinde veya ağır/büyük araçları takip ederken 2 saniye kuralı 4-6 saniyeye kadar uzatılmalıdır. Bu durumlarda hem görüş mesafesi azalır hem de fren mesafesi uzar; bu nedenle standart mesafe yetersiz kalır.",
-      },
-      {
-        baslik: "Yolu paylaşma bilinci",
-        metin:
-          "Karayolu, motorlu araçların yanı sıra yayalar, bisikletliler, motosikletliler ve toplu taşıma araçlarının da ortak kullanım alanıdır. Her yol kullanıcısının farklı hız, görünürlük ve manevra kabiliyeti vardır; bir otomobil sürücüsü bisikletlinin ani bir rüzgârla veya çukurla dengesini kaybedebileceğini, motosikletlinin görüş açısının daha kısıtlı olabileceğini bilerek daha dikkatli ve hoşgörülü davranmalıdır.",
-      },
-      {
-        baslik: "Fermuar sistemi",
-        metin:
-          "Sıkışık trafikte, özellikle şerit daralması veya birleşmesi olan noktalarda, 'fermuar sistemi' denilen nezaket kuralı uygulanır: araçlar sırayla, bir sizden bir karşı şeritten olacak şekilde geçiş yapar. Bu sistem, tüm sürücülerin son ana kadar kendi şeridinde kalıp sırayla geçiş yapmasını, erken şerit değiştirerek öne geçmeye çalışmamayı gerektirir; bu sayede trafik akışı daha düzenli ve hızlı ilerler.",
-      },
-      {
-        baslik: "Toplu taşıma ve ağır araçlara karşı davranış",
-        metin:
-          "Otobüs, kamyon gibi büyük araçların görüş açısı (özellikle yan ve arka kör noktalar) otomobillere göre daha kısıtlıdır; bu araçların yakınında uzun süre kör noktada kalmaktan kaçınılmalı, dönüşlerde geniş yer ihtiyacı olduğu bilinerek fazladan mesafe bırakılmalıdır. Duraktan kalkan bir otobüse veya dönüş yapan bir kamyona yol vermek, trafik adabının somut bir göstergesidir.",
+          "• Kör Nokta: İç ve yan aynaların gösteremediği, aracın arka yan çaprazlarında kalan bölgelerdir. Şerit değiştirmeden ve dönüş yapmadan önce ayna kontrolüne ek olarak kısa bir 'omuz üstü bakış' (kör nokta kontrolü) yapılmalıdır; özellikle motosiklet ve bisikletliler kör noktada çok kolay kaybolur.\n• Savunmacı (Defansif) Sürüş: Yalnızca kendinin kurala uymasıyla yetinmeyip, diğer sürücülerin veya yayaların hata yapabileceğini önceden öngörerek hız ve konumunu buna göre ayarlamaktır. Kavşaklarda yeşil yansa dahi sağı-solu süzmek, park etmiş araçların arasından çocuk çıkabileceğini hesaba katmak savunmacı sürüş örneğidir.\n• Dikkat Dağıtıcılar: Seyir hâlinde cep telefonuyla konuşmak veya mesajlaşmak refleksleri alkollü sürüş kadar bozar ve yasaktır.",
       },
     ],
     anahtarNoktalar: [
-      "Yetersiz takip mesafesi zincirleme kazaların başlıca nedenidir.",
-      "2 saniye kuralı: öndeki aracın geçtiği noktaya erken varmak tehlike işaretidir.",
-      "Kötü hava/gece/yorgunlukta mesafe 4-6 saniyeye çıkarılmalıdır.",
-      "Trafik ortak bir alandır; yaya, bisikletli ve motosikletliye hoşgörü gösterilmelidir.",
-      "Fermuar sisteminde araçlar sırayla, karşılıklı geçiş yapar.",
-      "Ağır araçların kör noktasında uzun süre kalınmamalıdır.",
-      "Otobüs ve kamyona yol vermek trafik adabının somut örneğidir.",
+      "Durma mesafesi = Tepki (intikal) mesafesi + Fren mesafesi.",
+      "Hız 2 katına çıkınca fren mesafesi yaklaşık 4 katına çıkar.",
+      "2 saniye (88-89) kuralı kuru zeminde asgari güvenli takip süresidir; yağışta 3-4 sn yapılır.",
+      "Şerit değiştirmeden önce aynalara ek olarak kör nokta (omuz üstü) kontrol edilir.",
+      "Savunmacı sürüş, diğerlerinin olası hatalarını önceden öngörerek güvenli pay bırakmaktır.",
     ],
   },
   {
     id: "ad-alkol-yorgunluk",
     dersId: "adab",
-    baslik: "Alkol, İlaç ve Yorgunluğun Etkisi",
+    baslik: "Alkol, Uyuşturucu, Yorgunluk ve Sürüş Süreleri",
     ozet:
-      "Alkol ve yorgunluğun sürüş yeteneğine etkisi, ilaç kullanımı ve uyku/dikkat yönetimi.",
+      "Alkolün beyin ve görmeye etkileri, yasal sınırlar, ticari sürüş-dinlenme süreleri (9 saat / 4.5 saat) ve uyku.",
     ikon: "wine",
     okumaSuresiDk: 8,
     kapakGorsel: "alkol-etki",
     bolumler: [
       {
-        baslik: "Alkolün sürüş üzerindeki etkileri",
+        baslik: "Alkol ve Uyuşturucunun Sürüşe Etkileri ve Yasal Sınırlar",
         metin:
-          "Alkol, kan yoluyla beyne ulaşarak merkezi sinir sistemini doğrudan etkiler. Sürüş açısından en kritik etkileri:\n1. Refleksleri ve tepki süresini yavaşlatır.\n2. Dikkat ve konsantrasyon yeteneğini bozar.\n3. Mesafe ve hız algısını yanıltır.\n4. Karar verme yeteneğini zayıflatır.\n5. Yanlış bir 'kendine güven' (cesaret yanılsaması) yaratır; kişi kendini normalden daha yetenekli sanır.\nBu etkiler, kandaki alkol miktarı arttıkça katlanarak büyür ve düşük miktarlarda alkolde bile fark edilir düzeyde ortaya çıkabilir.",
+          "Alkol, merkezi sinir sistemini baskılayan bir maddedir ve çok düşük düzeylerde dahi sürüş güvenliğini ciddi biçimde bozar:\n• Refleks ve tepki süresi uzar, fren yapmak gecikir.\n• Görme keskinliği azalır, yan görüş daralır (tünel görüşü), mesafe ve hız algısı bozulur.\n• Risk değerlendirme yetisi zayıflar ve tehlikeli bir 'sahte özgüven' oluşturur.\n\nYasal Sınırlar ve Yaptırımlar:\n• Hususi otomobil: 0.50 promil üstü yasak.\n• Ticari araç ve Aday Sürücü: 0.20 promil üstü yasak.\n• 5 yıl içinde yakalanmada: 1. kez 6 AY, 2. kez 2 YIL, 3. ve üzeri kez 5 YIL belgeye el konur.\n• Alkol/uyuşturucu ölçümünü REDDETMEK: 2 YIL belge geri alma cezasıdır.\n• Kahve içmek, soğuk duş almak veya yürümek kandaki alkolü hızla düşürmez; alkol yalnızca zamanla karaciğer tarafından metabolize edilir.",
+        gorsel: "alkol-etki",
+        sinavTuzagi:
+          "Sınav sorusu: 'Kandaki alkol oranını hızlıca düşürmek için hangisi etkilidir?' Cevap: HİÇBİRİ (ne kahve, ne soğuk duş, ne egzersiz) — yalnızca ZAMAN etkilidir!",
       },
       {
-        baslik: "Yasal sınırlar ve yaptırımlar",
+        baslik: "Yorgunluk, Uykusuzluk ve Ticari Araç Sürüş Süreleri",
         metin:
-          "Yasal promil sınırının üzerinde alkollü araç kullanmak yasaktır; tespit edilen sürücüye idari para cezası, sürücü belgesinin geçici geri alınması gibi yaptırımlar uygulanır. Hususi otomobil sürücüleri için yasal sınır 0.50 promildir. Yeni sürücülerde (stajyer) ve toplu taşıma/ticari araç sürücülerinde alkol sınırı 0.20 promildir; bu gruplar belirlenen bu düşük sınırın üstünde araç kullanmamalıdır. Alkol seviyesi arttıkça yaptırımlar da ağırlaşır.",
-      },
-      {
-        baslik: "İlaç kullanımı ve sürüş",
-        metin:
-          "Bazı reçeteli veya reçetesiz ilaçlar (özellikle antihistaminikler, bazı ağrı kesiciler, sakinleştiriciler) uyku hâli, dikkat dağınıklığı veya reaksiyon süresinde yavaşlama gibi yan etkiler yaratabilir. İlaç kullanan sürücü, prospektüsteki 'araç ve makine kullanımına etkisi' bölümünü okumalı, gerekiyorsa doktoruna sürüş güvenliği hakkında danışmalıdır. Alkol ile bazı ilaçların birlikte alınması etkileri ciddi biçimde artırabilir.",
-      },
-      {
-        baslik: "Yorgunluk ve uykusuzluğun etkisi",
-        metin:
-          "Yorgunluk ve uyku eksikliği, birçok çalışmada alkol kadar tehlikeli bulunmuştur; tepki süresini uzatır, dikkati azaltır ve 'mikro uyku' (birkaç saniyelik fark edilmeyen uyuma anları) riskini artırır. Özellikle gece sürüşü, monoton otoyol yolculukları ve uzun mesafeler yorgunluğun etkilerini artırır. Yorgunluk belirtileri arasında sık esneme, göz kapaklarının ağırlaşması, şeritte kayma ve son birkaç kilometreyi hatırlayamama sayılabilir.",
-      },
-      {
-        baslik: "Yorgunlukla mücadele yöntemleri",
-        metin:
-          "Uzun yolculuklarda her 2 saatte bir veya 150-200 km'de bir mola verilmesi önerilir; mola sırasında araçtan inip kısa yürüyüş yapmak, temiz hava almak faydalıdır. Uyku bastırdığında kafein (kahve) geçici rahatlama sağlayabilir ama kalıcı çözüm değildir; en güvenli çözüm güvenli bir yerde durup kısa süreli (15-20 dakika) şekerleme yapmaktır. Yolculuk öncesi yeterli uyku almak, en etkili önlemdir.",
-      },
-      {
-        baslik: "Sorumlu sürücünün tercihleri",
-        metin:
-          "Alkol alınacak bir etkinlik öncesinde 'sorumlu sürücü' (o gece alkol almayacak ve diğerlerini evine götürecek kişi) belirlemek, taksi/toplu taşıma kullanmak veya güvenilir birinden yardım istemek, alkollü araç kullanmanın en pratik ve hayat kurtarıcı alternatifleridir.",
+          "Uykusuzluk ve yorgunluk, mikrouyku (direksiyon başında 2–4 saniyelik fark edilmeyen dalmalar) yaratarak yüksek hızda onlarca metrenin göz kapalı geçilmesine neden olur. 18–24 saat uykusuz araç kullanmak, yaklaşık 0.50–1.00 promil alkollü sürmekle eşdeğer performans kaybı yaratır.\n\nTicari Araç Sürücüleri İçin Yasal Çalışma ve Dinlenme Süreleri (KTK / Takoğraf Kuralları — MEB Klasiği!):\n• 24 saatlik bir günde toplam araç kullanma süresi EN FAZLA 9 SAAT olabilir.\n• Devamlı (kesintisiz) araç kullanma süresi EN FAZLA 4,5 SAAT olabilir.\n• 4,5 saat kesintisiz sürüşten sonra EN AZ 45 DAKİKA mola (dinlenme) zorunludur (veya bu süre 4,5 saat içinde 15'er dakikalık molalarla bölünebilir).\n• Günlük kesintisiz dinlenme süresi en az 11 saattir.",
+        tablo: {
+          baslik: "Ticari Sürücü Yasal Çalışma ve Dinlenme Süreleri",
+          kolonlar: ["Kural", "Yasal Süre"],
+          satirlar: [
+            ["24 saatte toplam sürüş", "En fazla 9 saat"],
+            ["Kesintisiz (devamlı) sürüş", "En fazla 4,5 saat"],
+            ["4,5 saat sonrası mola", "En az 45 dakika"],
+            ["Günlük kesintisiz dinlenme", "En az 11 saat"],
+          ],
+        },
+        egitmenNotu:
+          "Uzun yolculuklarda her 2 saatte bir 10–15 dakika mola vermek, camı açıp yürümek ve uyku bastırdığında güvenli yerde 20 dk uyumak en etkili önlemdir.",
       },
     ],
     anahtarNoktalar: [
-      "Alkol refleksleri yavaşlatır, dikkati bozar ve yanlış özgüven yaratır.",
-      "Hususi araçlarda sınır 0.50; yeni ve ticari sürücülerde sınır 0.20 promildir.",
-      "Bazı ilaçlar uyku hâli yaparak sürüşü tehlikeli kılar, prospektüs okunmalıdır.",
-      "Yorgunluk ve uykusuzluk alkol kadar tehlikeli kabul edilir.",
-      "Mikro uyku, fark edilmeden oluşan kısa uyuma anlarıdır ve çok risklidir.",
-      "Uzun yolda her 2 saatte/150-200 km'de bir mola verilmelidir.",
-      "Alkol alınacak etkinlik öncesi sorumlu sürücü belirlenmelidir.",
+      "Alkol refleksleri yavaşlatır, yan görüşü daraltır (tünel görüşü) ve sahte özgüven yaratır.",
+      "Hususi 0.50, ticari ve aday sürücüde 0.20 promil sınırı vardır.",
+      "5 yılda alkol tekrarları: 1. kez 6 ay · 2. kez 2 yıl · 3. kez 5 yıl; reddetme 2 yıl el koymadır.",
+      "Ticari sürücü 24 saatte en fazla 9 saat, kesintisiz en fazla 4,5 saat sürebilir (sonrası 45 dk mola).",
+      "Uyku geldiğinde cam açmak veya müzik açmak geçicidir; tek çözüm durup dinlenmektir.",
     ],
   },
   {
     id: "ad-kaza-davranis",
     dersId: "adab",
-    baslik: "Kaza Sonrası Doğru Davranış",
+    baslik: "Kaza Anında Doğru Davranış ve Tutanak İşlemleri",
     ozet:
-      "Kaza anında sakin kalma, güvenlik alma, doğru bildirim ve maddi/yaralanmalı kaza prosedürleri.",
-    ikon: "car-outline",
+      "Kaza yeri güvenliği, 112 ve ilk yardım, maddi hasarlı kaza tutanağı şartları, istisnalar ve 5 iş günü sigorta bildirimi.",
+    ikon: "construct",
     okumaSuresiDk: 8,
     kapakGorsel: "ilk-yardim-oncelik",
     bolumler: [
       {
-        baslik: "Kaza anında ilk tepki",
+        baslik: "Kaza Sonrası İlk Adımlar ve Olay Yerinden Ayrılmama",
         metin:
-          "Bir trafik kazası meydana geldiğinde ilk yapılması gereken sakin kalmaya çalışmaktır; panik, doğru karar vermeyi zorlaştırır. Araç hareket ettirilebiliyorsa ve sadece maddi hasar varsa, trafik akışını engellememek için araç güvenli bir yere (yol kenarı, banket) çekilmelidir. Hareket ettirilemiyorsa veya yaralanma varsa araç yerinden kımıldatılmamalıdır.",
+          "Bir trafik kazasına karışıldığında soğukkanlı kalmak ve sırasıyla şu adımları uygulamak hem yasal hem vicdani sorumluluktur:\n1. Güvenliği Sağla: Dörtlü flaşörleri yak, motoru durdur, el frenini çek, araç LPG'li ise vanayı kapat ve yerleşim içinde 30 m, dışında 150 m mesafeden görünecek şekilde üçgen reflektör yerleştir.\n2. Yaralı Kontrolü: Herhangi bir yaralanma veya ölüm varsa KESİNLİKLE araçlar hareket ettirilmez, 112 Acil Çağrı Merkezi aranır ve eğitimliysen temel ilk yardım uygulanır.\n3. Olay Yerini Terk Etme Yasağı: Maddi hasarlı veya yaralanmalı bir kazadan sonra durmadan kaçmak (olay yerini terk etmek) ağır trafik cezası ve adli sorumluluk doğurur.",
+        egitmenNotu:
+          "Sadece maddi hasarlı bir kazada taraflar anlaşıyorsa trafiği tıkamamak için araçların kaza konumunun fotoğrafları çekildikten sonra araçlar güvenli kenara alınabilir!",
       },
       {
-        baslik: "Olay yerinde güvenlik önlemleri",
+        baslik: "Maddi Hasarlı Kaza Tespit Tutanağı ve Tutulamayacağı İstisnalar",
         metin:
-          "Kaza sonrası hemen dörtlü flaşör yakılmalı ve ikaz üçgeni (reflektör) aracın arkasına, yerleşim yeri içinde en az 30 metre, yerleşim yeri dışında en az 150 metre mesafeye yerleştirilmelidir. Bu, arkadan gelen araçların zamanında fark edip yavaşlamasını sağlar ve zincirleme kazaları önler. Gece veya sisli havada bu mesafeler daha da artırılmalıdır.",
-      },
-      {
-        baslik: "Yaralı varsa yapılması gerekenler",
-        metin:
-          "Kazada yaralı varsa hemen 112 aranmalı, olay yeri adresi ve yaralı sayısı/durumu net bildirilmelidir. Yaralılar, hayati tehlike (yangın, patlama, yeniden çarpışma riski) olmadıkça yerlerinden oynatılmamalı; sağlık ekibi gelene kadar bilinç ve solunum durumu izlenmelidir. Bu adımlar İlk Yardım dersinde detaylı olarak ele alınan olay yeri güvenliği ilkeleriyle birebir örtüşür.",
-      },
-      {
-        baslik: "Maddi hasarlı kaza prosedürü",
-        metin:
-          "Sadece maddi hasar olan ve taraflar arasında anlaşmazlık bulunmayan kazalarda, taraflar birlikte 'kaza tespit tutanağı' doldurup imzalayabilir; bu tutanak sigorta şirketine iletilerek hasar süreci başlatılır. Tutanak doldurulduktan sonra araçlar trafiği aksatmayacak şekilde kenara çekilmeli, mümkünse kaza yerinin fotoğrafları çekilmelidir (araçların ilk konumu, hasar detayları, plakalar).",
-      },
-      {
-        baslik: "Yaralanmalı/ölümlü kaza prosedürü",
-        metin:
-          "Yaralanma veya ölümle sonuçlanan kazalarda araçların yeri, yetkililer (polis/jandarma) gelmeden değiştirilmemelidir; bu, kaza nedeninin doğru tespiti için önemlidir. Zorunlu olmadıkça (yangın, trafik güvenliği gibi acil durumlar dışında) hiçbir şey kaza yerinden kaldırılmamalı veya değiştirilmemelidir. Taraflar sakin kalmalı, tartışmadan kaçınmalı ve yetkilinin talimatlarını izlemelidir.",
-      },
-      {
-        baslik: "Kaza sonrası iletişim ve sorumluluk",
-        metin:
-          "Kaza sonrası karşı tarafla iletişimde saygılı ve sakin bir dil kullanmak, suçlayıcı veya agresif tavırlardan kaçınmak önemlidir; asıl sorumluluk belirleme süreci sigorta ve yetkililer tarafından yürütülür. Kaza yapan sürücünün kaçması (yardım etmeden veya bildirim yapmadan olay yerinden ayrılması) hem etik hem hukuki açıdan ağır bir sorumluluk doğurur ve kesinlikle yapılmamalıdır.",
+          "Yalnızca maddi hasarla sonuçlanan kazalarda sürücüler anlaşırlarsa trafik polisi çağırmadan 'Maddi Hasarlı Trafik Kazası Tespit Tutanağı' doldurabilirler. Tutanakla birlikte her iki tarafın ehliyet, ruhsat, sigorta poliçesi ve olay yeri/hasar fotoğrafları alınır. Tutanak ve belgeler kazadan itibaren EN GEÇ 5 İŞ GÜNÜ içinde sigorta şirketine bildirilir (kayıtlar SBM / Tramer sistemine işlenir).\n\nKaza Tespit Tutanağının TUTULAMAYACAĞI (Mutlaka Polis/Jandarma Çağrılması Gereken) 7 Hâl (MEB Klasiği!):\n1. Kazada ÖLÜM veya YARALANMA varsa\n2. Sürücülerden birinde ALKOL veya akıl sağlığı şüphesi varsa\n3. Sürücülerden birinin EHLİYETİ yoksa veya sınıfı yetersizse\n4. Sürücü yaşının yasal sınırın altında olması hâlinde\n5. Araçlardan birinin ZORUNLU TRAFİK SİGORTASI yoksa\n6. Kazaya karışan araçlardan biri KAMU KURUMUNA aitse veya KAMU MALINA (bariyer, direk, trafik lambası) zarar verilmişse\n7. Sürücüler tutanak konusunda ANLAŞAMIYORSA.",
+        tablo: {
+          baslik: "Kaza Durumuna Göre İşlem Özeti",
+          kolonlar: ["Kaza Durumu", "Yapılacak İşlem"],
+          satirlar: [
+            ["Sadece maddi hasar + taraflar anlaştı", "Fotoğraf çek, kenara al, Kaza Tespit Tutanağı doldur"],
+            ["Yaralanma / ölüm / alkol / ehliyetsiz", "Araçları oynatma, derhal 112 (Polis/Jandarma/Sağlık)"],
+            ["Kamu malına (direk/bariyer) zarar", "Tutanak tutulmaz, trafik polisi çağrılır"],
+            ["Sigorta şirketine bildirim süresi", "En geç 5 iş günü içinde (SBM / Tramer)"],
+          ],
+        },
+        sinavTuzagi:
+          "Kaza yaptığın kişi 'ehliyetimi evde unuttum' veya 'sigortam geçen hafta bitti' derse kendi aranızda kaza tutanağı DOLDURULMAZ — mutlaka polis/jandarma çağrılır!",
       },
     ],
     anahtarNoktalar: [
-      "Kaza sonrası önce sakin kalınır, güvenlik alınır (flaşör, reflektör).",
-      "Reflektör yerleşim içi en az 30 m, yerleşim dışı en az 150 m mesafeye konur.",
-      "Yaralı varsa 112 aranır, yaralı zorunlu olmadıkça hareket ettirilmez.",
-      "Maddi hasarda anlaşmaya varılırsa tutanak doldurulup araçlar çekilir.",
-      "Yaralanmalı/ölümlü kazada araç yeri değiştirilmez, yetkili beklenir.",
-      "Kaza sonrası fotoğraf çekmek sigorta sürecine yardımcı olur.",
-      "Olay yerinden bildirim yapmadan ayrılmak ağır bir sorumluluktur.",
+      "Kaza sonrası önce reflektör (30 m / 150 m), kontak kapatma ve dörtlü flaşörle güvenlik sağlanır.",
+      "Yaralanma/ölüm varsa araçlar oynatılmaz ve derhal 112 aranır.",
+      "Yalnızca maddi hasarlı kazada taraflar anlaşırsa Kaza Tespit Tutanağı doldurabilir.",
+      "Ölüm/yaralanma, alkol, ehliyetsizlik, sigortasızlık ve kamu malı zararlarında polis çağrılır.",
+      "Maddi hasarlı kaza tutanağı en geç 5 iş günü içinde sigorta şirketine bildirilir.",
     ],
   },
 ];

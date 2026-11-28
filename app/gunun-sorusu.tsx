@@ -1,10 +1,11 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { Text, View } from "react-native";
 import { Screen, ScreenHeader, Button } from "@/components/ui";
 import { SoruBileseni } from "@/components/SoruBileseni";
 import { useTheme } from "@/theme";
 import { useAppStore, bugunAnahtar } from "@/store/useAppStore";
 import { gununSorusunuAl } from "@/utils/gununSorusu";
+import { usePuanIstegiTetikle } from "@/store/usePuanIstegi";
 
 export default function GununSorusuScreen() {
   const { colors, fontSize, fontFamily, spacing } = useTheme();
@@ -21,6 +22,10 @@ export default function GununSorusuScreen() {
     oncekiCevapId ? oncekiDogru ?? null : null
   );
 
+  // Sayfa zaten cevaplanmış açıldıysa değil, bu açılışta cevap verilince tetikle
+  const baslangictaCevapli = useRef(Boolean(oncekiCevapId));
+  usePuanIstegiTetikle(cevaplandi && !baslangictaCevapli.current);
+
   const cevapla = () => {
     if (secilen == null || cevaplandi) return;
     const dogru = soruCevapla(soru, secilen);
@@ -30,7 +35,7 @@ export default function GununSorusuScreen() {
   };
 
   return (
-    <Screen>
+    <Screen kaydirmaIpucu>
       <ScreenHeader title="Günün Sorusu" subtitle="Her gün bir yeni soru" />
 
       <Text style={{ color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 20 }}>

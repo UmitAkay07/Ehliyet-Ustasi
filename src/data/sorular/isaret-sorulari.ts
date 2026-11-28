@@ -867,7 +867,7 @@ export const ISARET_SORULARI: Soru[] = [
     metin: "Görseldeki işaret hangi anlama gelir?",
     secenekler: ["Yüzme yeri","Kamp yeri","Yürüyüş başlangıcı","Otoyol sonu"],
     dogruIndex: 3,
-    aciklama: "Otoyol biter.",
+    aciklama: "Otoyolun (erişme kontrollü karayolunun) sona erdiğini ve normal karayolu hız/trafik kurallarının başladığını bildirir.",
     zorluk: "orta",
     gorselIsaretId: "is-58",
   },
