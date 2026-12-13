@@ -43,7 +43,7 @@ const arkaPlan = Buffer.from(`
   <text x="48" y="286" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="800" fill="#7DD0F0">E-sınav • Direksiyon</text>
   <text x="48" y="336" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="800" fill="#7DD0F0">Trafik İşaretleri</text>
   <rect x="48" y="376" width="318" height="52" rx="26" fill="#F59E0B"/>
-  <text x="207" y="411" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#1C1917">Ücretsiz • Çevrimdışı</text>
+  <text x="207" y="411" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#1C1917">İnternetsiz • Üyeliksiz</text>
 </svg>`);
 
 const ikon = await sharp(path.join(kok, "assets/icon-brand.png")).resize(120, 120).png().toBuffer();
