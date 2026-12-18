@@ -9,7 +9,24 @@ import { useAppStore } from "@/store/useAppStore";
 
 const PAKET_ADI = "com.ehliyetustasi.app";
 
+/**
+ * Mağazadaki puan/yorum sayfasını açar. iOS'ta app.json `ios.appStoreUrl` girildiyse App Store'un
+ * "yorum yaz" sayfası açılır; girilmediyse (henüz yayında değilken) Apple'ın kendi puan penceresi istenir.
+ */
 export async function magazayiAc(): Promise<void> {
+  if (Platform.OS === "ios") {
+    const magazaAdresi = StoreReview.storeUrl();
+    if (magazaAdresi) {
+      const ayirac = magazaAdresi.includes("?") ? "&" : "?";
+      const acildi = await Linking.openURL(`${magazaAdresi}${ayirac}action=write-review`).then(
+        () => true,
+        () => false
+      );
+      if (acildi) return;
+    }
+    await StoreReview.requestReview().catch(() => {});
+    return;
+  }
   if (Platform.OS !== "android") {
     await StoreReview.requestReview().catch(() => {});
     return;
@@ -24,6 +41,8 @@ export async function magazayiAc(): Promise<void> {
 /**
  * Uygulamayı puanlama isteği (kök düzende bir kez bulunur, usePuanIstegiTetikle ile açılır; kurallar utils/puanKurali.ts).
  * Görüş sorusu sormaz ve puanı filtrelemez: "Puan ver" herkesi doğrudan Play Store sayfasına götürür.
+ * Yalnızca Android'de açılır: iOS'ta Apple özel puan penceresine izin vermez (5.6.1), orada
+ * usePuanIstegiTetikle doğrudan sistemin puan penceresini ister.
  */
 export function PuanIstegi() {
   const { colors, fontSize, fontFamily, spacing, radius } = useTheme();

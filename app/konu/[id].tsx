@@ -261,6 +261,25 @@ export default function KonuDetayScreen() {
         <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted, fontSize: fontSize.md, lineHeight: 22 }}>
           {konu.ozet}
         </Text>
+        {konu.dersId === "ilkyardim" ? (
+          <View
+            accessibilityRole="text"
+            style={{
+              marginTop: spacing.xs,
+              paddingVertical: spacing.sm,
+              paddingHorizontal: spacing.md,
+              borderRadius: radius.md,
+              borderWidth: 1,
+              borderColor: colors.border,
+              backgroundColor: colors.surfaceAlt,
+            }}
+          >
+            <Text style={{ color: colors.textMuted, fontSize: fontSize.xs, fontFamily: fontFamily.semibold, lineHeight: 18 }}>
+              Bu bilgiler sınava hazırlık içindir, tıbbi tavsiye değildir. Gerçek bir acil durumda önce 112'yi ara;
+              uygulamayı öğrenmek için ilk yardım eğitimi al.
+            </Text>
+          </View>
+        ) : null}
       </View>
 
       {/* Benzersiz Çizgi Film Kapak Sahnesi */}

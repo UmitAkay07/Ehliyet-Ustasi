@@ -1,6 +1,9 @@
-import React from "react";
-import { Modal, Pressable, Text, View } from "react-native";
+import React, { useEffect, useRef } from "react";
+import { Modal, Platform, Pressable, Text, View } from "react-native";
 import { useTheme } from "@/theme";
+
+/** iOS'ta modalın kapanma animasyonu bitmeden onDismiss gelmezse bekleyen eylem en geç bu kadar sonra çalışır */
+const IOS_KAPANMA_YEDEK_MS = 700;
 
 export interface DialogButton {
   text: string;
@@ -22,16 +25,44 @@ interface ConfirmDialogProps {
  */
 export function ConfirmDialog({ visible, title, message, buttons, onRequestClose }: ConfirmDialogProps) {
   const { colors, fontSize, fontFamily, spacing, radius } = useTheme();
+  const bekleyenEylem = useRef<(() => void) | null>(null);
+  const yedekZamanlayici = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const bekleyeniCalistir = () => {
+    if (yedekZamanlayici.current) clearTimeout(yedekZamanlayici.current);
+    yedekZamanlayici.current = null;
+    const eylem = bekleyenEylem.current;
+    bekleyenEylem.current = null;
+    eylem?.();
+  };
+
+  useEffect(() => () => {
+    if (yedekZamanlayici.current) clearTimeout(yedekZamanlayici.current);
+  }, []);
 
   const handlePress = (btn: DialogButton) => {
     onRequestClose();
-    btn.onPress?.();
+    if (!btn.onPress) return;
+    if (Platform.OS !== "ios") {
+      btn.onPress();
+      return;
+    }
+    // iOS bir modal kapanırken yenisini açamaz (ikincisi hiç görünmez): eylem kapanma bitince çalışır.
+    // onDismiss gelmezse yedek zamanlayıcı yine çalıştırır.
+    bekleyenEylem.current = btn.onPress;
+    yedekZamanlayici.current = setTimeout(bekleyeniCalistir, IOS_KAPANMA_YEDEK_MS);
   };
 
   const stacked = buttons.length > 2;
 
   return (
-    <Modal visible={visible} transparent animationType="fade" onRequestClose={onRequestClose}>
+    <Modal
+      visible={visible}
+      transparent
+      animationType="fade"
+      onRequestClose={onRequestClose}
+      onDismiss={bekleyeniCalistir}
+    >
       <Pressable
         onPress={onRequestClose}
         style={{ flex: 1, backgroundColor: colors.overlay, justifyContent: "center", padding: spacing.xxl }}

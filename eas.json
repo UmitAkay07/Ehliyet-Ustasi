@@ -15,6 +15,13 @@
         "buildType": "apk"
       }
     },
+    "ios-deneme": {
+      "distribution": "internal",
+      "channel": "preview",
+      "ios": {
+        "simulator": true
+      }
+    },
     "production": {
       "autoIncrement": true,
       "channel": "production"

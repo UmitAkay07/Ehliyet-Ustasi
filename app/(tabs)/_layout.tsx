@@ -1,7 +1,7 @@
 import React from "react";
 import { Tabs } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { StyleSheet, View } from "react-native";
+import { Platform, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "@/theme";
 import type { IconName } from "@/types";
@@ -9,6 +9,8 @@ import type { IconName } from "@/types";
 export default function TabLayout() {
   const { colors, fontSize } = useTheme();
   const insets = useSafeAreaInsets();
+  // iPhone'un ana ekran çubuğu alanı (34 dp) zaten yeterli boşluk; Android'in hareket çubuğuna 5 dp eklenir
+  const altBosluk = insets.bottom > 0 ? insets.bottom + (Platform.OS === "ios" ? 0 : 5) : 10;
 
   const ikon = (aktif: IconName, pasif: IconName) => ({
     tabBarIcon: ({ focused, color }: { focused: boolean; color: string; size: number }) => (
@@ -31,8 +33,8 @@ export default function TabLayout() {
           backgroundColor: colors.surface,
           borderTopColor: colors.border,
           borderTopWidth: 1,
-          height: 58 + (insets.bottom > 0 ? insets.bottom + 5 : 10),
-          paddingBottom: insets.bottom > 0 ? insets.bottom + 5 : 10,
+          height: 58 + altBosluk,
+          paddingBottom: altBosluk,
           paddingTop: 8,
           elevation: 0,
         },

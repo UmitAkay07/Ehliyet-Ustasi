@@ -1,4 +1,6 @@
 import { useEffect } from "react";
+import { Platform } from "react-native";
+import * as StoreReview from "expo-store-review";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
 import { useAppStore } from "@/store/useAppStore";
@@ -51,6 +53,12 @@ export function usePuanIstegiTetikle(tamamlandi: boolean): void {
       const eskisiGosterildi = await eskiIstekGosterildiMi();
       if (iptal || usePuanPenceresi.getState().acik || !uygunMu(eskisiGosterildi)) return;
       useAppStore.getState().puanIstegiGosterildiIsaretle();
+      if (Platform.OS === "ios") {
+        // Apple özel puan penceresine izin vermez (5.6.1): sistemin penceresi istenir. Apple yılda en fazla
+        // 3 kez gösterir ve gösterip göstermediğini bildirmez; bu yüzden "puan verdi" işaretlenmez.
+        StoreReview.requestReview().catch(() => {});
+        return;
+      }
       usePuanPenceresi.setState({ acik: true });
     }, GECIKME_MS);
     return () => {

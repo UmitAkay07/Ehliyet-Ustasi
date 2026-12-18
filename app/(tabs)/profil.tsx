@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from "react";
-import { AppState, Pressable, ScrollView, Text, View, Modal, Linking } from "react-native";
+import { AppState, Pressable, ScrollView, Text, View, Modal, Linking, Platform } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -233,11 +233,21 @@ export default function ProfilScreen() {
     // Bildirim iznini yalnızca sınav tarihi seçilince (bağlamlı) iste — Apple 5.1.1
     const izin = await bildirimIzinDurumu();
     if (izin === "ayarlardan") {
-      ayarlariOner();
+      // iOS: izin reddedildiyse tarih seçerken yeniden istenmez (5.1.1(iv)); "Bildirimler" satırından açılabilir.
+      // Kapanan takvimin üstüne yeni pencere de açılamazdı.
+      if (Platform.OS !== "ios") ayarlariOner();
       return;
     }
     if (izin === "acik") {
       tumBildirimleriKur(iso, { izinIste: false }).catch((e) => console.warn("[bildirim] kurulamadı:", String(e)));
+      return;
+    }
+    if (Platform.OS === "ios") {
+      // iOS: araya "İzin ver / Şimdi değil" ekranı konmaz (Apple 5.1.1(iv)); tarih seçimi bağlamı yeterli,
+      // sistem diyaloğu doğrudan açılır. Ayrıca kapanan takvim modalının üstüne yeni modal açılamazdı.
+      tumBildirimleriKur(iso, { izinIste: true })
+        .then(izniYenile)
+        .catch((e) => console.warn("[bildirim] kurulamadı:", String(e)));
       return;
     }
     setDialog({
