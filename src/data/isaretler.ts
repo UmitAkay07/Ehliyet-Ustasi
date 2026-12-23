@@ -9,7 +9,7 @@ export const ISARET_KATEGORILERI: { id: IsaretKategori; ad: string; renk: string
   { id: "isikDurum", ad: "Işıklı İşaret", renk: "#0EA5E9" },
 ];
 
-/** Otomatik üretildi: 316 levha — sınav önceliğine göre sıralı */
+/** Otomatik üretildi: 315 levha — sınav önceliğine göre sıralı */
 export const TRAFIK_ISARETLERI: TrafikIsareti[] = [
   {
     id: "is-08",
@@ -22,13 +22,6 @@ export const TRAFIK_ISARETLERI: TrafikIsareti[] = [
     ad: "Dur",
     kategori: "yasak",
     anlam: "Tamamen durulur; yol verdikten sonra geçilir.",
-  },
-  {
-    id: "kgm-tt-2a",
-    ad: "Çocuklar için dur",
-    kategori: "yasak",
-    anlam: "Okul geçidinde durulması gerektiğini bildirir.",
-    grup: "okul-gecidi",
   },
   {
     id: "is-16",

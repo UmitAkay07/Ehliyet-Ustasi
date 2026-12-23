@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { Pressable, ScrollView, Text, View, type StyleProp, type ViewStyle } from "react-native";
 import { useRouter } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
 import { Screen, ScreenHeader } from "@/components/ui";
 import { EgitmenAvatar } from "@/components/KonuKapakSahnesi";
@@ -10,6 +10,7 @@ import { CEP_KARTLARI } from "@/data/cepKartlari";
 import type { CepKarti } from "@/data/cepKartlari";
 import { DERSLER, dersBul } from "@/data/dersler";
 import { useTheme } from "@/theme";
+import { okunurYazi } from "@/utils/kontrast";
 import type { DersId } from "@/types";
 
 type Filtre = "hepsi" | DersId;
@@ -113,7 +114,7 @@ export default function CepKartlariScreen() {
     <Screen>
       <ScreenHeader
         title="Hızlı Tekrar Cep Kartları"
-        subtitle="Her gün 2 dakikada MEB özeti"
+        subtitle="Her gün 2 dakikada sınav özeti"
         right={
           <EfektliButon
             onPress={() => setGorunum((g) => (g === "kart" ? "liste" : "kart"))}
@@ -159,7 +160,7 @@ export default function CepKartlariScreen() {
             >
               <Text
                 style={{
-                  color: secili ? (f.id === "hepsi" ? colors.onPrimary : "#FFFFFF") : colors.textMuted,
+                  color: secili ? okunurYazi(f.renk) : colors.textMuted,
                   fontSize: 12,
                   fontFamily: fontFamily.extrabold,
                 }}
@@ -246,7 +247,7 @@ export default function CepKartlariScreen() {
                     >
                       <Text
                         style={{
-                          color: acik ? "#FFFFFF" : colors.textMuted,
+                          color: acik ? okunurYazi(ders.renk) : colors.textMuted,
                           fontSize: 10.5,
                           fontFamily: fontFamily.extrabold,
                         }}
@@ -318,6 +319,11 @@ export default function CepKartlariScreen() {
                       <Text style={{ color: colors.text, fontSize: fontSize.md, lineHeight: 23, fontFamily: fontFamily.semibold }}>
                         {aktifKart.arkaYuz}
                       </Text>
+                      {aktifKart.dersId === "ilkyardim" ? (
+                        <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted, fontSize: fontSize.xs, lineHeight: 17 }}>
+                          Sınav bilgisidir, tıbbi tavsiye değildir. Acil durumda 112'yi ara.
+                        </Text>
+                      ) : null}
 
                       <View
                         style={{
@@ -396,17 +402,17 @@ export default function CepKartlariScreen() {
                       justifyContent: "center",
                     }}
                   >
-                    <Ionicons name="book-outline" size={16} color="#FFFFFF" />
+                    <Ionicons name="book-outline" size={16} color={okunurYazi(ders.renk)} />
                   </View>
                   <View>
-                    <Text style={{ color: "#FFFFFF", fontSize: fontSize.md, fontFamily: fontFamily.extrabold, lineHeight: 19 }}>
+                    <Text style={{ color: okunurYazi(ders.renk), fontSize: fontSize.md, fontFamily: fontFamily.extrabold, lineHeight: 19 }}>
                       Tekrar Et
                     </Text>
-                    <Text style={{ color: "rgba(255,255,255,0.85)", fontSize: 10.5, fontFamily: fontFamily.bold, lineHeight: 13 }}>
+                    <Text style={{ color: okunurYazi(ders.renk), opacity: 0.9, fontSize: 10.5, fontFamily: fontFamily.bold, lineHeight: 13 }}>
                       Konu anlatımına git
                     </Text>
                   </View>
-                  <Ionicons name="arrow-forward" size={18} color="#FFFFFF" style={{ marginLeft: 2 }} />
+                  <Ionicons name="arrow-forward" size={18} color={okunurYazi(ders.renk)} style={{ marginLeft: 2 }} />
                 </EfektliButon>
 
                 <EfektliButon

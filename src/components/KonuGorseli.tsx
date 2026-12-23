@@ -20,12 +20,14 @@ export function KonuGorseli({ id }: { id: string }) {
   const { scheme, colors, fontSize, fontFamily, spacing, radius } = useTheme();
   const karanlik = scheme === "dark";
 
-  if (konuAnimasyonluMu(id)) {
-    return <KonuAnimasyonu id={id} />;
-  }
-
+  const animasyonlu = konuAnimasyonluMu(id);
   const meta = KONU_GORSEL_META[id];
-  const xml = useMemo(() => (meta ? konuGorselSvg(id, 0, karanlik) : ""), [id, karanlik, meta]);
+  const xml = useMemo(
+    () => (meta && !animasyonlu ? konuGorselSvg(id, 0, karanlik) : ""),
+    [id, karanlik, meta, animasyonlu],
+  );
+
+  if (animasyonlu) return <KonuAnimasyonu id={id} />;
 
   if (!meta) return null;
 

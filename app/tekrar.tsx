@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Text, View } from "react-native";
 import { useRouter } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Screen, ScreenHeader, Button, Card } from "@/components/ui";
 import { QuizRunner } from "@/components/QuizRunner";
 import { useTheme } from "@/theme";

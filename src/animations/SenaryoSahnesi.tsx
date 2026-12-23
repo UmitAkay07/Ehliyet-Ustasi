@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { SvgXml } from "react-native-svg";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { useTheme } from "@/theme";
+import { useEkranOnde } from "@/services/ekranOdagi";
 import { SAHNE_GENISLIK, SAHNE_YUKSEKLIK, hareketliSvg, zeminSvg } from "./sahne";
 import type { Sahne } from "./sahne";
 
@@ -31,6 +32,7 @@ export function SenaryoSahnesi({ sahne, otomatikOynat = true }: { sahne: Sahne; 
   const [basladi, setBasladi] = useState(otomatikOynat);
   const [yavasMod, setYavasMod] = useState(false);
   const [t, setT] = useState(0);
+  const onde = useEkranOnde();
   const fazRef = useRef(0);
   const hizRef = useRef(1);
   hizRef.current = yavasMod ? 0.5 : 1;
@@ -44,7 +46,7 @@ export function SenaryoSahnesi({ sahne, otomatikOynat = true }: { sahne: Sahne; 
   }, [sahne, otomatikOynat]);
 
   useEffect(() => {
-    if (!oynuyor) return;
+    if (!oynuyor || !onde) return;
     let son = Date.now();
     const id = setInterval(() => {
       const simdi = Date.now();
@@ -54,7 +56,7 @@ export function SenaryoSahnesi({ sahne, otomatikOynat = true }: { sahne: Sahne; 
       setT(Math.min(1, fazRef.current / sureMs));
     }, KARE_ARALIGI_MS);
     return () => clearInterval(id);
-  }, [oynuyor, dongu, sureMs]);
+  }, [oynuyor, onde, dongu, sureMs]);
 
   const zeminXml = useMemo(() => zeminSvg(sahne), [sahne]);
   const hareketliXml = useMemo(() => hareketliSvg(sahne, t), [sahne, t]);

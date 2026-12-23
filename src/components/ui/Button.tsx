@@ -7,8 +7,9 @@ import {
   View,
   ViewStyle,
 } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { useTheme } from "@/theme";
+import { okunurYazi } from "@/utils/kontrast";
 import type { IconName } from "@/types";
 
 type Variant = "primary" | "secondary" | "ghost" | "danger" | "success";
@@ -64,7 +65,7 @@ export function Button({
     secondary: colors.text,
     ghost: colors.primary,
     danger: "#FFFFFF",
-    success: "#FFFFFF",
+    success: okunurYazi(colors.success),
   };
 
   return (
@@ -77,7 +78,8 @@ export function Button({
       accessibilityState={{ disabled: disabled || loading }}
       style={({ pressed }) => [
         {
-          height: heights[size],
+          minHeight: heights[size],
+          paddingVertical: size === "sm" ? 6 : 10,
           borderRadius: radius.pill,
           backgroundColor: bg[variant],
           borderWidth: variant === "secondary" ? 1.5 : 0,
@@ -95,13 +97,15 @@ export function Button({
       {loading ? (
         <ActivityIndicator color={fg[variant]} />
       ) : (
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 8, maxWidth: "100%" }}>
           {icon && <Ionicons name={icon} size={fonts[size] + 3} color={fg[variant]} />}
           <Text
             style={{
               color: fg[variant],
               fontSize: fonts[size],
               fontFamily: fontFamily.semibold,
+              flexShrink: 1,
+              textAlign: "center",
             }}
           >
             {label}

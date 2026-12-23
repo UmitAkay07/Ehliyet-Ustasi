@@ -148,7 +148,7 @@ export const MOTOR_KONULARI: Konu[] = [
           "Motorun ürettiği dönme hareketinin tekerleklere iletilmesini sağlayan sisteme güç aktarma organları denir. Sıralama şöyledir:\nMotor → Kavrama (Debriyaj) → Vites Kutusu (Şanzıman) → Şaft (Kardan Mili) → Diferansiyel → Akslar → Tekerlekler.\n\n• Kavrama (Debriyaj): Motor ile vites kutusu arasındaki güç aktarımını isteğe bağlı olarak keser veya iletir (kalkış ve vites değişimi için).\n• Vites Kutusu (Şanzıman): Araca ileri/geri hareket, ilk kalkışta yüksek çekiş gücü (tork) ve hızlandıkça ekonomik sürüş sağlar.\n• Şaft (Kardan Mili): Vites kutusundan aldığı hareketi diferansiyele iletir.\n• Diferansiyel: Şafttan gelen hareketi 90 derece çevirerek akslara iletir ve özellikle VİRAJLARDA DIŞ TEKERLEĞİN İÇ TEKERLEKTEN DAHA FAZLA DÖNMESİNİ sağlayarak aracın savrulmadan dönmesini mümkün kılar.\n• Akslar: Diferansiyelden aldığı hareketi tekerleklere aktarır.\n\nBu sıralama motoru önde olan, arkadan itişli araçlar içindir. Önden çekişli araçlarda şaft bulunmaz; vites kutusu ile diferansiyel aynı gövdededir.",
         gorsel: "vites-akisi",
         sinavTuzagi:
-          "MEB sorusu: 'Virajlarda tekerleklerin farklı hızlarda dönmesini sağlayan güç aktarma organı hangisidir?' Cevap: DİFERANSİYEL!",
+          "Tipik soru: 'Virajlarda tekerleklerin farklı hızlarda dönmesini sağlayan güç aktarma organı hangisidir?' Cevap: DİFERANSİYEL!",
       },
       {
         baslik: "Doğru Debriyaj ve Vites Kullanımı (Balata Kaçırma Belirtisi)",
@@ -260,7 +260,7 @@ export const MOTOR_KONULARI: Konu[] = [
           "Lastikler aracın yolla temas eden tek parçasıdır ve fren mesafesi ile yol tutuşunu doğrudan belirler:\n\n• Yasal Asgari Diş Derinliği: Binek araçlarda 1.6 MM'dir (güvenli ıslak zemin tutuşu için 3 mm altında değişim önerilir). Aşınmış lastik yağmurda 'su yastıklaması (aquaplaning)' yaparak direksiyon ve fren kontrolünü kaybettirir.\n• Lastik Basıncı Ne Zaman Ölçülür? Lastikler SOĞUKKEN ölçülür (sıcak lastikte hava genleştiği için basınç yüksek görünür).\n• Düşük Basınç (Havası Az): Lastik KENARLARINDAN (omuzlardan) aşınır, yakıt tüketimi artar, lastik aşırı ısınır ve direksiyon ağırlaşır.\n• Yüksek Basınç (Havası Fazla): Lastik ORTA KISMINDAN aşınır, yola temas yüzeyi küçüldüğü için fren mesafesi uzar ve süspansiyon sarsıntıyı daha çok iletir.",
         gorsel: "lastik-basinc",
         sinavTuzagi:
-          "MEB sorusu: 'Lastik havası normalden FAZLA ise lastik nereden aşınır?' Cevap: ORTADAN! 'Normalden AZ ise?' Cevap: KENARLARDAN (dış omuzlardan)!",
+          "Tipik soru: 'Lastik havası normalden FAZLA ise lastik nereden aşınır?' Cevap: ORTADAN! 'Normalden AZ ise?' Cevap: KENARLARDAN (dış omuzlardan)!",
       },
       {
         baslik: "Lastik Ebatı Okuma, DOT Tarihi, Rot-Balans ve Kış Lastiği",
@@ -306,7 +306,7 @@ export const MOTOR_KONULARI: Konu[] = [
           "Gösterge panelindeki ikaz ışıkları evrensel renk diliyle sürücüyü uyarır:\n• KIRMIZI (Acil Tehlike): Sürüş güvenliği veya motor sağlığı ciddi risk altındadır; araç derhal güvenli yere çekilip durdurulmalıdır.\n• SARI / TURUNCU (Uyarı / Kontrol): Acil durma gerektirmez ancak en kısa sürede arıza giderilmeli veya servise başvurulmalıdır (motor arıza, ABS, lastik basıncı TPMS, düşük yakıt, kızdırma bujisi).\n• YEŞİL / MAVİ (Bilgi / Aktif Sistem): Bir donanımın açık olduğunu bildirir; arıza değildir (kısa far = yeşil, uzun far = mavi, sinyal = yeşil).\n\nSürüş Sırasında Yandığında Motorun DERHAL Durdurulması Gereken 3 Kritik Kırmızı Lamba (MEB Klasik Sorusu!):\n1. YAĞ BASINCI LAMBASI (Yağdanlık)\n2. HARARET LAMBASI (Termometre / Motor Sıcaklığı)\n3. ŞARJ / AKÜ LAMBASI (Akü Sembolü)\n*(Ayrıca Kırmızı Fren Sistemi ikazı yandığında da fren hidroliği veya el freni acilen kontrol edilir.)*",
         gorsel: "gosterge-renkler",
         sinavTuzagi:
-          "MEB sorusu: 'Seyir hâlinde aşağıdakilerden hangisi yanarsa araç derhal durdurulup kontak kapatılır?' Şıklarda YAĞ, HARARET veya AKÜ (ŞARJ) lambasını ara — yakıt lambası veya ABS değil!",
+          "Tipik soru: 'Seyir hâlinde aşağıdakilerden hangisi yanarsa araç derhal durdurulup kontak kapatılır?' Şıklarda YAĞ, HARARET veya AKÜ (ŞARJ) lambasını ara — yakıt lambası veya ABS değil!",
       },
       {
         baslik: "Aktif ve Pasif Güvenlik Sistemlerinin Farkı",

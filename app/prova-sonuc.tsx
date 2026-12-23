@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { FlatList, Pressable, Text, View } from "react-native";
 import { useRouter } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Screen, ScreenHeader, Button, Card, ProgressBar, ProgressRing, ConfirmDialog } from "@/components/ui";
 import type { DialogButton } from "@/components/ui";
 import { SoruBileseni } from "@/components/SoruBileseni";
@@ -93,7 +93,7 @@ export default function ProvaSonucScreen() {
       <Screen>
         <ScreenHeader title="Sonuç" showBack={false} />
         <Card>
-          <Text style={{ color: colors.textMuted }}>
+          <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted }}>
             Sonuç verisi bellekte bulunamadı. Uygulama yeniden başlatılmış olabilir. Lütfen yeni bir prova başlatın.
           </Text>
         </Card>
@@ -192,7 +192,7 @@ export default function ProvaSonucScreen() {
             <EgitmenAvatar id={enZayifEgitmen.id} boyut={42} />
             <View style={{ flex: 1, gap: 2 }}>
               <Text style={{ color: colors.primary, fontSize: 11.5, fontFamily: fontFamily.extrabold }}>
-                {enZayifEgitmen.ad}'dan Çalışma Önerisi
+                {enZayifEgitmen.adEkli} Çalışma Önerisi
               </Text>
               <Text style={{ color: colors.text, fontSize: fontSize.sm, fontFamily: fontFamily.bold, lineHeight: 20 }}>
                 En çok "{enZayifKonuDetay?.baslik ?? enZayifKonu.konuId}" konusunda puan kaybettin (−{enZayifKonu.kayipPuan} puan). Hemen eksiklerini kapat!

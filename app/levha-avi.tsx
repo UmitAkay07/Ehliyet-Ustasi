@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AppState, BackHandler, Pressable, Text, View } from "react-native";
 import { SvgXml } from "react-native-svg";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Screen, ScreenHeader, Button } from "@/components/ui";
 import { IsaretGorseli } from "@/components/IsaretGorseli";
 import { avKapakSvg, gostergeSvg } from "@/animations/gostergeMotoru";
@@ -42,7 +42,7 @@ const MODLAR: { id: AvModu; baslik: string; aciklama: string; ikon: IconName }[]
   {
     id: "levha",
     baslik: "Sadece Levhalar",
-    aciklama: "MEB sınav öncelikli trafik işaretleri",
+    aciklama: "Sınavda öne çıkan trafik işaretleri",
     ikon: "warning",
   },
   {
@@ -92,7 +92,8 @@ export default function LevhaAviScreen() {
   enIyiSeriRef.current = enIyiSeri;
   canRef.current = can;
 
-  usePuanIstegiTetikle(asama === "sonuc");
+  // Yarıda bırakılan ya da kötü geçen turun hemen ardından puan istenmez
+  usePuanIstegiTetikle(asama === "sonuc" && dogruSayisi >= 5);
 
   const kapakXml = useMemo(() => avKapakSvg(), []);
 
@@ -486,7 +487,7 @@ export default function LevhaAviScreen() {
                   <Text style={{ color: colors.text, fontSize: fontSize.sm, fontFamily: fontFamily.extrabold }}>
                     {y.soru.hedefAd}
                   </Text>
-                  <Text style={{ color: colors.textMuted, fontSize: 12, lineHeight: 17 }}>
+                  <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted, fontSize: 12, lineHeight: 17 }}>
                     {y.soru.anlam}
                   </Text>
                 </View>
@@ -530,7 +531,7 @@ export default function LevhaAviScreen() {
     return (
       <Screen>
         <ScreenHeader title="Oyun Duraklatıldı" subtitle={`${kalanSn} sn · ${skor} puan · ${can} can`} />
-        <Text style={{ color: colors.textMuted, fontSize: fontSize.md, lineHeight: 22 }}>
+        <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted, fontSize: fontSize.md, lineHeight: 22 }}>
           Süren durdu. Devam ettiğinde yeni bir soruyla sürer.
         </Text>
         <Button label="Devam Et" icon="play" size="lg" onPress={devamEt} />

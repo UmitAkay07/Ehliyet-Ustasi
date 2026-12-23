@@ -4,7 +4,7 @@
  */
 module.exports = [
   // Öncelik / dur / yasak — sınav klasiği
-  "TT-1", "TT-2", "TT-2a", "TT-4", "TT-5", "TT-3",
+  "TT-1", "TT-2", "TT-4", "TT-5", "TT-3",
   // Yaya, okul, viraj
   "T-11", "T-12", "T-1a", "T-1b", "T-2a", "T-2b",
   // Park

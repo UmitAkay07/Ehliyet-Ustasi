@@ -67,7 +67,7 @@ export const ADAB_KONULARI: Konu[] = [
         metin:
           "Trafikte diğer sürücüler ve yayalarla kurulan iletişimde kullanılan üslup ve jestler çatışmayı ya önler ya da büyütür:\n\n• Sen Dili (Suçlayıcı — Çatışma Çıkarır): 'Sen zaten hiç aynana bakmıyorsun!', 'Sen araba kullanmayı bilmiyorsun!' gibi yargılayıcı ifadeler karşı tarafı savunmaya ve öfkeye iter.\n• Ben Dili (Sakin ve Yapıcı): 'Ani şerit değiştirilince kaza yapacağız diye çok korktum' gibi kendi duygu ve gözlemini ifade eden cümleler empati kurdurur ve gerilimi düşürür.\n• Beden Dili ve Saygı: Teşekkür etmek için kısa el kaldırmak, yayaya geçmesi için nazikçe işaret etmek trafiği yumuşatır. Sert el-kol hareketleri, uzun korna ve sellektör tacizi ise saldırgan beden dilidir ve kesinlikle kaçınılmalıdır.",
         sinavTuzagi:
-          "MEB sorusu: 'Trafikte iletişimde hangisi çatışmayı önler?' Cevap: Empati kurmak, sakin beden dili ve 'BEN DİLİ' kullanmak!",
+          "Tipik soru: 'Trafikte iletişimde hangisi çatışmayı önler?' Cevap: Empati kurmak, sakin beden dili ve 'BEN DİLİ' kullanmak!",
         egitmenNotu:
           "Unutma: Direksiyon başındayken karşındaki kişiyi 'eğitmek' ya da ona 'ders vermek' senin görevin değil; senin tek görevin güvenle varacağın yere ulaşmak!",
       },

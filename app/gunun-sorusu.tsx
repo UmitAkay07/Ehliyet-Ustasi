@@ -49,7 +49,7 @@ export default function GununSorusuScreen() {
     <Screen kaydirmaIpucu>
       <ScreenHeader title="Günün Sorusu" subtitle="Her gün bir yeni soru" />
 
-      <Text style={{ color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 20 }}>
+      <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 20 }}>
         Aynı gün içinde soru değişmez. Cevabın ilerlemene ve hata defterine işlenir.
       </Text>
 
@@ -76,7 +76,7 @@ export default function GununSorusuScreen() {
           >
             {dogruMu === null ? "Bugünün sorusunu cevapladın" : dogruMu ? "Doğru!" : "Yanlış"}
           </Text>
-          <Text style={{ color: colors.textFaint, fontSize: fontSize.xs }}>
+          <Text style={{ fontFamily: fontFamily.regular, color: colors.textFaint, fontSize: fontSize.xs }}>
             Yarın yeni bir günün sorusu seni bekliyor.
           </Text>
         </View>

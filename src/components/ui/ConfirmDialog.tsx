@@ -44,6 +44,9 @@ export function ConfirmDialog({ visible, title, message, buttons, onRequestClose
             borderWidth: 1,
             borderColor: colors.border,
             padding: spacing.xl,
+            width: "100%",
+            maxWidth: 480,
+            alignSelf: "center",
           }}
         >
           <Text style={{ color: colors.text, fontSize: fontSize.lg, fontFamily: fontFamily.extrabold, marginBottom: message ? 8 : spacing.lg }}>

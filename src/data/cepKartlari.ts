@@ -25,7 +25,7 @@ export const CEP_KARTLARI: CepKarti[] = [
     etiket: "HIZ SINIRLARI",
     onYuz: "Otomobilin tüm yollardaki güncel yasal hız sınırları nelerdir?",
     vurguluDeger: "50 · 90 · 110 · 130/140",
-    arkaYuz: "Yerleşim içi 50 · Çift yönlü 90 · Bölünmüş yol 110 · KGM otoyol 130 · Yap-İşlet-Devret (YİD) otoyol 140 km/s. Okul ve hastane önü 30 km/s, otoyol asgari hızı 40 km/s.",
+    arkaYuz: "Yerleşim içi 50 · Çift yönlü 90 · Bölünmüş yol 110 · KGM otoyol 130 · Yap-İşlet-Devret (YİD) otoyol 140 km/s. Okul ve hastane önünde levhaya uyulur (çoğunlukla 30 km/s), otoyol asgari hızı 40 km/s.",
     ipucu: "Römork takılıysa kendi sınıfının sınırından 10 km/s düşülür.",
   },
   {

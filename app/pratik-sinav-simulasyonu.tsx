@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState, useRef } from "react";
 import { View, Text, Pressable } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Screen, ScreenHeader, Card, Button } from "@/components/ui";
 import { useTheme } from "@/theme";
 import * as Speech from "expo-speech";
@@ -225,8 +225,11 @@ export default function PratikSinavSimulasyonuScreen() {
         <Text style={{ color: colors.text, fontSize: fontSize.xl, fontFamily: fontFamily.extrabold }}>
           Pratik Sınav Simülasyonu
         </Text>
-        <Text style={{ color: colors.textMuted, fontSize: fontSize.sm, marginTop: spacing.xs }}>
-          Tüm sınav parkuru boyunca 2D kuş bakışı animasyonlar ve sesli komutlarla pratik yapın.
+        <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted, fontSize: fontSize.sm, marginTop: spacing.xs }}>
+          Tüm sınav parkuru boyunca 2D kuş bakışı animasyonlar ve sesli komutlarla pratik yap.
+        </Text>
+        <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted, fontSize: fontSize.xs, lineHeight: 18, marginTop: spacing.xs }}>
+          Burada yalnızca manevralar var. Gerçek sınavda araç bilgisi soruları ve akan trafikte sürüş de bulunur.
         </Text>
       </View>
 
@@ -298,7 +301,7 @@ export default function PratikSinavSimulasyonuScreen() {
         </View>
 
         {/* En uzun komut kadar yer ayrılır; adım değişince Duraklat düğmesi yerinden oynamaz */}
-        <Text style={{ color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 22, minHeight: 22 * 4, marginTop: spacing.md, textAlign: "center", fontStyle: "italic" }}>
+        <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 22, minHeight: 22 * 4, marginTop: spacing.md, textAlign: "center", fontStyle: "italic" }}>
           "{aktifAdim.metin}"
         </Text>
       </Card>

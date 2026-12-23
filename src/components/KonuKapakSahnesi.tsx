@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { SvgXml } from "react-native-svg";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { useTheme } from "@/theme";
+import { useEkranOnde } from "@/services/ekranOdagi";
 import {
   EGITMENLER,
   KAPAK_GENISLIK,
@@ -24,6 +25,7 @@ export function KonuKapakSahnesi({ konuId }: { konuId: string }) {
   const { colors, fontFamily, spacing, radius } = useTheme();
   const [oynuyor, setOynuyor] = useState(true);
   const [t, setT] = useState(0);
+  const onde = useEkranOnde();
   const fazRef = useRef(0);
 
   useEffect(() => {
@@ -33,7 +35,7 @@ export function KonuKapakSahnesi({ konuId }: { konuId: string }) {
   }, [konuId]);
 
   useEffect(() => {
-    if (!oynuyor) return;
+    if (!oynuyor || !onde) return;
     let son = Date.now();
     const id = setInterval(() => {
       const simdi = Date.now();
@@ -43,7 +45,7 @@ export function KonuKapakSahnesi({ konuId }: { konuId: string }) {
       setT(fazRef.current / KAPAK_SURE_MS);
     }, KAPAK_KARE_MS);
     return () => clearInterval(id);
-  }, [oynuyor]);
+  }, [oynuyor, onde]);
 
   const xml = useMemo(() => konuKapakSvg(konuId, t), [konuId, t]);
   const meta = KONU_KAPAK_META[konuId];
@@ -90,6 +92,8 @@ export function KonuKapakSahnesi({ konuId }: { konuId: string }) {
         <Pressable
           onPress={() => setOynuyor((p) => !p)}
           hitSlop={8}
+          accessibilityRole="button"
+          accessibilityLabel={oynuyor ? "Duraklat" : "Oynat"}
           style={{ flexDirection: "row", alignItems: "center", gap: 4 }}
         >
           <Ionicons name={oynuyor ? "pause-circle-outline" : "play-circle-outline"} size={17} color={colors.primary} />

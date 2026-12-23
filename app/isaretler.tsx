@@ -4,6 +4,7 @@ import { useRouter } from "expo-router";
 import { Button, Screen, ScreenHeader } from "@/components/ui";
 import { IsaretGorseli } from "@/components/IsaretGorseli";
 import { useTheme } from "@/theme";
+import { okunurYazi } from "@/utils/kontrast";
 import { ISARET_KATEGORILERI, TRAFIK_ISARETLERI } from "@/data/isaretler";
 import { ISARET_IMAGE_ATTRIBUTION } from "@/data/isaretImageMap";
 import { normalize } from "@/utils/arama";
@@ -34,6 +35,8 @@ export default function IsaretlerScreen() {
       <Pressable
         key={id}
         onPress={() => setAktif(id)}
+        accessibilityRole="button"
+        accessibilityState={{ selected: secili }}
         style={{
           backgroundColor: secili ? renk : colors.surface,
           borderColor: secili ? renk : colors.border,
@@ -45,7 +48,7 @@ export default function IsaretlerScreen() {
       >
         <Text
           style={{
-            color: secili ? "#fff" : colors.text,
+            color: secili ? okunurYazi(renk) : colors.text,
             fontSize: fontSize.sm,
             fontFamily: fontFamily.semibold,
           }}
@@ -74,7 +77,7 @@ export default function IsaretlerScreen() {
         <Text style={{ color: colors.text, fontSize: fontSize.md, fontFamily: fontFamily.bold }}>
           {isaret.ad}
         </Text>
-        <Text style={{ color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 20 }}>
+        <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 20 }}>
           {isaret.anlam}
         </Text>
       </View>
@@ -100,6 +103,7 @@ export default function IsaretlerScreen() {
         <TextInput
           value={arama}
           onChangeText={setArama}
+          accessibilityLabel="Levha ara"
           placeholder="Levha ara (ör. yol ver, park, yaya)..."
           placeholderTextColor={colors.textFaint}
           style={{
@@ -134,12 +138,12 @@ export default function IsaretlerScreen() {
         }}
         ItemSeparatorComponent={() => <View style={{ height: 1, backgroundColor: colors.border }} />}
         ListEmptyComponent={
-          <Text style={{ color: colors.textMuted, textAlign: "center", marginTop: spacing.xl }}>
+          <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted, textAlign: "center", marginTop: spacing.xl }}>
             Sonuç bulunamadı.
           </Text>
         }
         ListFooterComponent={
-          <Text style={{ color: colors.textFaint, fontSize: fontSize.xs, lineHeight: 18, marginTop: spacing.md }}>
+          <Text style={{ fontFamily: fontFamily.regular, color: colors.textFaint, fontSize: fontSize.xs, lineHeight: 18, marginTop: spacing.md }}>
             {ISARET_IMAGE_ATTRIBUTION}
           </Text>
         }

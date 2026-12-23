@@ -8,8 +8,8 @@ export default function ZorSorularScreen() {
   return (
     <QuizRunner
       sorular={sorular}
-      baslik="Zor MEB Soruları Kampı"
-      altBaslik={`${sorular.length} çeldiricili zor soru · sınav elemeleri`}
+      baslik="Zor Sorular Kampı"
+      altBaslik={`${sorular.length} çeldiricili zor soru`}
     />
   );
 }

@@ -1,7 +1,7 @@
 import React, { useDeferredValue, useMemo, useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { useRouter } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Screen, ScreenHeader } from "@/components/ui";
 import { IsaretGorseli } from "@/components/IsaretGorseli";
 import { useTheme } from "@/theme";
@@ -171,7 +171,7 @@ export default function AraScreen() {
                           <Text style={{ color: colors.success, fontSize: fontSize.sm, fontFamily: fontFamily.extrabold }}>
                             Doğru cevap: {s.secenekler[s.dogruIndex]}
                           </Text>
-                          <Text style={{ color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 20 }}>{s.aciklama}</Text>
+                          <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 20 }}>{s.aciklama}</Text>
                         </View>
                       ) : null}
                     </View>

@@ -22,7 +22,7 @@ export function BrandBootScreen() {
       onLayout={() => SplashScreen.hideAsync().catch(() => {})}
     >
       <Image
-        source={require("../../assets/icon-brand.png")}
+        source={require("../../assets/logo-uygulama-ici.png")}
         style={{ width: YEREL_ACILIS_LOGO_DP, height: YEREL_ACILIS_LOGO_DP }}
         resizeMode="contain"
         accessibilityLabel="Ehliyet Ustası"

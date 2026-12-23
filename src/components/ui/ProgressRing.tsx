@@ -67,7 +67,7 @@ export function ProgressRing({
             </Text>
           )}
           {sublabel && (
-            <Text style={{ color: colors.textMuted, fontSize: fontSize.xs, marginTop: 2 }}>
+            <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted, fontSize: fontSize.xs, marginTop: 2 }}>
               {sublabel}
             </Text>
           )}

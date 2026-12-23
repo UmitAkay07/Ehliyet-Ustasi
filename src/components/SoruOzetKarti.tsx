@@ -1,7 +1,7 @@
 import React, { memo } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useRouter } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Card, Badge } from "@/components/ui";
 import { useTheme } from "@/theme";
 import { konuBul } from "@/data/konular";

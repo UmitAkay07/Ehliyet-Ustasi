@@ -1,7 +1,7 @@
 import React, { useState, useRef } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useRouter } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Screen, ScreenHeader, Button, ProgressBar, ProgressRing } from "@/components/ui";
 import { SoruBileseni } from "@/components/SoruBileseni";
 import { useTheme } from "@/theme";
@@ -96,7 +96,7 @@ export function QuizRunner({ sorular, baslik, altBaslik, yenidenBaslatilabilir =
           <Text style={{ color: colors.text, fontSize: fontSize.xl, fontFamily: fontFamily.extrabold, textAlign: "center" }}>
             {oran >= 0.7 ? "Tebrikler, çok iyi!" : oran >= 0.5 ? "Fena değil, tekrar dene!" : "Konuyu tekrar oku."}
           </Text>
-          <Text style={{ color: colors.textMuted, fontSize: fontSize.sm }}>
+          <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted, fontSize: fontSize.sm }}>
             Başarı oranın: %{Math.round(oran * 100)}
           </Text>
         </View>
@@ -132,7 +132,7 @@ export function QuizRunner({ sorular, baslik, altBaslik, yenidenBaslatilabilir =
       <ScreenHeader title={baslik} subtitle={altBaslik} />
       <View style={{ gap: spacing.sm }}>
         <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-          <Text style={{ color: colors.textMuted, fontSize: fontSize.xs }}>
+          <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted, fontSize: fontSize.xs }}>
             İlerleme: {index + 1}/{sorular.length}
           </Text>
           <Text style={{ color: colors.success, fontSize: fontSize.xs, fontFamily: fontFamily.bold }}>

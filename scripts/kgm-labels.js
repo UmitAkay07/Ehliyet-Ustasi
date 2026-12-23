@@ -44,7 +44,6 @@ const LABELS = {
 
   "TT-1": ["Yol ver", "Ana yoldaki / öncelikli araçlara yol verilmesi gerekir."],
   "TT-2": ["Dur", "Tamamen durulur; yol verdikten sonra geçilir."],
-  "TT-2a": ["Çocuklar için dur", "Okul geçidinde durulması gerektiğini bildirir."],
   "TT-3": ["Karşıdan gelene yol ver", "Dar yolda karşıdan gelene geçiş hakkı verilmelidir."],
   "TT-4": ["Girişi olmayan yol", "Bu yönden taşıtla girilmez; karşıdan taşıt gelebilir. Yol diğer yönden trafiğe açıktır."],
   "TT-5": ["Taşıt trafiğine kapalı yol", "Yol her iki yönde bütün taşıt trafiğine kapalıdır."],
@@ -323,7 +322,6 @@ const LABELS = {
 
 /** Anlamı örtüşen levhalar: aynı soruda birlikte şık olmazlar (src/types → TrafikIsareti.grup) */
 const GRUPLAR = {
-  "TT-2a": "okul-gecidi",
   "TT-4": "kapali-yol-tasit-giremez",
   "TT-5": "kapali-yol-tasit-giremez",
   "T-11": "yaya-gecidi",

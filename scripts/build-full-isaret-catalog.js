@@ -28,6 +28,8 @@ const SKIP_FILES = new Set([
   "Kural levha.svg",
   "TelefonLevha.svg",
   "Turkey road sign TT-2 (old).svg",
+  // Resmî kılavuzda yok; Commons bu yüzden sildi (Ekim 2026)
+  "Turkey road sign TT-2a.svg",
 ]);
 
 function isSkip(file) {

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Pressable, Text, View, ScrollView, useWindowDimensions } from "react-native";
 import { useRouter } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme, ICERIK_MAX_GENISLIK } from "@/theme";
 import { useAppStore } from "@/store/useAppStore";
@@ -227,7 +227,7 @@ export default function TestlerScreen() {
           </View>
         </Pressable>
 
-        {/* 2'li Hızlı Pratik Kartları: 10 Soruluk Hızlı Karma + Zor MEB Soruları */}
+        {/* 2'li Hızlı Pratik Kartları: 10 Soruluk Hızlı Karma + Zor Sorular */}
         <View style={{ flexDirection: "row", gap: spacing.sm, marginBottom: kisa ? spacing.sm : spacing.md }}>
           <Pressable
             onPress={() => router.push("/hizli-test")}
@@ -273,7 +273,7 @@ export default function TestlerScreen() {
           <Pressable
             onPress={() => router.push("/zor-sorular")}
             accessibilityRole="button"
-            accessibilityLabel={`Zor MEB Soruları, ${zorSayisi} zor soru`}
+            accessibilityLabel={`Zor Sorular, ${zorSayisi} soru`}
             style={({ pressed }) => ({
               flex: 1,
               flexDirection: "row",
@@ -337,7 +337,7 @@ export default function TestlerScreen() {
             ikon="videocam"
             ikonRenk={colors.primary}
             baslik="Animasyonlu Sorular"
-            altYazi={`${animasyonluSorular().length} hareketli MEB senaryosu`}
+            altYazi={`${animasyonluSorular().length} hareketli trafik senaryosu`}
             altYaziGoster={altYaziGoster}
             kisa={kisa}
             ilk

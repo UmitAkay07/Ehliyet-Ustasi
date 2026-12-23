@@ -362,6 +362,10 @@ export const useAppStore = create<AppState>()(
       herseyiSifirla: () => {
         Notifications.cancelAllScheduledNotificationsAsync().catch(() => {});
         yarimProvaSil();
+        // Okunamayan kayıttan kalan yedek kopyalar da silinir
+        AsyncStorage.getAllKeys()
+          .then((k) => AsyncStorage.multiRemove(k.filter((ad) => ad.startsWith(`${DEPO_ADI}-okunamayan-`))))
+          .catch((e) => console.warn("[depo] yedekler silinemedi:", String(e)));
         set((s) => ({
           okunanKonular: {},
           cozulenSorular: {},

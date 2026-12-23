@@ -1,7 +1,7 @@
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 import { useRouter } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Screen, ScreenHeader, ProgressBar } from "@/components/ui";
 import { useTheme } from "@/theme";
 import { useAppStore } from "@/store/useAppStore";
@@ -54,7 +54,7 @@ export default function YolHaritasiScreen() {
         }}
       >
         <Ionicons name="information-circle" size={18} color={colors.warning} style={{ marginTop: 1 }} />
-        <Text style={{ flex: 1, color: colors.text, fontSize: fontSize.sm, lineHeight: 20 }}>
+        <Text style={{ fontFamily: fontFamily.regular, flex: 1, color: colors.text, fontSize: fontSize.sm, lineHeight: 20 }}>
           Bu genel bir rehberdir. Evrak, ücret, randevu ve sınav ayrıntıları değişebilir; güncel bilgiyi sürücü kursundan ve
           resmî kaynaklardan (MEB, e-Devlet) kontrol et.
         </Text>
@@ -99,7 +99,7 @@ export default function YolHaritasiScreen() {
                 >
                   {i + 1}. {adim.baslik}
                 </Text>
-                <Text style={{ color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 20 }}>{adim.aciklama}</Text>
+                <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 20 }}>{adim.aciklama}</Text>
                 {adim.rota ? (
                   <Pressable
                     onPress={() => router.push(adim.rota as never)}

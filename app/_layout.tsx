@@ -14,14 +14,13 @@ import { widgetiGuncelle } from "@/widget/widgetiGuncelle";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { AcilisPerdesi, BrandBootScreen } from "@/components/BrandBootScreen";
 import { PuanIstegi } from "@/components/PuanIstegi";
-import {
-  useFonts,
-  Nunito_400Regular,
-  Nunito_500Medium,
-  Nunito_600SemiBold,
-  Nunito_700Bold,
-  Nunito_800ExtraBold,
-} from "@expo-google-fonts/nunito";
+// Kökten import 16 fontun hepsini pakete koyar; yalnız kullanılan 5 ağırlık alınır
+import { useFonts } from "@expo-google-fonts/nunito/useFonts";
+import { Nunito_400Regular } from "@expo-google-fonts/nunito/400Regular";
+import { Nunito_500Medium } from "@expo-google-fonts/nunito/500Medium";
+import { Nunito_600SemiBold } from "@expo-google-fonts/nunito/600SemiBold";
+import { Nunito_700Bold } from "@expo-google-fonts/nunito/700Bold";
+import { Nunito_800ExtraBold } from "@expo-google-fonts/nunito/800ExtraBold";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 // Android açılış ekranı, altındaki aynı logolu kendi açılış ekranımıza yumuşak geçsin
@@ -132,6 +131,7 @@ function RootNavigator() {
         <Stack.Screen name="hatalar" />
         <Stack.Screen name="tekrar" />
         <Stack.Screen name="basarilar" />
+        <Stack.Screen name="kaynaklar" />
         <Stack.Screen name="ara" />
         <Stack.Screen name="favoriler" />
         <Stack.Screen name="yol-haritasi" />

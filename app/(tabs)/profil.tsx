@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Pressable, ScrollView, Text, View, Modal, Linking } from "react-native";
 import { useRouter } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Calendar, LocaleConfig } from "react-native-calendars";
 import { useTheme, ICERIK_MAX_GENISLIK } from "@/theme";
@@ -193,7 +193,7 @@ export default function ProfilScreen() {
     }
     setDialog({
       title: "Sınav hatırlatması",
-      message: "Sınav gününüze yaklaşırken ve günlük çalışma için bildirim gönderebiliriz. İzin vermek ister misiniz?",
+      message: "Sınav gününe yaklaşırken ve günlük çalışma için bildirim gönderebiliriz. İzin vermek ister misin?",
       buttons: [
         { text: "Şimdi değil", style: "cancel" },
         {
@@ -395,6 +395,13 @@ export default function ProfilScreen() {
             onPress={() => router.push("/bilgi-bankasi")}
           />
           <AyarSatiri
+            ikon="document-text"
+            ikonBg={colors.infoSoft}
+            ikonRenk={colors.info}
+            baslik="Kaynaklar ve Lisanslar"
+            onPress={() => router.push("/kaynaklar")}
+          />
+          <AyarSatiri
             ikon="trash"
             ikonBg={colors.danger}
             ikonRenk="#FFFFFF"
@@ -417,13 +424,14 @@ export default function ProfilScreen() {
           onRequestClose={() => setTarihSeciciAcik(false)}
         >
           <View style={{ flex: 1, backgroundColor: colors.overlay, justifyContent: "center", alignItems: "center", padding: spacing.xl }}>
-            <View style={{ backgroundColor: colors.surfaceElevated, borderRadius: radius.xl, borderWidth: 1, borderColor: colors.border, padding: spacing.lg, width: "100%", overflow: "hidden" }}>
+            <View style={{ backgroundColor: colors.surfaceElevated, borderRadius: radius.xl, borderWidth: 1, borderColor: colors.border, padding: spacing.lg, width: "100%", maxWidth: 480, overflow: "hidden" }}>
               <Text style={{ color: colors.text, fontSize: fontSize.lg, fontFamily: fontFamily.extrabold, textAlign: "center", marginBottom: spacing.md }}>
                 Sınav Tarihini Seç
               </Text>
               <Calendar
                 current={settings.sinavTarihi ? settings.sinavTarihi.split("T")[0] : bugunAnahtar()}
                 minDate={bugunAnahtar()}
+                firstDay={1}
                 onDayPress={setTarih}
                 theme={{
                   calendarBackground: colors.surfaceElevated,

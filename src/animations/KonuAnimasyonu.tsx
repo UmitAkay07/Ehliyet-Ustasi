@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { SvgXml } from "react-native-svg";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { useTheme } from "@/theme";
+import { useEkranOnde } from "@/services/ekranOdagi";
 import {
   GORSEL_GENISLIK,
   KONU_ANIM_IDS,
@@ -30,6 +31,7 @@ export function KonuAnimasyonu({ id }: { id: string }) {
   const [oynuyor, setOynuyor] = useState(true);
   const [yavas, setYavas] = useState(false);
   const [t, setT] = useState(0);
+  const onde = useEkranOnde();
   const fazRef = useRef(0);
   const hizRef = useRef(1);
   hizRef.current = yavas ? 0.5 : 1;
@@ -42,7 +44,7 @@ export function KonuAnimasyonu({ id }: { id: string }) {
   }, [id]);
 
   useEffect(() => {
-    if (!oynuyor || !meta) return;
+    if (!oynuyor || !onde || !meta) return;
     let son = Date.now();
     const timer = setInterval(() => {
       const simdi = Date.now();
@@ -52,7 +54,7 @@ export function KonuAnimasyonu({ id }: { id: string }) {
       setT(fazRef.current / sureMs);
     }, KARE_ARALIGI_MS);
     return () => clearInterval(timer);
-  }, [oynuyor, sureMs, meta]);
+  }, [oynuyor, onde, sureMs, meta]);
 
   const xml = useMemo(() => (meta ? konuGorselSvg(id, t, karanlik) : ""), [id, t, karanlik, meta]);
 
@@ -181,10 +183,15 @@ export function KonuAnimasyonu({ id }: { id: string }) {
               {yavas ? "0.5×" : "1×"}
             </Text>
           </Pressable>
-          <Pressable onPress={() => setOynuyor((p) => !p)} hitSlop={8} accessibilityRole="button">
+          <Pressable
+            onPress={() => setOynuyor((p) => !p)}
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel={oynuyor ? "Duraklat" : "Oynat"}
+          >
             <Ionicons name={oynuyor ? "pause-circle" : "play-circle"} size={24} color={colors.primary} />
           </Pressable>
-          <Pressable onPress={basaSar} hitSlop={8} accessibilityRole="button">
+          <Pressable onPress={basaSar} hitSlop={8} accessibilityRole="button" accessibilityLabel="Baştan oynat">
             <Ionicons name="refresh-circle" size={24} color={colors.primary} />
           </Pressable>
         </View>

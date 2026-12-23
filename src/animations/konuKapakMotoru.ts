@@ -8,6 +8,8 @@ export type EgitmenId = "kemal" | "elif" | "ali" | "deniz";
 export interface EgitmenProfili {
   id: EgitmenId;
   ad: string;
+  /** "-den" ekli ad: ek ünlü ve sertlik uyumu isimden isime değişir */
+  adEkli: string;
   unvan: string;
   dersId: "trafik" | "ilkyardim" | "motor" | "adab";
   renk: string;
@@ -19,6 +21,7 @@ export const EGITMENLER: Record<EgitmenId, EgitmenProfili> = {
   kemal: {
     id: "kemal",
     ad: "Usta Kemal",
+    adEkli: "Usta Kemal'den",
     unvan: "Trafik Eğitmeni",
     dersId: "trafik",
     renk: "#3B82F6",
@@ -28,6 +31,7 @@ export const EGITMENLER: Record<EgitmenId, EgitmenProfili> = {
   elif: {
     id: "elif",
     ad: "Dr. Elif",
+    adEkli: "Dr. Elif'ten",
     unvan: "İlk Yardım Uzmanı",
     dersId: "ilkyardim",
     renk: "#EF4444",
@@ -37,6 +41,7 @@ export const EGITMENLER: Record<EgitmenId, EgitmenProfili> = {
   ali: {
     id: "ali",
     ad: "Usta Ali",
+    adEkli: "Usta Ali'den",
     unvan: "Araç Tekniği Ustası",
     dersId: "motor",
     renk: "#D97706",
@@ -46,6 +51,7 @@ export const EGITMENLER: Record<EgitmenId, EgitmenProfili> = {
   deniz: {
     id: "deniz",
     ad: "Deniz",
+    adEkli: "Deniz'den",
     unvan: "Trafik Adabı Rehberi",
     dersId: "adab",
     renk: "#10B981",

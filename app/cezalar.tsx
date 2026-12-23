@@ -26,7 +26,7 @@ export default function CezalarScreen() {
     <Screen>
       <ScreenHeader title="Trafik Cezaları" subtitle="Bilgilendirme rehberi" />
 
-      <Text style={{ color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 20 }}>
+      <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 20 }}>
         Tutarlar 2026 yılı içindir ve her yıl ocak ayında artar. Son kontrol: {CEZALAR_SON_KONTROL}. Bu liste
         eğitim amaçlıdır; kesin bilgi için resmî kurum duyurularına bak.
       </Text>
@@ -34,6 +34,7 @@ export default function CezalarScreen() {
       <TextInput
         value={arama}
         onChangeText={setArama}
+        accessibilityLabel="İhlal ara"
         placeholder="İhlal ara…"
         placeholderTextColor={colors.textFaint}
         style={{
@@ -93,6 +94,8 @@ function KategoriChip({
   return (
     <Pressable
       onPress={onPress}
+      accessibilityRole="button"
+      accessibilityState={{ selected: aktif }}
       style={{
         paddingHorizontal: spacing.md,
         paddingVertical: 8,
@@ -102,7 +105,7 @@ function KategoriChip({
         borderColor: aktif ? renk : colors.border,
       }}
     >
-      <Text style={{ color: aktif ? renk : colors.textMuted, fontSize: fontSize.xs, fontFamily: fontFamily.semibold }}>
+      <Text style={{ color: aktif ? colors.text : colors.textMuted, fontSize: fontSize.xs, fontFamily: fontFamily.semibold }}>
         {label}
       </Text>
     </Pressable>
@@ -124,15 +127,15 @@ function CezaKart({ ceza, first }: { ceza: TrafikCezasi; first?: boolean }) {
     >
       <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.sm }}>
         <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: kat?.renk ?? colors.primary }} />
-        <Text style={{ color: colors.textFaint, fontSize: fontSize.xs }}>{kat?.ad}</Text>
+        <Text style={{ fontFamily: fontFamily.regular, color: colors.textFaint, fontSize: fontSize.xs }}>{kat?.ad}</Text>
       </View>
       <Text style={{ color: colors.text, fontSize: fontSize.md, fontFamily: fontFamily.bold }}>{ceza.ihlal}</Text>
-      <Text style={{ color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 20 }}>{ceza.aciklama}</Text>
+      <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 20 }}>{ceza.aciklama}</Text>
       <Text style={{ color: colors.text, fontSize: fontSize.sm, fontFamily: fontFamily.semibold }}>
         Tipik sonuç: {ceza.tipikSonuc}
       </Text>
       {ceza.cezaPuani ? (
-        <Text style={{ color: colors.warning, fontSize: fontSize.xs }}>Puan: {ceza.cezaPuani}</Text>
+        <Text style={{ fontFamily: fontFamily.regular, color: colors.warning, fontSize: fontSize.xs }}>Puan: {ceza.cezaPuani}</Text>
       ) : null}
     </View>
   );

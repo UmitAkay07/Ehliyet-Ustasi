@@ -1,6 +1,6 @@
 import React from "react";
 import { Image, Linking, Modal, Platform, Pressable, Text, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import * as StoreReview from "expo-store-review";
 import { Button } from "@/components/ui";
 import { useTheme } from "@/theme";
@@ -72,7 +72,7 @@ export function PuanIstegi() {
             }}
           >
             <Image
-              source={require("../../assets/icon-brand.png")}
+              source={require("../../assets/logo-uygulama-ici.png")}
               resizeMethod="resize"
               style={{ width: 66, height: 66, borderRadius: 16 }}
               accessibilityIgnoresInvertColors

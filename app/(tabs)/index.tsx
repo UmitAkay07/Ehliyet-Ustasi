@@ -1,9 +1,10 @@
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 import { useRouter } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Screen, ProgressBar } from "@/components/ui";
 import { useTheme } from "@/theme";
+import { okunurYazi } from "@/utils/kontrast";
 import { useAppStore, seriHesapla, bugunAnahtar } from "@/store/useAppStore";
 import { GunlukPlanKarti } from "@/components/GunlukPlanKarti";
 import { dersIlerlemesi } from "@/utils/progress";
@@ -153,7 +154,7 @@ export default function HomeScreen() {
               <Text style={{ color: colors.textMuted, fontSize: fontSize.sm, fontFamily: fontFamily.semibold }}>
                 {tarihGoster(sinavTarihi)}
               </Text>
-              <Text style={{ color: colors.border, fontSize: fontSize.sm }}>·</Text>
+              <Text style={{ fontFamily: fontFamily.regular, color: colors.border, fontSize: fontSize.sm }}>·</Text>
               <Text style={{ color: colors.primary, fontSize: fontSize.sm, fontFamily: fontFamily.bold }}>
                 Tarihi değiştir
               </Text>
@@ -216,7 +217,7 @@ export default function HomeScreen() {
             baslik="Hata Defteri"
             altBaslik={`${hataSayisi} soru`}
             bg={colors.danger}
-            fg="#FFFFFF"
+            fg={okunurYazi(colors.danger)}
             onPress={() => router.push("/hatalar")}
           />
         </View>
@@ -226,15 +227,15 @@ export default function HomeScreen() {
             baslik="Trafik İşaretleri"
             altBaslik="Katalog"
             bg={colors.warning}
-            fg="#FFFFFF"
+            fg={okunurYazi(colors.warning)}
             onPress={() => router.push("/isaretler")}
           />
           <HizliKutu
             ikon="cash-outline"
             baslik="Trafik Cezaları"
-            altBaslik="Güncel liste"
+            altBaslik="2026 rehberi"
             bg={colors.success}
-            fg="#FFFFFF"
+            fg={okunurYazi(colors.success)}
             onPress={() => router.push("/cezalar")}
           />
         </View>
@@ -246,7 +247,12 @@ export default function HomeScreen() {
           <Text style={{ color: colors.textMuted, fontSize: fontSize.sm, fontFamily: fontFamily.bold }}>
             Derslere göre ilerleme
           </Text>
-          <Pressable onPress={() => router.push("/(tabs)/konular")}>
+          <Pressable
+            onPress={() => router.push("/(tabs)/konular")}
+            hitSlop={14}
+            accessibilityRole="button"
+            accessibilityLabel="Tüm konular"
+          >
             <Text style={{ color: colors.primary, fontSize: fontSize.sm, fontFamily: fontFamily.bold }}>
               Tümü
             </Text>

@@ -145,7 +145,6 @@ const OZEL_CELDIRICI = {
   "kgm-tt-18": ["Bisiklet giremez", "Yaya giremez", "Öndeki taşıtı geçmek yasaktır"],
   "kgm-tt-19": ["Yaya giremez", "Bisiklet giremez", "Öndeki taşıtı geçmek yasaktır"],
   "is-46": ["Hastane", "Yaya öncelikli yol", "Rampalı yaya üst geçidi"],
-  "kgm-tt-2a": ["Yaya giremez", "Yol ver", "Yaya öncelikli yol"],
   "is-54": ["Önceliği olan yön", "İki yönlü trafik", "Öndeki taşıtı geçmek yasaktır"],
   "is-34": ["Karşıdan gelene yol ver", "Önceliği olan yön", "İki taraftan daralan kaplama"],
   "kgm-b-52": ["Önceliği olan yön", "Karşıdan gelene yol ver", "Bölünmüş yol öncesi yön levhası"],
@@ -172,7 +171,7 @@ const OZEL_CELDIRICI = {
 };
 
 /** Levhası değişen sorular: resmi sınavda karşılığı olmayan şantiye levhası yerine turistik yön levhası */
-const LEVHA_DEGISTI = { "s-is-119": "kgm-b-5b" };
+const LEVHA_DEGISTI = { "s-is-002": "is-08", "s-is-119": "kgm-b-5b" };
 
 function parseSigns() {
   const src = fs.readFileSync(ISARETLER, "utf8");

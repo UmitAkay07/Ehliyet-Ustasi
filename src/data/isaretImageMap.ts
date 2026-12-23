@@ -221,7 +221,6 @@ export const ISARET_IMAGES: Record<string, ImageSourcePropType> = {
   "kgm-tt-29-60": require("../../assets/isaretler/kgm-tt-29-60.png"),
   "kgm-tt-29-70": require("../../assets/isaretler/kgm-tt-29-70.png"),
   "kgm-tt-29b": require("../../assets/isaretler/kgm-tt-29b.png"),
-  "kgm-tt-2a": require("../../assets/isaretler/kgm-tt-2a.png"),
   "kgm-tt-31": require("../../assets/isaretler/kgm-tt-31.png"),
   "kgm-tt-33-30": require("../../assets/isaretler/kgm-tt-33-30.png"),
   "kgm-tt-33-40": require("../../assets/isaretler/kgm-tt-33-40.png"),

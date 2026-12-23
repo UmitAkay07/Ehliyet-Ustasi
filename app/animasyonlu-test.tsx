@@ -9,7 +9,7 @@ export default function AnimasyonluTestScreen() {
     <QuizRunner
       sorular={sorular}
       baslik="Animasyonlu Sorular"
-      altBaslik={`${sorular.length} MEB tarzı hareketli senaryo`}
+      altBaslik={`${sorular.length} e-Sınav tarzı hareketli senaryo`}
     />
   );
 }

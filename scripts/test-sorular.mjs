@@ -107,3 +107,19 @@ test("bir soruda aynı şık iki kez yazılmaz", () => {
     assert.equal(new Set(sade).size, 4, `${s.id} içinde aynı şık var`);
   }
 });
+
+test("benzer soru grupları geçerli; aynı gruptan iki soru birlikte seçilmez", async () => {
+  const { BENZER_GRUPLAR, benzersizSec } = await import("../src/data/sorular/benzerSorular.ts");
+  const kimlikler = new Set(sorular.map((s) => s.id));
+  const gorulen = new Set();
+  for (const id of BENZER_GRUPLAR.flat()) {
+    assert.ok(kimlikler.has(id), `${id} havuzda yok`);
+    assert.ok(!gorulen.has(id), `${id} iki grupta`);
+    gorulen.add(id);
+  }
+  const [a, b] = BENZER_GRUPLAR[0];
+  const baska = sorular.find((s) => !gorulen.has(s.id)).id;
+  assert.deepEqual(benzersizSec([{ id: a }, { id: b }, { id: baska }], 2).map((s) => s.id), [a, baska]);
+  // Başka soru yoksa istenen sayı yine tamamlanır
+  assert.equal(benzersizSec([{ id: a }, { id: b }], 2).length, 2);
+});

@@ -2,18 +2,19 @@ import React from "react";
 import { ScrollView, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Button } from "@/components/ui";
 import { useTheme, ICERIK_MAX_GENISLIK } from "@/theme";
 import { useAppStore } from "@/store/useAppStore";
 import { SORULAR } from "@/data/sorular";
+import { okunurYazi } from "@/utils/kontrast";
 import type { IconName } from "@/types";
 
 const TOPLAM_SORU = SORULAR.length;
 
 const OZELLIKLER: { ikon: IconName; baslik: string; altBaslik: string }[] = [
   { ikon: "book-outline", baslik: "32 Konu", altBaslik: "Çizgi film + animasyon" },
-  { ikon: "help-circle-outline", baslik: `${TOPLAM_SORU} Soru`, altBaslik: "MEB kalitesinde" },
+  { ikon: "help-circle-outline", baslik: `${TOPLAM_SORU} Soru`, altBaslik: "e-Sınav tarzında" },
   { ikon: "car-sport-outline", baslik: "8 Ders", altBaslik: "İnteraktif direksiyon" },
   { ikon: "checkmark-done-outline", baslik: "Prova Sınavı", altBaslik: "Animasyonlu + görselli" },
 ];
@@ -60,13 +61,14 @@ export default function OnboardingScreen() {
           </Text>
           <Text
             style={{
+              fontFamily: fontFamily.regular,
               color: colors.textMuted,
               fontSize: fontSize.md,
               lineHeight: 22,
               maxWidth: 300,
             }}
           >
-            {TOPLAM_SORU} soruluk kapsamlı soru havuzu, animasyonlu MEB tarzı prova sınavları ve
+            {TOPLAM_SORU} soruluk kapsamlı soru havuzu, animasyonlu e-Sınav tarzı prova sınavları ve
             interaktif direksiyon dersleriyle sınava tam hazırlan.
           </Text>
         </View>
@@ -88,12 +90,12 @@ export default function OnboardingScreen() {
                   justifyContent: "space-between",
                 }}
               >
-                <Ionicons name={o.ikon} size={22} color="#FFFFFF" />
+                <Ionicons name={o.ikon} size={22} color={okunurYazi(renk)} />
                 <View>
-                  <Text style={{ color: "#FFFFFF", fontSize: fontSize.md, fontFamily: fontFamily.extrabold }}>
+                  <Text style={{ color: okunurYazi(renk), fontSize: fontSize.md, fontFamily: fontFamily.extrabold }}>
                     {o.baslik}
                   </Text>
-                  <Text style={{ color: "#FFFFFF", fontSize: fontSize.xs, fontFamily: fontFamily.bold, opacity: 0.85, marginTop: 1 }}>
+                  <Text style={{ color: okunurYazi(renk), fontSize: fontSize.xs, fontFamily: fontFamily.bold, opacity: 0.85, marginTop: 1 }}>
                     {o.altBaslik}
                   </Text>
                 </View>
@@ -108,12 +110,12 @@ export default function OnboardingScreen() {
           <Button label="Hemen Başla" size="lg" icon="rocket-outline" onPress={basla} />
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: spacing.md }}>
             <Text style={{ color: colors.textFaint, fontSize: fontSize.xs, fontFamily: fontFamily.semibold }}>Çevrimdışı çalışır</Text>
-            <Text style={{ color: colors.border, fontSize: fontSize.xs }}>·</Text>
+            <Text style={{ fontFamily: fontFamily.regular, color: colors.border, fontSize: fontSize.xs }}>·</Text>
             <Text style={{ color: colors.textFaint, fontSize: fontSize.xs, fontFamily: fontFamily.semibold }}>Kayıt gerekmez</Text>
-            <Text style={{ color: colors.border, fontSize: fontSize.xs }}>·</Text>
+            <Text style={{ fontFamily: fontFamily.regular, color: colors.border, fontSize: fontSize.xs }}>·</Text>
             <Text style={{ color: colors.textFaint, fontSize: fontSize.xs, fontFamily: fontFamily.semibold }}>Ücretsiz</Text>
           </View>
-          <Text style={{ color: colors.textFaint, fontSize: 10, textAlign: "center", marginTop: spacing.sm }}>
+          <Text style={{ fontFamily: fontFamily.regular, color: colors.textFaint, fontSize: 10, textAlign: "center", marginTop: spacing.sm }}>
             Bu uygulama resmi bir devlet kurumu (MEB vb.) uygulaması değildir.
           </Text>
         </View>

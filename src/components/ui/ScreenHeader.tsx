@@ -1,6 +1,6 @@
 import React from "react";
 import { Pressable, Text, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRouter } from "expo-router";
 import { useTheme } from "@/theme";
 
@@ -41,6 +41,8 @@ export function ScreenHeader({
         <Pressable
           onPress={handleBack}
           hitSlop={12}
+          accessibilityRole="button"
+          accessibilityLabel="Geri"
           style={({ pressed }) => ({
             width: 32,
             height: 32,
@@ -61,7 +63,7 @@ export function ScreenHeader({
           {title}
         </Text>
         {subtitle && (
-          <Text numberOfLines={1} style={{ color: colors.textMuted, fontSize: fontSize.sm }}>
+          <Text numberOfLines={1} style={{ fontFamily: fontFamily.regular, color: colors.textMuted, fontSize: fontSize.sm }}>
             {subtitle}
           </Text>
         )}

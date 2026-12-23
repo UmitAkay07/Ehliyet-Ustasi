@@ -1,7 +1,7 @@
 import React from "react";
 import { Text, View } from "react-native";
 import { useLocalSearchParams } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Screen, ScreenHeader, Card } from "@/components/ui";
 import { DireksiyonVideoOynatici } from "@/components/DireksiyonVideoOynatici";
 import { useTheme } from "@/theme";
@@ -40,7 +40,7 @@ export default function DireksiyonDetayScreen() {
         <DireksiyonVideoOynatici dersId={ders.id} animasyon={ders.animasyon} baslik={ders.baslik} />
       </Card>
 
-      <Text style={{ color: colors.textMuted, fontSize: fontSize.md, lineHeight: 22 }}>{ders.ozet}</Text>
+      <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted, fontSize: fontSize.md, lineHeight: 22 }}>{ders.ozet}</Text>
 
       {/* Adımlar */}
       <Text style={{ color: colors.text, fontSize: fontSize.lg, fontFamily: fontFamily.bold }}>
@@ -65,7 +65,7 @@ export default function DireksiyonDetayScreen() {
               <Text style={{ color: colors.text, fontSize: fontSize.md, fontFamily: fontFamily.semibold }}>
                 {adim.baslik}
               </Text>
-              <Text style={{ color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 21 }}>
+              <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 21 }}>
                 {adim.aciklama}
               </Text>
             </View>
@@ -85,7 +85,7 @@ export default function DireksiyonDetayScreen() {
           {ders.ipuclari.map((ipucu, i) => (
             <View key={i} style={{ flexDirection: "row", gap: spacing.sm }}>
               <Ionicons name="star" size={15} color={colors.success} style={{ marginTop: 3 }} />
-              <Text style={{ color: colors.text, fontSize: fontSize.sm, lineHeight: 21, flex: 1 }}>
+              <Text style={{ fontFamily: fontFamily.regular, color: colors.text, fontSize: fontSize.sm, lineHeight: 21, flex: 1 }}>
                 {ipucu}
               </Text>
             </View>
@@ -118,13 +118,13 @@ export default function DireksiyonDetayScreen() {
                 <Text style={{ color: colors.text, fontSize: fontSize.md, fontFamily: fontFamily.extrabold }}>
                   {meta.ad}
                 </Text>
-                <Text style={{ color: colors.textFaint, fontSize: fontSize.xs }}>· {meta.aciklama}</Text>
+                <Text style={{ fontFamily: fontFamily.regular, color: colors.textFaint, fontSize: fontSize.xs }}>· {meta.aciklama}</Text>
               </View>
               <View style={{ gap: 6 }}>
                 {grup.map((h, i) => (
                   <View key={i} style={{ flexDirection: "row", gap: spacing.sm }}>
                     <Ionicons name="alert-circle-outline" size={15} color={meta.renk} style={{ marginTop: 2 }} />
-                    <Text style={{ color: colors.text, fontSize: fontSize.sm, lineHeight: 20, flex: 1 }}>
+                    <Text style={{ fontFamily: fontFamily.regular, color: colors.text, fontSize: fontSize.sm, lineHeight: 20, flex: 1 }}>
                       {h.metin}
                     </Text>
                   </View>

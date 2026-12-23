@@ -47,7 +47,7 @@ export const TRAFIK_KONULARI: Konu[] = [
           ],
         },
         egitmenNotu:
-          "Gabari = BOYUT (metre), Taşıma Sınırı (Kapasite) = AĞIRLIK / YOLCU (kg veya kişi). Bu iki kavram MEB sınavında neredeyse her dönem sorulur!",
+          "Gabari = BOYUT (metre), Taşıma Sınırı (Kapasite) = AĞIRLIK / YOLCU (kg veya kişi). Bu iki kavramı karıştırma!",
       },
     ],
     anahtarNoktalar: [
@@ -127,7 +127,7 @@ export const TRAFIK_KONULARI: Konu[] = [
           "Taşıt yolu üzerine boyanan çizgiler, sürücüye şerit disiplinini ve sollama izinlerini anlık olarak bildirir:\n\n• Kesik Yol Çizgisi: Kurallara uymak, görüş ve karşı şeridin boş olmasından emin olmak şartıyla öndeki araç geçilebilir (sollama yapılabilir) ve şerit değiştirilebilir.\n• Devamlı Yol Çizgisi: Hiçbir sebeple bu çizginin üzerinden geçilemez, şerit değiştirilemez ve öndeki araç sollanamaz. Genellikle viraj, tepe üstü, kavşak ve yaya geçidi yaklaşımlarında bulunur.\n• Kesik ve Devamlı Çizgi Yan Yana: Sürücü yalnızca KENDİ ŞERİDİNE EN YAKIN olan çizgiye göre hareket eder. Kendi tarafındaki kesikse geçebilir, devamlıysa geçemez.\n• Çift Devamlı (Yan Yana İki Devamlı) Çizgi: Taşıt yolunu BÖLÜNMÜŞ YOL durumuna getirir. Her iki yönden gelen araçların da bu çizgilerin soluna geçmesi kesinlikle yasaktır.",
         gorsel: "yol-cizgileri",
         sinavTuzagi:
-          "MEB'in en sevdiği sorulardan biri: 'Yan yana iki devamlı çizgi ne anlama gelir?' Cevap: Yolu BÖLÜNMÜŞ YOL durumuna getirir, hiçbir yön karşı şeride geçemez!",
+          "Tipik soru: 'Yan yana iki devamlı çizgi ne anlama gelir?' Cevap: Yolu BÖLÜNMÜŞ YOL durumuna getirir, hiçbir yön karşı şeride geçemez!",
       },
       {
         baslik: "Taralı Alanlar, Yavaşlama Çizgileri ve Kenar Çizgileri",
@@ -167,7 +167,7 @@ export const TRAFIK_KONULARI: Konu[] = [
           "Işıklı trafik işaret cihazlarında standart sıralama yukarıdan aşağıya Kırmızı → Sarı → Yeşil biçimindedir:\n\n• Kırmızı Işık: Yolun trafiğe kapalı olduğunu bildirir. Araç, dur çizgisinin (yoksa yaya geçidinin veya kavşak girişinin) gerisinde tamamen durur.\n• Kırmızı ile Birlikte Yanan Sarı Işık: Yolun trafiğe açılmak üzere (yeşil yanmak üzere) olduğunu bildirir. Sürücü harekete hazırlanır ancak yeşil yanmadan kavşağa girmez.\n• Yeşil Işık: Yolun trafiğe açık olduğunu bildirir. Sürücü, kavşak içinde kalmış araç veya yaya yoksa yoluna devam eder.\n• Yeşilden Sonra Tek Başına Yanan Sarı Işık: Yolun trafiğe kapanmak üzere (kırmızı yanmak üzere) olduğunu bildirir. Güvenle durabilecek mesafedeysen durulur; kavşak içindeysen veya ani fren arkadan çarpma tehlikesi yaratacaksa dikkatle geçilerek kavşak boşaltılır.",
         gorsel: "isik-sirasi",
         sinavTuzagi:
-          "'Kırmızı + Sarı birlikte yanıyorsa ne anlama gelir?' sorusu MEB klasiğidir: Yol trafiğe AÇILMAK üzeredir (harekete hazırlanılır). Tek başına sarı ise kapanmak üzeredir!",
+          "'Kırmızı + Sarı birlikte yanıyorsa ne anlama gelir?' sorusunda dikkat: Yol trafiğe AÇILMAK üzeredir (harekete hazırlanılır). Tek başına sarı ise kapanmak üzeredir!",
       },
       {
         baslik: "Fasılalı (Yanıp Sönen) Kırmızı ve Sarı Işıklar",
@@ -253,7 +253,7 @@ export const TRAFIK_KONULARI: Konu[] = [
     dersId: "trafik",
     baslik: "Hız Sınırları, Takip Mesafesi ve Araç Çekme",
     ozet:
-      "Araç türlerine göre güncel hız sınırları, YİD 140 km/s, okul önü 30 km/s, takip mesafesi ve çekme-çekilme.",
+      "Araç türlerine göre güncel hız sınırları, YİD 140 km/s, takip mesafesi ve çekme-çekilme.",
     ikon: "speedometer",
     okumaSuresiDk: 10,
     kapakGorsel: "hiz-tablosu",
@@ -357,7 +357,7 @@ export const TRAFIK_KONULARI: Konu[] = [
           "Duraklama en fazla 5 dakika süren kısa beklemedir; 5 dakikayı aşarsa park etme sayılır. Duraklamanın yasak olduğu her yerde park etmek de kesinlikle yasaktır; ancak park yasağı olan bazı yerlerde (örneğin kesik sarı kenar çizgisinde) kısa süreli duraklama yapılabilir.\n\nKTK'ya göre sınavda en çok çıkan mesafe kuralları şunlardır:\n• Kavşak, tünel, köprü, rampa ve bağlantı yollarına: Yerleşim yeri içinde 5 METRE, yerleşim yeri dışında 100 METRE mesafe içinde duraklama ve park yasaktır.\n• Yangın musluklarına her iki yönden 5 METRE mesafe içinde park yasaktır.\n• Kamu hizmeti yapan yolcu taşıtlarının (otobüs, minibüs, tramvay) durak levhalarına her iki yönden 15 METRE mesafe içinde park yasaktır.\n• Alt ve üst geçitler ile köprülere 10 METRE, bina/okul/hastane/garaj giriş-çıkışlarına 5 METRE mesafe içinde park yasaktır.\n• Engelli park yerlerine yetkisiz park etmek ve çift sıra park yapmak yasaktır.",
         gorsel: "park-yasak",
         tablo: {
-          baslik: "MEB Sınavında En Sık Sorulan Mesafeler",
+          baslik: "Sınav İçin Bilmen Gereken Mesafeler",
           kolonlar: ["Yer / Durum", "Yasal Mesafe"],
           satirlar: [
             ["Kavşak / geçit / bağlantı (yerleşim içi)", "5 metre"],

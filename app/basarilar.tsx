@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from "react";
 import { Text, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import ViewShot from "react-native-view-shot";
 import * as Sharing from "expo-sharing";
 import { Screen, ScreenHeader, Button, ProgressBar, ConfirmDialog } from "@/components/ui";

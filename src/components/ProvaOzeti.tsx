@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Modal, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Button } from "@/components/ui";
 import { useTheme } from "@/theme";
 import { provaOzetiHesapla, sonrakiDikkatIndeksi } from "@/utils/provaAnaliz";
@@ -43,6 +43,9 @@ export function ProvaOzeti({ gorunur, onKapat, cevaplar, isaretli, aktifIndex, o
             padding: spacing.lg,
             gap: spacing.md,
             maxHeight: height * 0.88,
+            width: "100%",
+            maxWidth: 560,
+            alignSelf: "center",
           }}
         >
           <Text style={{ color: colors.text, fontSize: fontSize.xl, fontFamily: fontFamily.extrabold }}>Sınav Özeti</Text>

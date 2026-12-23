@@ -1,23 +1,23 @@
-Ehliyet sınav soruları, e-sınav deneme sınavı ve 2D direksiyon dersleri tek uygulamada. Ehliyet Ustası ile 2026 ve 2027 ehliyet sınavına reklamsız, üyeliksiz ve internetsiz hazırlan, ilk seferde geç.
+Ehliyet sınav soruları, e-sınav deneme sınavı ve 2D direksiyon dersleri tek uygulamada. Ehliyet Ustası ile 2026 ve 2027 ehliyet sınavına reklamsız, üyeliksiz ve internetsiz hazırlan.
 
 Kalın kitaplar yerine sürücü kursu sınav soruları ve konu anlatımı cebinde: kursa giderken, molada ya da sınav gecesi. Ehliyet Ustası yalnızca yazılı e-sınava değil, en çok heyecan yaratan direksiyon sınavına da hazırlar.
 
 🚀 ÖNE ÇIKAN ÖZELLİKLER
 
 📝 680 Ehliyet Sorusu ve E-Sınav Deneme Sınavı
-Çıkmış soru tarzında hazırlanmış 680 ehliyet sorusunu ders ve konulara göre çöz, her sorunun açıklamasını oku. "Sınav Provası" ile gerçek e-sınav formatında deneme sınavına gir: 50 soru, 45 dakika, 70 puan geçme barajı. Soru dağılımı sınavdaki gibidir: Trafik 23, İlk Yardım 12, Motor 9, Trafik Adabı 6. 10 soruluk hızlı test ve zor sorular kampı da var.
+e-Sınav tarzında hazırlanmış 680 özgün ehliyet sorusunu ders ve konulara göre çöz, her sorunun açıklamasını oku. "Sınav Provası" ile gerçek e-sınav formatında deneme sınavına gir: 50 soru, 45 dakika, 70 puan geçme barajı. Soru dağılımı sınavdaki gibidir: Trafik 23, İlk Yardım 12, Motor 9, Trafik Adabı 6. 10 soruluk hızlı test ve zor sorular kampı da var.
 
 🎬 40 Animasyonlu Senaryo Sorusu
 Kavşak ve sollama gibi trafik durumlarını 2D animasyonla izle, yavaş modda incele ve doğru kararı ver.
 
 🚗 Direksiyon Dersi ve Direksiyon Sınavı Simülasyonu
-Paralel park, L (dik) park, rampada kalkış, U dönüşü, ani fren, sinyal-ayna-şerit değiştirme ve geri manevra dahil 9 direksiyon dersini kuşbakışı 2D animasyonlarla adım adım izle. Ses efektli "Tam Sınav Simülasyonu" ile direksiyon sınavı güzergâhını baştan sona dene.
+Paralel park, L (dik) park, rampada kalkış, U dönüşü, ani fren, sinyal-ayna-şerit değiştirme ve geri manevra dahil 8 direksiyon dersini kuşbakışı 2D animasyonlarla adım adım izle. Ses efektli "Sınav Simülasyonu" ile direksiyon sınavındaki 7 manevrayı sırayla dene.
 
 🎓 Eğitmenli Konu Anlatımı: 32 Konu, 16 Animasyon
 Trafik ve Çevre Bilgisi, İlk Yardım, Motor ve Araç Tekniği, Trafik Adabı için 32 konu anlatımı. Usta Kemal, Dr. Elif, Usta Ali ve Deniz eğitmenleriyle 4 zamanlı motor, trafik polisi işaretleri, ABS, TYD 30:2 ve Heimlich gibi 16 interaktif animasyon. "Dinle" ile konuları sesli dinleyebilirsin.
 
-🚦 316 Trafik İşareti (Levhalar)
-316 trafik levhasını görselleri ve anlamlarıyla incele, levha sorularıyla pekiştir. Konu, soru, levha ve trafik cezaları arasında Türkçe arama yap; zorlandığın soruları favorilere ekle.
+🚦 300'den Fazla Trafik İşareti (Levhalar)
+Trafik levhalarını anlamlarıyla incele, levha sorularıyla pekiştir. Konu, soru, levha ve trafik cezaları arasında Türkçe arama yap; zorlandığın soruları favorilere ekle.
 
 🧠 Hata Defteri, Aralıklı Tekrar ve Günlük Plan
 Yanlış yaptığın sorular Hata Defteri'ne ve aralıklı tekrar (1-3-7-14 gün) takvimine eklenir. Sınav tarihini gir: günlük çalışma planı, hatırlatma bildirimleri, kalan gün sayacı ve ana ekran widget'ı ile ritmini koru.
@@ -33,6 +33,7 @@ B sınıfı ehliyet sınavı hazırlığı, ehliyet sınav soruları 2026, ehliy
 ⚠️ YASAL UYARI
 - Ehliyet Ustası herhangi bir devlet kurumunu (T.C. Millî Eğitim Bakanlığı, Karayolları Genel Müdürlüğü, Emniyet Genel Müdürlüğü vb.) temsil etmez.
 - Resmi bir devlet uygulaması DEĞİLDİR. Sorular gerçek sınavdan alınmamıştır; sınav konularına göre özgün olarak hazırlanmıştır. Sürücü adaylarının hazırlanmasına yardım eden bağımsız bir eğitim aracıdır.
+- İlk yardım içeriği sınava hazırlık içindir, tıbbi tavsiye değildir. Acil durumda 112'yi ara.
 
 ℹ️ BİLGİ KAYNAKLARI
 Trafik kuralları ve trafik işaretleriyle ilgili temel bilgiler, Karayolları Genel Müdürlüğü'nün (https://www.kgm.gov.tr) ve T.C. Millî Eğitim Bakanlığı'nın (https://www.meb.gov.tr) kamuya açık yayınlarından derlenmiştir.

@@ -1,7 +1,7 @@
 import React from "react";
 import { Pressable, Text, View, FlatList } from "react-native";
 import { useRouter } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { ManevraIcon } from "@/components/ManevraIcons";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme, ICERIK_MAX_GENISLIK } from "@/theme";

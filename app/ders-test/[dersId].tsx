@@ -1,8 +1,9 @@
 import React, { useMemo } from "react";
 import { useLocalSearchParams } from "expo-router";
 import { QuizRunner } from "@/components/QuizRunner";
-import { karistir, sorularByDers } from "@/data/sorular";
+import { sorularByDers, testSorulariSec } from "@/data/sorular";
 import { dersBul } from "@/data/dersler";
+import { useAppStore } from "@/store/useAppStore";
 import type { DersId } from "@/types";
 
 /** Kullanıcı dostu üst sınır — tüm havuzu tek seferde sorma */
@@ -12,7 +13,7 @@ export default function DersTestScreen() {
   const { dersId } = useLocalSearchParams<{ dersId: string }>();
   const ders = dersBul(dersId);
   const sorular = useMemo(
-    () => karistir(sorularByDers(dersId as DersId)).slice(0, DERS_TEST_SORU_ADEDI),
+    () => testSorulariSec(sorularByDers(dersId as DersId), DERS_TEST_SORU_ADEDI, useAppStore.getState().cozulenSorular),
     [dersId]
   );
 

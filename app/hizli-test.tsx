@@ -9,7 +9,7 @@ export default function HizliTestScreen() {
     <QuizRunner
       sorular={sorular}
       baslik="5 Dakikalık Hızlı Test"
-      altBaslik="10 karma MEB sorusu · animasyonlu + görselli"
+      altBaslik="10 karma soru · animasyonlu + görselli"
     />
   );
 }

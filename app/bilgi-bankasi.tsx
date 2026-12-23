@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Screen, ScreenHeader } from "@/components/ui";
 import { useTheme } from "@/theme";
 import { EHLIYET_SINIFLARI, HIZ_SINIRLARI, PLAKA_LISTESI } from "@/data/bilgiBankasi";
@@ -66,7 +66,7 @@ export default function BilgiBankasiScreen() {
 
       {sekme === "siniflar" && (
         <View style={{ gap: spacing.lg }}>
-          <Text style={{ color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 20 }}>
+          <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 20 }}>
             Yaş ve şartlar dönemsel yönetmeliğe göre değişebilir. Kursunda doğrula.
           </Text>
           <View>
@@ -90,8 +90,8 @@ export default function BilgiBankasiScreen() {
                   <Text style={{ color: colors.text, fontSize: fontSize.md, fontFamily: fontFamily.bold }}>
                     {s.ad}
                   </Text>
-                  <Text style={{ color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 20 }}>{s.aciklama}</Text>
-                  <Text style={{ color: colors.textFaint, fontSize: fontSize.xs }}>
+                  <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 20 }}>{s.aciklama}</Text>
+                  <Text style={{ fontFamily: fontFamily.regular, color: colors.textFaint, fontSize: fontSize.xs }}>
                     Min. yaş: {s.minYas} · Örnek: {s.ornekArac}
                   </Text>
                 </View>
@@ -103,7 +103,7 @@ export default function BilgiBankasiScreen() {
 
       {sekme === "hiz" && (
         <View style={{ gap: spacing.lg }}>
-          <Text style={{ color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 20 }}>
+          <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 20 }}>
             Tablodaki değerler genel azami hız özetidir. Yol işaretleri ve özel durumlar geçerlidir. * 140 km/s
             yalnızca yap-işlet-devret (YİD) otoyollarında, 130 km/s diğer otoyollardadır.
           </Text>
@@ -122,16 +122,16 @@ export default function BilgiBankasiScreen() {
                 <Text style={{ flex: 1.4, color: colors.text, fontSize: fontSize.xs, fontFamily: fontFamily.semibold }}>
                   {h.arac}
                 </Text>
-                <Text style={{ flex: 1, color: colors.textMuted, fontSize: fontSize.xs, textAlign: "center" }}>
+                <Text style={{ fontFamily: fontFamily.regular, flex: 1, color: colors.textMuted, fontSize: fontSize.xs, textAlign: "center" }}>
                   {h.yerlesim}
                 </Text>
-                <Text style={{ flex: 1, color: colors.textMuted, fontSize: fontSize.xs, textAlign: "center" }}>
+                <Text style={{ fontFamily: fontFamily.regular, flex: 1, color: colors.textMuted, fontSize: fontSize.xs, textAlign: "center" }}>
                   {h.ciftYon}
                 </Text>
-                <Text style={{ flex: 1, color: colors.textMuted, fontSize: fontSize.xs, textAlign: "center" }}>
+                <Text style={{ fontFamily: fontFamily.regular, flex: 1, color: colors.textMuted, fontSize: fontSize.xs, textAlign: "center" }}>
                   {h.bolunmus}
                 </Text>
-                <Text style={{ flex: 1, color: colors.textMuted, fontSize: fontSize.xs, textAlign: "center" }}>
+                <Text style={{ fontFamily: fontFamily.regular, flex: 1, color: colors.textMuted, fontSize: fontSize.xs, textAlign: "center" }}>
                   {h.otoyol}
                 </Text>
               </View>
@@ -145,6 +145,7 @@ export default function BilgiBankasiScreen() {
           <TextInput
             value={plakaArama}
             onChangeText={setPlakaArama}
+            accessibilityLabel="İl veya plaka kodu ara"
             placeholder="İl veya plaka kodu ara…"
             placeholderTextColor={colors.textFaint}
             style={{

@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme, ICERIK_MAX_GENISLIK } from "@/theme";
 import { useAppStore } from "@/store/useAppStore";
@@ -63,7 +63,7 @@ export default function KonularScreen() {
                 marginTop: 4,
               }}
             >
-              MEB müfredatına birebir uygun, animasyonlu ve resimli konu anlatımları
+              Sınav konularına uygun, animasyonlu ve resimli konu anlatımları
             </Text>
           </View>
 
@@ -140,7 +140,7 @@ export default function KonularScreen() {
                 Hızlı Tekrar Cep Kartları
               </Text>
               <Text style={{ color: colors.textMuted, fontSize: 12, fontFamily: fontFamily.semibold }} numberOfLines={1}>
-                {CEP_KARTLARI.length} MEB bilgi kartı · Günde 2 dk hızlı tekrar
+                {CEP_KARTLARI.length} bilgi kartı · Günde 2 dk hızlı tekrar
               </Text>
             </View>
             <Ionicons name="chevron-forward" size={18} color={colors.primary} />

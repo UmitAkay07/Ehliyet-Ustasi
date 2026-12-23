@@ -7,6 +7,7 @@ import { SENARYO_SORULARI } from "./senaryo";
 import { ISARET_SORULARI } from "./isaret-sorulari";
 import { EKSTRA_SORULAR } from "./ekstra";
 import { MEB_KALITE_SORULARI } from "./meb-kalite";
+import { benzersizSec } from "./benzerSorular";
 
 export const SORULAR: Soru[] = [
   ...TRAFIK_SORULARI,
@@ -31,10 +32,16 @@ export function animasyonluSorular(): Soru[] {
   return SENARYO_SORULARI;
 }
 
-/** Sadece zor (eleme niteliğindeki çeldiricili) MEB soruları */
+/** Çözülmemişler önce, sonra yanlış yapılanlar, en son doğru bilinenler; aynı bilgiyi soran iki soru gelmez */
+export function testSorulariSec(havuz: Soru[], adet: number, cozulen: Record<string, { dogru: boolean }>): Soru[] {
+  const sira = (s: Soru) => (!cozulen[s.id] ? 0 : cozulen[s.id].dogru ? 2 : 1);
+  return karistir(benzersizSec(karistir(havuz).sort((a, b) => sira(a) - sira(b)), adet));
+}
+
+/** Sadece zor (çeldiricili) sorular */
 export function zorSorular(adet?: number): Soru[] {
   const havuz = karistir(SORULAR.filter((s) => s.zorluk === "zor"));
-  return adet ? havuz.slice(0, adet) : havuz;
+  return adet ? benzersizSec(havuz, adet) : havuz;
 }
 
 /**
@@ -51,15 +58,16 @@ export function hizliKarmaSorular(): Soru[] {
     SORULAR.filter((s) => s.dersId === "trafik" && !s.gorselIsaretId && !animIdler.has(s.id))
   );
 
+  const kullanilan = new Set<number>();
   const trafikSec = [
-    ...trafikAnim.slice(0, 1),
-    ...trafikIsaret.slice(0, 1),
-    ...trafikDiger.slice(0, 2),
+    ...benzersizSec(trafikAnim, 1, kullanilan),
+    ...benzersizSec(trafikIsaret, 1, kullanilan),
+    ...benzersizSec(trafikDiger, 2, kullanilan),
   ];
 
-  const iySec = karistir(sorularByDers("ilkyardim")).slice(0, 2);
-  const mtSec = karistir(sorularByDers("motor")).slice(0, 2);
-  const adSec = karistir(sorularByDers("adab")).slice(0, 2);
+  const iySec = benzersizSec(karistir(sorularByDers("ilkyardim")), 2);
+  const mtSec = benzersizSec(karistir(sorularByDers("motor")), 2);
+  const adSec = benzersizSec(karistir(sorularByDers("adab")), 2);
 
   return karistir([...trafikSec, ...iySec, ...mtSec, ...adSec]);
 }
@@ -99,25 +107,16 @@ export function provaSorulariUret(): Soru[] {
   const trafikMetin = karistir(SORULAR.filter((s) => s.dersId === "trafik" && !gorselli(s) && !animasyonlu(s)));
 
   const secilen: Soru[] = [];
-  const animSec = trafikAnim.slice(0, Math.min(4, trafikAnim.length));
-  const gorselSec = trafikGorsel.slice(0, Math.min(10, trafikGorsel.length));
+  const kullanilan = new Set<number>();
+  const animSec = benzersizSec(trafikAnim, 4, kullanilan);
+  const gorselSec = benzersizSec(trafikGorsel, 10, kullanilan);
   const kalanTrafik = dagilim.trafik - animSec.length - gorselSec.length;
-  const metinSec = trafikMetin.slice(0, Math.max(0, kalanTrafik));
+  const metinSec = benzersizSec(trafikMetin, Math.max(0, kalanTrafik), kullanilan);
   secilen.push(...karistir([...animSec, ...gorselSec, ...metinSec]).slice(0, dagilim.trafik));
 
   (Object.keys(dagilim) as DersId[]).forEach((dersId) => {
     if (dersId === "trafik") return;
-    const havuz = sorularByDers(dersId);
-    const istenen = dagilim[dersId];
-    let secim = karistir(havuz).slice(0, istenen);
-    if (secim.length < istenen && havuz.length > 0) {
-      let i = 0;
-      while (secim.length < istenen) {
-        secim.push(havuz[i % havuz.length]);
-        i++;
-      }
-    }
-    secilen.push(...secim);
+    secilen.push(...benzersizSec(karistir(sorularByDers(dersId)), dagilim[dersId]));
   });
   return karistir(secilen);
 }

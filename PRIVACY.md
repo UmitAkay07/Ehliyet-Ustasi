@@ -1,46 +1,46 @@
-# Gizlilik Politikası — Ehliyet Ustası
+# Gizlilik Politikası: Ehliyet Ustası
 
-Son güncelleme: Temmuz 2026
+Son güncelleme: Aralık 2026
 
 ## Özet
 
-Ehliyet Ustası tamamen **çevrimdışı** çalışır. Uygulama hiçbir kişisel veri toplamaz ve sunucuya veri göndermez. Sınav hatırlatmaları (bildirimler) dahil tüm işlemler cihazınızda yerel olarak gerçekleşir.
+Ehliyet Ustası hesap istemez, reklam göstermez ve kullanım takibi yapmaz. Ders ilerlemen telefonunda saklanır, bize gönderilmez. Uygulama internetsiz de çalışır; internet yalnızca uygulama güncellemelerini almak için kullanılır.
 
-## Toplanan Veriler
+## Cihazda Saklanan Bilgiler
 
-Uygulama **hiçbir kişisel veri toplamaz.** Hesap oluşturmanız gerekmez. Reklam, analitik veya üçüncü taraf izleme yoktur.
+Şu bilgiler uygulamanın cihazdaki kendi alanında tutulur ve geliştiriciye gönderilmez:
 
-## Cihazda Saklanan Veriler
+- Okuduğun konular, çözdüğün sorular, hata defterin ve favorilerin
+- Aralıklı tekrar takvimin, prova sonuçların ve yarım kalan provan
+- Av oyunu rekorun, seviyen ve rozetlerin
+- Sınav tarihin ve uygulama ayarların
+- Ana ekran widget'ında gösterilen özet
 
-Aşağıdaki bilgiler yalnızca **kendi cihazınızda** (yerel depolama / AsyncStorage) saklanır ve hiçbir yere gönderilmez:
+## Uygulama Güncellemeleri
 
-- Okuduğunuz konular ve çözdüğünüz sorulara ait ilerleme
-- Test ve sınav provası sonuçlarınız
-- Sınav tarihiniz ve bildirim ayarlarınız
-- Hata defteriniz
-- Uygulama ayarlarınız (tema)
+Uygulama açılırken yeni içerik ya da hata düzeltmesi olup olmadığını Expo'nun güncelleme hizmetine (EAS Update) sorar. Bu istekte IP adresi, işletim sistemi türü, uygulama sürümü ve kuruluma ait rastgele bir kimlik iletilir. Adın, e-postan, ders ilerlemen ya da sınav tarihin iletilmez. Expo'nun gizlilik politikası: https://expo.dev/privacy
 
-**Sosyal Paylaşım:** Sınav provası sonucunuzu paylaşmak istediğinizde, oluşturulan ekran görüntüsü tamamen cihazınızda (yerel olarak) üretilir ve doğrudan seçtiğiniz uygulamaya (WhatsApp, Instagram vb.) aktarılır. Görseller hiçbir şekilde sunucularımızda saklanmaz veya işlenmez.
+## Yedekleme
 
-Uygulamayı sildiğinizde veya Profil → “Tüm Verileri Sıfırla” seçeneğini kullandığınızda bu veriler kalıcı olarak silinir.
+Telefonunda Google yedeklemesi açıksa Android, uygulama verilerini senin Google hesabına yedekleyebilir ve uygulamayı yeniden kurduğunda geri yükleyebilir. Bu yedeğe geliştirici erişemez. Yedeklemeyi telefonunun ayarlarından kapatabilirsin.
 
-## Üçüncü Taraf Hizmetler
+## Paylaşım
 
-Uygulama reklam ağı, analiz aracı veya üçüncü taraf takip hizmeti **kullanmaz.**
+Sonucunu paylaşmak istersen görsel telefonunda oluşturulur ve yalnızca senin seçtiğin uygulamaya aktarılır.
+
+## Verileri Silme
+
+Profil → "Verileri Sıfırla" ile ders verilerini cihazdan silebilirsin. Uygulamayı kaldırmak da cihazdaki verileri siler; Google yedeğin varsa onu Google hesabından ayrıca yönetebilirsin.
 
 ## İzinler
 
-Uygulama kamera, konum, kişiler veya mikrofon gibi hassas izinler istemez. Yalnızca **Bildirim İzni** (Profil’de sınav tarihi seçtiğinizde, geri sayım ve çalışma hatırlatmaları için) ve sonuç ekranını paylaşmak isterseniz cihazınızın standart **Paylaşım İzni** kullanılır. Bildirim izni uygulama açılışında otomatik istenmez.
+Uygulama kamera, konum, kişiler ya da mikrofon izni istemez. Bildirim izni yalnızca sen sınav tarihi seçtiğinde, geri sayım ve çalışma hatırlatmaları için sorulur. Bildirimler telefonunda hazırlanır.
 
 ## Çocukların Gizliliği
 
-Veri toplanmadığı için uygulama her yaş grubu için gizlilik açısından güvenlidir.
+Uygulama hiç kimseden ad, e-posta ya da konum gibi kişisel bilgi istemez.
 
 ## İletişim
 
-Gizlilik ile ilgili sorularınız için:
-
 - E-posta: **ehliyetustasi.destek@gmail.com**
-- Gizlilik Politikası URL: **https://sites.google.com/view/ehliyetustasi-gizlilik/ana-sayfa**
-
-Bu politika metnini uygulamanın mağaza sayfasında (App Store / Google Play gizlilik URL’si) yayınlamayı unutmayın.
+- Bu politikanın adresi: https://sites.google.com/view/ehliyetustasi-gizlilik/ana-sayfa

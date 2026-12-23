@@ -1,6 +1,6 @@
 import React, { useMemo, useRef } from "react";
 import { Pressable, Text, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { useTheme } from "@/theme";
 import type { Soru } from "@/types";
 import { TRAFIK_ISARETLERI } from "@/data/isaretler";
@@ -88,7 +88,7 @@ export function SoruBileseni({
             }}
           >
             <IsaretGorseli isaretId={gorselIsaret.id} boyut={88} />
-            <Text style={{ color: colors.textFaint, fontSize: fontSize.xs }}>Trafik işareti</Text>
+            <Text style={{ fontFamily: fontFamily.regular, color: colors.textFaint, fontSize: fontSize.xs }}>Trafik işareti</Text>
           </View>
         )}
 
@@ -133,7 +133,13 @@ export function SoruBileseni({
               onPress={() => onSecim(ozgunIndex)}
               accessibilityRole="radio"
               accessibilityState={{ checked: secili, disabled: cevaplandi && geriBildirimGoster }}
-              accessibilityLabel={`${SIKLAR[i]} şıkkı: ${secenek}`}
+              accessibilityLabel={`${SIKLAR[i]} şıkkı: ${secenek}${
+                cevaplandi && geriBildirimGoster
+                  ? dogruSik
+                    ? secili ? ". Senin cevabın, doğru" : ". Doğru cevap"
+                    : secili ? ". Senin cevabın, yanlış" : ""
+                  : ""
+              }`}
               style={{
                 flexDirection: "row",
                 alignItems: "center",
@@ -165,7 +171,7 @@ export function SoruBileseni({
                   {SIKLAR[i]}
                 </Text>
               </View>
-              <Text style={{ color: metinRengi, fontSize: fontSize.md, flex: 1, lineHeight: 22 }}>
+              <Text style={{ fontFamily: fontFamily.regular, color: metinRengi, fontSize: fontSize.md, flex: 1, lineHeight: 22 }}>
                 {secenek}
               </Text>
               {ikon && <Ionicons name={ikon.ad} size={22} color={ikon.renk} />}
@@ -191,9 +197,14 @@ export function SoruBileseni({
             <Text style={{ color: colors.text, fontFamily: fontFamily.bold, marginBottom: 4 }}>
               Açıklama
             </Text>
-            <Text style={{ color: colors.text, fontSize: fontSize.sm, lineHeight: 21 }}>
+            <Text style={{ fontFamily: fontFamily.regular, color: colors.text, fontSize: fontSize.sm, lineHeight: 21 }}>
               {soru.aciklama}
             </Text>
+            {soru.dersId === "ilkyardim" ? (
+              <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted, fontSize: fontSize.xs, lineHeight: 17, marginTop: 6 }}>
+                Sınav bilgisidir, tıbbi tavsiye değildir. Acil durumda 112'yi ara.
+              </Text>
+            ) : null}
           </View>
         </View>
       )}
@@ -215,7 +226,7 @@ export function SoruBileseni({
             <Text style={{ color: colors.text, fontFamily: fontFamily.bold, marginBottom: 4 }}>
               Seçtiğin şık neden yanlış?
             </Text>
-            <Text style={{ color: colors.text, fontSize: fontSize.sm, lineHeight: 21 }}>{yanlisNedeni}</Text>
+            <Text style={{ fontFamily: fontFamily.regular, color: colors.text, fontSize: fontSize.sm, lineHeight: 21 }}>{yanlisNedeni}</Text>
           </View>
         </View>
       ) : null}
@@ -235,7 +246,7 @@ export function SoruBileseni({
           <Ionicons name="key" size={20} color={colors.warning} style={{ marginTop: 2 }} />
           <View style={{ flex: 1 }}>
             <Text style={{ color: colors.text, fontFamily: fontFamily.bold, marginBottom: 4 }}>Akılda kalsın</Text>
-            <Text style={{ color: colors.text, fontSize: fontSize.sm, lineHeight: 21 }}>{tuzak.ipucu}</Text>
+            <Text style={{ fontFamily: fontFamily.regular, color: colors.text, fontSize: fontSize.sm, lineHeight: 21 }}>{tuzak.ipucu}</Text>
           </View>
         </View>
       ) : null}

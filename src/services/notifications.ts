@@ -17,7 +17,7 @@ const MOTIVASYON_MESAJLARI = [
   "Günaydın! Sınavına hazırlık için bugün biraz soru çözmeye ne dersin?",
   "Ehliyet Ustası seni bekliyor! Hadi bugün motor konularını tekrar edelim.",
   "Direksiyon sınavı simülasyonunu denemek için harika bir gün!",
-  "Zaman daralıyor! Günde 10 dakika çalışarak başarıyı garantile.",
+  "Zaman daralıyor! Günde 10 dakika çalışmak bile fark yaratır.",
   "Bugün trafik kurallarından bir deneme çözüp kendini test et!",
   "İlk yardım konularına göz atmaya ne dersin? Hayat kurtaran bilgiler içeride!",
   "Güne motive başla! Ehliyet hedefine bir adım daha yaklaşmak için uygulamaya gir.",
@@ -77,10 +77,10 @@ export async function bildirimIzniIste(): Promise<boolean> {
 }
 
 function kalanMesaj(kalan: number): string {
-  if (kalan > 1) return `Sınava ${kalan} gününüz kaldı.`;
-  if (kalan === 1) return "Sınava 1 gününüz kaldı.";
-  if (kalan === 0) return "Sınavınız bugün! Bol şans.";
-  return "Sınav tarihiniz geçti. Yeni tarih ekleyebilirsiniz.";
+  if (kalan > 1) return `Sınava ${kalan} günün kaldı.`;
+  if (kalan === 1) return "Sınava 1 günün kaldı.";
+  if (kalan === 0) return "Sınavın bugün! Bol şans.";
+  return "Sınav tarihin geçti. Yeni tarih ekleyebilirsin.";
 }
 
 export type BildirimKurSecenekleri = {

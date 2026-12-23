@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import * as Speech from "expo-speech";
 import { seslendir, seslendirmeHazirla } from "@/services/seslendirme";
 import { Screen, ScreenHeader, Button } from "@/components/ui";
@@ -240,7 +240,7 @@ export default function KonuDetayScreen() {
         <Text style={{ color: colors.text, fontSize: fontSize.xxl, fontFamily: fontFamily.extrabold, lineHeight: 32 }}>
           {konu.baslik}
         </Text>
-        <Text style={{ color: colors.textMuted, fontSize: fontSize.md, lineHeight: 22 }}>
+        <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted, fontSize: fontSize.md, lineHeight: 22 }}>
           {konu.ozet}
         </Text>
       </View>
@@ -287,7 +287,7 @@ export default function KonuDetayScreen() {
 
             {bolum.gorsel ? <KonuGorseli id={bolum.gorsel} /> : null}
 
-            <Text style={{ color: colors.text, fontSize: fontSize.md, lineHeight: 25 }}>
+            <Text style={{ fontFamily: fontFamily.regular, color: colors.text, fontSize: fontSize.md, lineHeight: 25 }}>
               {bolum.metin}
             </Text>
 
@@ -309,7 +309,7 @@ export default function KonuDetayScreen() {
                 <EgitmenAvatar id={egitmen.id} boyut={38} />
                 <View style={{ flex: 1, gap: 2 }}>
                   <Text style={{ color: colors.primary, fontSize: 11.5, fontFamily: fontFamily.extrabold }}>
-                    {egitmen.ad}'dan İpucu
+                    {egitmen.adEkli} İpucu
                   </Text>
                   <Text style={{ color: colors.text, fontSize: fontSize.sm, lineHeight: 20, fontFamily: fontFamily.semibold }}>
                     {bolum.egitmenNotu}
@@ -318,7 +318,7 @@ export default function KonuDetayScreen() {
               </View>
             ) : null}
 
-            {/* MEB Sınav Tuzağı / Kritik Uyarı Kutusu */}
+            {/* Sınav Tuzağı / Kritik Uyarı Kutusu */}
             {bolum.sinavTuzagi ? (
               <View
                 style={{
@@ -334,7 +334,7 @@ export default function KonuDetayScreen() {
                 <Ionicons name="warning" size={20} color={colors.warning} style={{ marginTop: 2 }} />
                 <View style={{ flex: 1, gap: 2 }}>
                   <Text style={{ color: colors.warning, fontSize: 11.5, fontFamily: fontFamily.extrabold }}>
-                    MEB Sınav Tuzağı
+                    Sınav Tuzağı
                   </Text>
                   <Text style={{ color: colors.text, fontSize: fontSize.sm, lineHeight: 20, fontFamily: fontFamily.semibold }}>
                     {bolum.sinavTuzagi}
