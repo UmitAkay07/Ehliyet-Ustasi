@@ -25,6 +25,13 @@ const HARITA = new Map(
 );
 const LEVHALAR = avLevhaHavuzu(TRAFIK_ISARETLERI, (id) => HARITA.has(id));
 
+test("katalogdaki her levhanın resmi var (trafik ışıkları uygulamada çizilir)", () => {
+  const cizilen = ["is-28", "is-29", "is-30", "is-46", "is-50"];
+  const eksik = TRAFIK_ISARETLERI.filter((l) => !HARITA.has(l.id)).map((l) => l.id);
+  assert.deepEqual(eksik.sort(), cizilen);
+  for (const dosya of HARITA.values()) assert.ok(existsSync(new URL(`../${dosya}`, import.meta.url)), dosya);
+});
+
 test("av yalnızca gerçek resmi olan levhaları sorar", () => {
   assert.ok(LEVHALAR.length >= 60, `havuz çok küçük: ${LEVHALAR.length}`);
   for (const l of LEVHALAR) {

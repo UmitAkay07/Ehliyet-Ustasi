@@ -1682,9 +1682,9 @@ export const TRAFIK_ISARETLERI: TrafikIsareti[] = [
   },
   {
     id: "kgm-b-5a-01",
-    ad: "Kavşak içi yön levhası (yerleşim yeri)",
+    ad: "Kavşak içi yön levhası (terminal)",
     kategori: "bilgi",
-    anlam: "Gidilecek yerleşim yerinin yönünü gösterir.",
+    anlam: "Terminalin yönünü gösterir.",
     grup: "kamp",
   },
   {
