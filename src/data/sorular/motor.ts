@@ -16,7 +16,7 @@ export const MOTOR_SORULARI: Soru[] = [
     dersId: "motor",
     konuId: "mt-gosterge-guvenlik",
     metin: "Seyir halindeyken aracın gösterge panelinde 'Akü (Şarj) İkaz Işığı' yanarsa sürücünün yapması gereken ilk işlem aşağıdakilerden hangisidir?",
-    secenekler: ["Hızını artırıp en yakın servise gitmek", "Aracı güvenli bir şekilde sağa çekip derhal motoru durdurmak", "Farları kapatarak yola devam etmek", "Kaloriferi açarak aküyü soğutmak"],
+    secenekler: ["Klimayı kapatıp en yakın servise gitmek", "Güvenli yerde durup motoru kapatmak", "Farları kapatıp düşük hızla sürmek", "Motoru yüksek devirde çalıştırmak"],
     dogruIndex: 1,
     aciklama: "Akü (Şarj) lambası, Yağ lambası veya Hararet lambası seyir halindeyken yanarsa araç trafik kurallarına uyarak derhal sağa çekilmeli ve motor durdurulmalıdır.",
     zorluk: "kolay"
@@ -68,7 +68,7 @@ export const MOTOR_SORULARI: Soru[] = [
     metin: "Aracın aküsünün bakımında, akü içerisindeki sıvı (elektrolit) seviyesi azalmışsa ne ilave edilmelidir?",
     secenekler: ["Antifriz", "Saf su", "Asit", "Motor yağı"],
     dogruIndex: 1,
-    aciklama: "Aküdeki elektrolit seviyesi (plakaların boyu) azaldığında sadece 'Saf Su' ilave edilir. Asla asit veya çeşme suyu konulmaz.",
+    aciklama: "Eksilen elektrolit yalnızca saf suyla tamamlanır; seviye plakaların yaklaşık 1 cm üzerinde olmalıdır. Asit veya çeşme suyu konulmaz.",
     zorluk: "orta"
   },
   {
@@ -76,7 +76,7 @@ export const MOTOR_SORULARI: Soru[] = [
     dersId: "motor",
     konuId: "mt-aktarma",
     metin: "Motorlu araçlarda hareketin motordan tekerleklere aktarılmasını sağlayan sistemin genel adı nedir?",
-    secenekler: ["Güç aktarma organları (Aktarma organları)", "Ateşleme sistemi", "Soğutma sistemi", "Fren sistemi"],
+    secenekler: ["Güç aktarma organları", "Ateşleme sistemi", "Soğutma sistemi", "Fren sistemi"],
     dogruIndex: 0,
     aciklama: "Motordan alınan mekanik enerjiyi debriyaj (kavrama), vites kutusu (şanzıman), şaft, diferansiyel ve akslar aracılığıyla tekerleklere ileten sisteme güç aktarma organları denir.",
     zorluk: "orta"
@@ -85,10 +85,10 @@ export const MOTOR_SORULARI: Soru[] = [
     id: "mt-009",
     dersId: "motor",
     konuId: "mt-yakit-atesleme",
-    metin: "Aşağıdakilerden hangisi benzinli motorların yakıt sisteminin bir parçasıdır ve silindir içerisindeki yakıt-hava karışımını ateşlemekle görevlidir?",
+    metin: "Benzinli motorlarda silindirdeki yakıt-hava karışımını kıvılcımla ateşleyen parça hangisidir?",
     secenekler: ["Enjektör", "Buji", "Karbüratör", "Alternatör"],
     dogruIndex: 1,
-    aciklama: "Benzinli ve LPG'li motorlarda yakıt-hava karışımını ateşleyen (kıvılcım çıkaran) parça Buji'dir. Dizel motorlarda buji yerine enjektörlerden püskürtme ile yanma sağlanır.",
+    aciklama: "Buji, ateşleme sisteminin parçasıdır. Dizel motorda ateşleme bujisi yoktur; yakıt, sıkıştırılmış sıcak havaya püskürtülünce kendiliğinden tutuşur.",
     zorluk: "orta"
   },
   {
@@ -116,7 +116,7 @@ export const MOTOR_SORULARI: Soru[] = [
     dersId: "motor",
     konuId: "mt-gosterge-guvenlik",
     metin: "Gösterge panelinde yanmakta olan 'El Freni' lambası (ünlem veya P işareti) aracın hangi durumda olduğunu gösterir?",
-    secenekler: ["Fren hidroliğinin bittiğini", "El freninin çekili olduğunu veya tam indirilmediğini", "Fren balatalarının ısındığını", "Aracın frenlerinin bozulduğunu"],
+    secenekler: ["Fren hidroliğinin donduğunu", "El freninin çekili olduğunu", "Fren balatalarının ısındığını", "ABS'nin devreye girdiğini"],
     dogruIndex: 1,
     aciklama: "El freni lambası, el freni çekiliyken yanar. Eğer el frenini indirdiğiniz halde sönmüyorsa fren hidroliği eksikliği veya sistemde bir sorun olabilir.",
     zorluk: "kolay"
@@ -136,9 +136,9 @@ export const MOTOR_SORULARI: Soru[] = [
     dersId: "motor",
     konuId: "mt-lastik-bakim",
     metin: "Aracın lastik hava basıncı normalden düşük (lastik inik) ise araçta hangi olumsuz durum gözlemlenir?",
-    secenekler: ["Yakıt tüketimi azalır", "Direksiyon daha hafif (kolay) döner", "Yakıt tüketimi artar ve lastik kenarlardan aşınır", "Fren mesafesi kısalır"],
+    secenekler: ["Lastik tabanın ortasından aşınır", "Direksiyon daha kolay döner", "Yakıt tüketimi artar", "Fren mesafesi kısalır"],
     dogruIndex: 2,
-    aciklama: "Lastik havaları düşük olursa sürtünme artacağı için yakıt tüketimi artar, lastikler yanaklardan (kenarlardan) daha çabuk aşınır ve sürüş güvenliği tehlikeye girer.",
+    aciklama: "Düşük basınçta lastik yere daha çok sürtünür: yakıt tüketimi artar, direksiyon ağırlaşır ve lastik kenarlarından aşınır.",
     zorluk: "orta"
   },
   {
@@ -146,7 +146,7 @@ export const MOTOR_SORULARI: Soru[] = [
     dersId: "motor",
     konuId: "mt-elektrik-aku",
     metin: "Yolda giderken araçtan yanık kablo kokusu geldiğinde sürücünün yapması gereken doğru hareket nedir?",
-    secenekler: ["Camları açarak havalandırmak", "Durmadan yola devam edip ilk servise gitmek", "Trafiği tehlikeye düşürmeden sağa yanaşıp motoru durdurmak ve kontak anahtarını çekmek", "Kaloriferi kapatmak"],
+    secenekler: ["Camları açıp yavaşça devam etmek", "Klimayı kapatıp servise gitmek", "Sağa yanaşıp motoru ve kontağı kapatmak", "Sigortayı seyir hâlinde değiştirmek"],
     dogruIndex: 2,
     aciklama: "Elektrik kontağı kaynaklı bir yangını önlemek için derhal güvenli bir şekilde sağa çekilmeli, motor durdurulmalı ve kontak kapatılmalıdır.",
     zorluk: "kolay"
@@ -156,9 +156,9 @@ export const MOTOR_SORULARI: Soru[] = [
     dersId: "motor",
     konuId: "mt-elektrik-aku",
     metin: "Aracın motoru çalışırken aküyü şarj eden (elektrik üreten) parçanın adı nedir?",
-    secenekler: ["Marş motoru", "Distribütör", "Karbüratör", "Alternatör (Şarj dinamosu)"],
+    secenekler: ["Marş motoru", "Distribütör", "Karbüratör", "Alternatör"],
     dogruIndex: 3,
-    aciklama: "Alternatör (Şarj Dinamosu), motor çalıştığı sürece mekanik enerjiyi elektrik enerjisine çevirerek aracın elektrik ihtiyacını karşılar ve aküyü şarj eder.",
+    aciklama: "Alternatör (şarj dinamosu), motor çalıştığı sürece elektrik üretir; aracın elektrik ihtiyacını karşılar ve aküyü şarj eder.",
     zorluk: "orta"
   },
   {
@@ -176,7 +176,7 @@ export const MOTOR_SORULARI: Soru[] = [
     dersId: "motor",
     konuId: "mt-lastik-bakim",
     metin: "Kış mevsimine hazırlık amacıyla araçta aşağıdakilerden hangisinin yapılması kışın güvenli sürüş sağlar?",
-    secenekler: ["Yaz lastiklerinin havalarının indirilmesi", "Radyatör suyuna antifriz eklenmesi ve kışlık lastik takılması", "Motor yağının daha kalın yağ ile değiştirilmesi", "Akünün saf su ile tamamen doldurulması"],
+    secenekler: ["Lastik basıncını normalin altına indirmek", "Kış lastiği takmak ve antifrizi kontrol etmek", "Soğutma suyuna motor yağı eklemek", "Yaz lastiğini ters çevirip takmak"],
     dogruIndex: 1,
     aciklama: "Kışa girerken motor suyunun donmaması için antifriz konur, cam silecek suyu antifrizli sıvı ile değiştirilir ve +7 derecenin altında kış lastikleri takılır.",
     zorluk: "kolay"
@@ -186,7 +186,7 @@ export const MOTOR_SORULARI: Soru[] = [
     dersId: "motor",
     konuId: "mt-yaglama-sogutma",
     metin: "Motor yağının motordaki temel görevi aşağıdakilerden hangisidir?",
-    secenekler: ["Motoru soğutmak ve yakıt tüketimini artırmak", "Parçalar arasındaki sürtünmeyi azaltarak aşınmayı önlemek ve motor ömrünü uzatmak", "Ateşlemeyi hızlandırmak", "Vites geçişlerini zorlaştırmak"],
+    secenekler: ["Yakıtın yanmasını hızlandırmak", "Sürtünmeyi ve aşınmayı azaltmak", "Aküyü şarj etmek", "Egzoz gazını temizlemek"],
     dogruIndex: 1,
     aciklama: "Motor yağı, motor içindeki hareketli metal parçalar arasında bir film tabakası oluşturarak sürtünmeyi, aşınmayı ve ısınmayı minimuma indirir.",
     zorluk: "kolay"
@@ -196,7 +196,7 @@ export const MOTOR_SORULARI: Soru[] = [
     dersId: "motor",
     konuId: "mt-yaglama-sogutma",
     metin: "Motor hararet yaptığında (su kaynattığında) radyatör kapağı hemen açılırsa aşağıdakilerden hangisinin olması beklenir?",
-    secenekler: ["Motorun aniden soğuması", "Basınçlı ve kaynar suyun fışkırarak ciddi yanıklara sebep olması", "Akünün şarj olması", "Yakıt sarfiyatının düşmesi"],
+    secenekler: ["Motorun hızla soğuması", "Kaynar suyun fışkırıp yakması", "Radyatörün hava yapması", "Termostatın kapanması"],
     dogruIndex: 1,
     aciklama: "Hararet yapmış bir aracın radyatör kapağı motor sıcakken kesinlikle açılmaz. İçerideki yüksek basınçlı kaynar su fışkırarak ağır yanıklara neden olur.",
     zorluk: "kolay"
@@ -226,7 +226,7 @@ export const MOTOR_SORULARI: Soru[] = [
     dersId: "motor",
     konuId: "mt-yakit-atesleme",
     metin: "Dizel motorlu bir araca yanlışlıkla benzin konulursa ne yapılmalıdır?",
-    secenekler: ["Depoya biraz daha mazot eklenerek seyreltilmelidir", "Araç çalıştırılmadan yakıt deposu tamamen boşaltılmalı ve temizlenmelidir", "Motor yüksek devirde kullanılarak yakıt bitirilmelidir", "Sadece kış aylarında sorun olmaz"],
+    secenekler: ["Üzerine motorin eklenip karışım seyreltilmelidir", "Motor çalıştırılmadan depo boşaltılmalıdır", "Motor yüksek devirde çalıştırılıp yakıt bitirilmelidir", "Yakıt filtresi değiştirilip yola devam edilmelidir"],
     dogruIndex: 1,
     aciklama: "Yanlış yakıt konulduğunda (dizele benzin, benzine dizel), motor kesinlikle çalıştırılmamalı ve yakıt deposu ile yakıt hatları serviste tamamen temizlenmelidir.",
     zorluk: "zor"
@@ -236,7 +236,7 @@ export const MOTOR_SORULARI: Soru[] = [
     dersId: "motor",
     konuId: "mt-lastik-bakim",
     metin: "Lastiklerin üzerinde bulunan rakamlar ve harfler (örneğin 205/55 R16) lastiğin hangi özelliğini belirtir?",
-    secenekler: ["Üretim tarihini", "Ebatlarını (Genişlik, yanak yüksekliği, jant çapı)", "Sadece hız limitini", "Hangi mevsimde kullanılacağını"],
+    secenekler: ["Üretim haftasını ve yılını", "Genişlik, kesit ve jant ölçülerini", "Azami hız ve yük sınırını", "Hangi mevsimde kullanılacağını"],
     dogruIndex: 1,
     aciklama: "Lastik yanaklarındaki bu standart rakamlar lastiğin ebatlarını (genişlik, kesit oranı ve jant çapı gibi) gösterir.",
     zorluk: "orta"
@@ -247,10 +247,10 @@ export const MOTOR_SORULARI: Soru[] = [
     konuId: "mt-elektrik-aku",
     metin: "Aküsü boşalan bir araca başka bir araçtan akü takviyesi yapılırken kabloların kutup bağlantısı nasıl olmalıdır?",
     secenekler: [
-      "Artı (+) kutup eksi (-) kutba seri olarak bağlanır",
-      "Artı (+) kutup artı (+) kutba, eksi (-) kutup eksi (-) kutba (veya şasiye) paralel bağlanır",
-      "Önce eksi (-) kutup artı (+) kutba, sonra diğer uçlar bağlanır",
-      "Sadece artı (+) kutuplar birbirine bağlanır, eksi kutup boşta bırakılır"
+      "Artı kutup eksiye, eksi kutup artıya",
+      "Artı kutup artıya, eksi kutup eksiye",
+      "Yalnızca artı kutuplar birbirine",
+      "Yalnızca eksi kutuplar birbirine",
     ],
     dogruIndex: 1,
     aciklama: "Akü takviyesinde paralel bağlantı yapılır: artı (+) kutup artı (+) kutba, eksi (-) kutup eksi (-) kutba (tercihen boş aracın motor bloğu/şasisine) bağlanır. Ters bağlantı kısa devreye ve beyin hasarına yol açar.",

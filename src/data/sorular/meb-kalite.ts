@@ -41,14 +41,14 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Bozulan bir aracın başka bir araç tarafından çekilmesi sırasında uyulması gereken kurallarla ilgili aşağıdakilerden hangisi YANLIŞTIR?",
     secenekler: [
-      "Çeken ve çekilen araçta yük veya yolcu taşınmamalıdır",
-      "İki araç arasındaki bağlantı çeki halatı ise uzunluğu en fazla 5 metre olmalıdır",
-      "Freni bozuk bir araç çekilirken iki araç arasındaki bağlantı en fazla 1 metrelik çeki demiri ile yapılmalıdır",
-      "Çekilen aracın hızı otoyollarda saatte 70 km'ye kadar çıkarılabilir",
+      "Çekilen araçta yolcu taşınmamalıdır",
+      "Araçlar arasındaki açıklık en çok 5 metre olabilir",
+      "Freni bozuk araç en çok 1 metre açıklıkla çekilmelidir",
+      "Otoyolda saatte 70 km'ye kadar hızla çekilebilir",
     ],
     dogruIndex: 3,
     aciklama:
-      "Bozulan araç çekilirken freni sağlam ise saatte en fazla 20 km, freni bozuk ise (çeki demiri ile) saatte en fazla 15 km hız yapılabilir. 70 km/s kesinlikle yasaktır.",
+      "Freni sağlam araç çekilirken hız en fazla 20 km/s, freni bozuksa 15 km/s olabilir. Freni bozuk araçta bağlantı çeki demiriyle ve en çok 1 metre açıklıkla yapılır.",
     zorluk: "zor",
   },
   {
@@ -56,16 +56,16 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     dersId: "trafik",
     konuId: "duraklama-park",
     metin:
-      "Yerleşim yeri dışındaki karayollarında aşağıdaki mesafe eşleştirmelerinden hangisi DOĞRUDUR?",
+      "Yerleşim yeri dışındaki karayollarında aşağıdaki mesafelerden hangisi DOĞRUDUR?",
     secenekler: [
-      "Kavşak ve bağlantı yollarına 5 m içinde duraklama yasaktır",
-      "Tepelere, dönemeçlere ve kavşaklara 100 m içinde duraklama yasaktır",
-      "Yangın musluklarına her iki yönden 15 m içinde park yasaktır",
-      "Otobüs durak levhalarına her iki yönden 5 m içinde park yasaktır",
+      "Kavşaklara duraklama yasağı mesafesi 5 metredir",
+      "Kavşaklara duraklama yasağı mesafesi 100 metredir",
+      "Yangın musluklarına park yasağı mesafesi 15 metredir",
+      "Otobüs durağı levhalarına park yasağı mesafesi 5 metredir",
     ],
     dogruIndex: 1,
     aciklama:
-      "Yerleşim yeri dışında kavşak, tünel, köprü ve bağlantı yollarına 100 m içinde duraklama/park yasaktır (yerleşim içinde 5 m). Yangın musluğu 5 m, otobüs durağı 15 m'dir.",
+      "Kavşak, tünel, rampa, köprü ve bağlantı yollarına yerleşim yeri dışında 100 metre, içinde 5 metre mesafede duraklamak yasaktır. Park yasağı yangın musluğunda her iki yönden 5 metre, yolcu taşıtı durak levhasında 15 metredir.",
     zorluk: "zor",
   },
   {
@@ -73,11 +73,11 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     dersId: "trafik",
     konuId: "belgeler-cezalar",
     metin:
-      "Aday sürücülük (ilk kez ehliyet alındıktan sonraki 2 yıl) süresince aşağıdakilerden hangisi sürücü belgesinin DAİMİ OLARAK İPTAL edilmesine neden olur?\n\nI. 0.20 promilin üzerinde alkollü olarak araç kullanılması\nII. Trafik ışıklarının üç kez ihlal edilmesi\nIII. Toplam 75 ceza puanının doldurulması",
+      "Aday sürücülük süresi (ilk 2 yıl) içinde aşağıdakilerden hangileri sürücü belgesinin iptal edilmesine neden olur?\n\nI. 0.20 promilin üzerinde alkollü araç kullanılması\nII. Belgenin geçici olarak geri alınmasını gerektiren bir ihlal yapılması\nIII. Toplam 75 ceza puanının aşılması",
     secenekler: ["Yalnız I", "I ve II", "II ve III", "I, II ve III"],
     dogruIndex: 3,
     aciklama:
-      "Aday sürücülükte 0.20 promil üstü alkol, 3 kez kırmızı ışık/hız/emniyet kemeri/yaya önceliği ihlali veya 75 ceza puanının aşılması ehliyetin daimi iptaline yol açar.",
+      "2026'da değişti: Aday sürücünün belgesi; 0.20 promil üstünde alkollü araç kullanırsa, belgenin geçici geri alınmasını gerektiren tek bir ihlal yaparsa, 75 ceza puanını aşarsa ya da emniyet kemeri veya yaya geçidi gibi kanunda sayılan kurallardan birini üç kez ihlal ederse iptal edilir. Yeniden belge almak için kurs ve sınavlar tekrarlanır.",
     zorluk: "zor",
   },
   {
@@ -88,9 +88,9 @@ export const MEB_KALITE_SORULARI: Soru[] = [
       "Yeni tip sürücü belgelerinin geçerlilik süreleriyle ilgili aşağıdakilerden hangisi doğrudur?",
     secenekler: [
       "B sınıfı 5 yıl, C ve D sınıfları 10 yıl geçerlidir",
-      "B sınıfı 10 yıl, C, CE, D ve DE sınıfları 5 yıl geçerlidir",
-      "Tüm sürücü belgesi sınıfları ömür boyu geçerlidir",
-      "Tüm sürücü belgesi sınıfları her 3 yılda bir yenilenmelidir",
+      "B sınıfı 10 yıl, C ve D sınıfları 5 yıl geçerlidir",
+      "Bütün sınıflar 10 yıl geçerlidir",
+      "Bütün sınıflar 5 yıl geçerlidir",
     ],
     dogruIndex: 1,
     aciklama:
@@ -119,16 +119,16 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     dersId: "trafik",
     konuId: "hiz-kurallari",
     metin:
-      "Tehlikeli madde taşıyan araç sürücülerinin yerleşim yeri dışındaki karayollarında diğer araçları en az kaç metre mesafeden takip etmeleri ve hız sınırlarıyla ilgili kural nedir?",
+      "Yerleşim yeri dışında tehlikeli madde taşıyan araçlar öndeki aracı en az kaç metre mesafeden izlemelidir?",
     secenekler: [
-      "En az 20 m takip mesafesi bırakırlar ve otomobil hız sınırlarına uyarlar",
-      "En az 50 m takip mesafesi bırakırlar; hızları yerleşim içinde 30, bölünmemiş yolda 50, bölünmüş yolda 60, otoyolda 70 km/s'yi geçemez",
-      "En az 30 m takip mesafesi bırakırlar ve otoyolda en fazla 90 km/s hız yapabilirler",
-      "Sadece gece saatlerinde seyahat edebilirler, takip mesafesi hızın yarısıdır",
+      "20 metre",
+      "50 metre",
+      "75 metre",
+      "100 metre",
     ],
     dogruIndex: 1,
     aciklama:
-      "Tehlikeli madde taşıyan araçlar yerleşim dışında en az 50 m takip mesafesi bırakır; azami hızları yerleşim içi 30, şehir dışı çift yönlü 50, bölünmüş yol 60 ve otoyol 70 km/s'dir.",
+      "Tehlikeli madde taşıyan araçlar yerleşim yeri dışında en az 50 metre takip mesafesi bırakır. Azami hızları da daha düşüktür: yerleşim yerinde 30, iki yönlü yolda 50, bölünmüş yolda 60, otoyolda 70 km/s.",
     zorluk: "zor",
   },
   {
@@ -136,7 +136,7 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     dersId: "trafik",
     konuId: "cevre-guvenlik",
     metin:
-      "Otoyola (erişme kontrollü karayoluna) aşağıdaki araç veya yol kullanıcılarından hangilerinin girmesi YASAKTIR?\n\nI. Yayalar ve hayvanlar\nII. Bisiklet ve motorlu bisikletler (moped)\nIII. Lastik tekerlekli traktör ve iş makineleri",
+      "Otoyola (erişme kontrollü karayoluna) aşağıdaki araç veya yol kullanıcılarından hangilerinin girmesi YASAKTIR?\n\nI. Yayalar ve hayvanlar\nII. Bisiklet ve motorlu bisikletler (moped)\nIII. Lastik tekerlekli traktörler ve izin alınmamış iş makineleri",
     secenekler: ["Yalnız I", "I ve II", "II ve III", "I, II ve III"],
     dogruIndex: 3,
     aciklama:
@@ -179,10 +179,10 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Uzağı gösteren (uzun) farların kullanımıyla ilgili aşağıdakilerden hangisi doğrudur?",
     secenekler: [
-      "Yerleşim yeri içindeki aydınlatılmış caddelerde sürekli yakılmalıdır",
-      "Yerleşim yeri dışındaki aydınlatması yetersiz yollarda, karşıdan veya önden araç yokken kullanılır",
-      "Yoğun sisli havalarda görüş mesafesini artırmak için mutlaka uzun far açılmalıdır",
-      "Öndeki aracı yakından takip ederken yolu daha net görmek için yakılır",
+      "Aydınlatılmış şehir içi caddelerde kullanılır",
+      "Aydınlatması yetersiz yolda, karşıda araç yokken kullanılır",
+      "Yoğun siste görüş mesafesini artırmak için kullanılır",
+      "Öndeki aracı yakından izlerken yolu görmek için kullanılır",
     ],
     dogruIndex: 1,
     aciklama:
@@ -213,10 +213,10 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Taşıt yolu üzerinde çizilen 'yavaşlama uyarı çizgileri' (gittikçe sıklaşan enine çizgiler) sürücüye neyi bildirir?",
     secenekler: [
-      "İleride sollama şeridinin başlayacağını",
-      "Kavşak, gişe veya tehlikeli bir kesime yaklaşıldığını; hızın kademeli azaltılması gerektiğini",
-      "Yolun yalnızca ağır vasıtalara ayrıldığını",
-      "Bu bölgede araçların kısa süreli park edebileceğini",
+      "İleride tırmanma şeridi başlayacağını",
+      "Hızın kademeli olarak azaltılması gerektiğini",
+      "Yolun ağır taşıtlara ayrıldığını",
+      "Bu bölümde kısa süreli duraklanabileceğini",
     ],
     dogruIndex: 1,
     aciklama:
@@ -247,10 +247,10 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Karayolları Trafik Kanunu tanımlarına göre 'gabari' kavramı aşağıdakilerden hangisini ifade eder?",
     secenekler: [
-      "Bir aracın yüksüz olarak taşıyabileceği en fazla yük ağırlığını",
-      "Araçların yüklü veya yüksüz olarak karayolunda güvenli seyirlerini temin amacıyla uzunluk, genişlik ve yüksekliklerini belirleyen ölçüleri",
-      "Aracın tek bir dingiline düşen azami ağırlığı",
-      "Aracın saatte ulaşabileceği en yüksek teknik hızı",
+      "Aracın taşıyabileceği en fazla yük ağırlığını",
+      "Aracın azami uzunluk, genişlik ve yükseklik ölçülerini",
+      "Aracın bir dingiline düşen en fazla ağırlığı",
+      "Yüksüz aracın sürücüsüyle birlikte toplam ağırlığını",
     ],
     dogruIndex: 1,
     aciklama:
@@ -262,11 +262,11 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     dersId: "trafik",
     konuId: "belgeler-cezalar",
     metin:
-      "Aşağıdaki hallerden hangisinde sürücünün aracı trafikten men edilir?\n\nI. Zorunlu mali sorumluluk (trafik) sigortasının bulunmaması\nII. Aracın tescil plakasının okunamayacak şekilde değiştirilmiş veya hiç takılmamış olması\nIII. Sürücünün alkollü araç kullanması nedeniyle aracı kullanamayacak durumda olması ve başka yetkili sürücü bulunmaması",
+      "Aşağıdaki hâllerin hangilerinde araç trafikten men edilir?\n\nI. Zorunlu mali sorumluluk (trafik) sigortasının bulunmaması\nII. Aracın tescil plakasının okunamayacak şekilde değiştirilmiş veya hiç takılmamış olması\nIII. Muayene süresinin geçmiş olması",
     secenekler: ["Yalnız I", "I ve II", "II ve III", "I, II ve III"],
     dogruIndex: 3,
     aciklama:
-      "Zorunlu trafik sigortasız araçlar, plakasız/sahte plakalı araçlar ve sürücüsü araç kullanmaktan men edilip teslim edecek yetkili kişi bulunmayan araçlar trafikten men edilir.",
+      "Zorunlu trafik sigortası olmayan, plakası takılı veya uygun olmayan ve muayenesi yapılmamış araçlar trafikten men edilir. Muayene için geçici izin verilebilir.",
     zorluk: "orta",
   },
   {
@@ -274,11 +274,11 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     dersId: "trafik",
     konuId: "duraklama-park",
     metin:
-      "Aşağıdaki yerlerin hangisinde DURAKLAMA yasaktır?\n\nI. Sol şeritte (raylı sistemin bulunduğu yollar dahil)\nII. Alt ve üst geçitler ile köprüler üzerinde\nIII. İşaret levhalarına yerleşim yeri içinde 15 metre mesafe içinde",
+      "Aşağıdaki yerlerin hangisinde DURAKLAMA yasaktır?\n\nI. Sol şeritte (raylı sistemin bulunduğu yollar hariç)\nII. Tüneller ve köprüler üzerinde\nIII. İşaret levhalarına yerleşim yeri içinde 15 metre mesafe içinde",
     secenekler: ["Yalnız I", "I ve II", "II ve III", "I, II ve III"],
     dogruIndex: 3,
     aciklama:
-      "Sol şeritte, köprü ve alt/üst geçitlerde, tepe üstleri ve dönemeçlerde ve yerleşim içinde trafik işaret levhalarına 15 m (dışında 100 m) mesafede duraklama yapmak yasaktır.",
+      "Sol şeritte (raylı sistemin bulunduğu yollar hariç), tünel ve köprülerde, yerleşim yeri içinde işaret levhalarına yaklaşım yönünde 15 metre (yerleşim yeri dışında 100 metre) mesafede duraklamak yasaktır.",
     zorluk: "orta",
   },
   {
@@ -288,10 +288,10 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Kontrolsüz bir demiryolu (hemzemin) geçidine yaklaşan sürücü ne yapmalıdır?",
     secenekler: [
-      "Tren sesi duyulmuyorsa hızını koruyarak geçitten hızla geçmelidir",
-      "Makul bir mesafede mutlaka durmalı, demiryolunun her iki yönünü kontrol edip tren gelmediğinden emin olduktan sonra geçmelidir",
-      "Yalnızca gece saatlerinde durup uzun farlarla rayları kontrol etmelidir",
-      "Öndeki araç geçiyorsa durmadan hemen arkasından geçidi aşmalıdır",
+      "Yavaşlamalı, tren görünmüyorsa durmadan geçmelidir",
+      "Durmalı, iki yönü de kontrol edip geçmelidir",
+      "Yalnızca gece veya siste durmalıdır",
+      "Öndeki araç geçtiyse durmadan onu izlemelidir",
     ],
     dogruIndex: 1,
     aciklama:
@@ -329,10 +329,10 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Aralıklı (fasılalı) yanıp sönen kırmızı ışık ile aralıklı yanıp sönen sarı ışık arasındaki fark nedir?",
     secenekler: [
-      "Fasılalı kırmızı yavaşlayıp geçmeyi, fasılalı sarı ise mutlaka durmayı gerektirir",
-      "Fasılalı kırmızı 'DUR' levhasıyla (mutlaka dur ve yol ver), fasılalı sarı 'YOL VER' levhasıyla (yavaşla ve dikkatli geç) aynı anlamdadır",
-      "Her ikisi de ışığın arızalı olduğunu ve trafik polisinin bekleneceğini gösterir",
-      "Fasılalı kırmızı yalnızca yayalar, fasılalı sarı yalnızca ağır vasıtalar içindir",
+      "Kırmızıda yavaşlanıp geçilir, sarıda mutlaka durulur",
+      "Kırmızı DUR, sarı YOL VER levhası gibidir",
+      "İkisi de ışığın arızalı olduğunu gösterir",
+      "Kırmızı yayalar, sarı araçlar içindir",
     ],
     dogruIndex: 1,
     aciklama:
@@ -346,10 +346,10 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Çevre kirliliğini ve yakıt tüketimini azaltmak amacıyla sürücünün aşağıdakilerden hangisini yapması YANLIŞTIR?",
     secenekler: [
-      "Araç bakımlarını ve hava/yakıt filtresi değişimlerini zamanında yaptırmak",
-      "Lastik hava basınçlarını üretici tavsiyesinde tutmak",
-      "Kısa mesafelerde dahi aracı yüksek devirde kullanıp ani hızlanma ve sert fren yapmak",
-      "Gereksiz ağırlıkları bagajdan çıkarmak ve uzun beklemelerde motoru durdurmak",
+      "Hava ve yakıt filtresini zamanında değiştirmek",
+      "Lastik basıncını üretici değerinde tutmak",
+      "Soğuk motoru yüksek devirde ısıtmak",
+      "Bagajdaki gereksiz ağırlıkları çıkarmak",
     ],
     dogruIndex: 2,
     aciklama:
@@ -361,16 +361,16 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     dersId: "trafik",
     konuId: "trafik-isaretleri",
     metin:
-      "Aşağıdaki trafik levhalarından hangisi sürücüye 'ileriye doğru geçişin tamamen kapalı olduğunu (ters yön)' bildirir?",
+      "Aşağıdaki trafik levhalarından hangisi, tek yönlü bir yola ters istikametten girişin yasak olduğunu bildirir?",
     secenekler: [
-      "Kırmızı daire içinde yatay kalın beyaz çubuk bulunan 'Girişi Olmayan Yol' levhası",
-      "Mavi zemin içinde beyaz yukarı ok bulunan 'İleri Mecburi Yön' levhası",
-      "Kırmızı kenarlı beyaz içi boş daire olan 'Taşıt Trafiğine Kapalı Yol' levhası",
-      "Kırmızı üçgen içinde çift yönlü ok bulunan 'İki Yönlü Trafik' levhası",
+      "Kırmızı daire içinde yatay beyaz çubuk",
+      "Mavi daire içinde yukarı beyaz ok",
+      "Kırmızı kenarlı, içi boş beyaz daire",
+      "Kırmızı kenarlı üçgen içinde iki yönlü ok",
     ],
     dogruIndex: 0,
     aciklama:
-      "Kırmızı daire içinde yatay beyaz çizgi 'Girişi Olmayan Yol' (tek yönlü yolun ters istikameti) işaretidir; bu yönden giriş kesinlikle yasaktır ve asli kusur doğurur.",
+      "Kırmızı daire içinde yatay beyaz çubuk \"Girişi Olmayan Yol\" levhasıdır; o yönden taşıt girişi yasaktır. İçi boş beyaz zeminli kırmızı daire ise yolun her iki yönden taşıt trafiğine kapalı olduğunu bildirir.",
     zorluk: "orta",
   },
   {
@@ -399,16 +399,16 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     dersId: "ilkyardim",
     konuId: "iy-tyd",
     metin:
-      "Yalnız başına olan bir ilk yardımcı, bilinci kapalı ve solunumu olmayan bir YETİŞKİN ile bir BEBEK/ÇOCUK arasında 112'yi arama zamanlaması açısından nasıl farklı davranır?",
+      "Solunumu olmayan bir çocukla yalnız kalan ilk yardımcı için en uygun davranış hangisidir?",
     secenekler: [
-      "Her ikisinde de önce 5 tur temel yaşam desteği yapıp sonra 112'yi arar",
-      "Yetişkinde bilinci kontrol edip solunum yoksa hemen 112'yi arar (önce ara); bebek/çocukta ise önce 5 tur (yaklaşık 2 dk) TYD uygulayıp sonra 112'yi arar",
-      "Bebek/çocukta hemen 112'yi arar, yetişkinde önce 5 tur TYD uygular",
-      "Her ikisinde de 112'yi aramadan sağlık ekibinin gelmesini bekler",
+      "Çocuğu kucağına alıp en yakın hastaneye götürür",
+      "112'yi arayıp telefonu hoparlöre alır, yaşam desteğine başlar",
+      "Şok pozisyonu verip 112 ekibinin gelmesini bekler",
+      "Göğüs basısı yapmadan yalnızca suni solunum uygular",
     ],
     dogruIndex: 1,
     aciklama:
-      "Yetişkinlerde ani kalp durması çoğunlukla kalp kaynaklıdır (erken 112/AED hayat kurtarır). Bebek ve çocuklarda ise çoğunlukla solunum kaynaklı olduğu için yalnız kurtarıcı önce 5 tur TYD yapıp sonra 112'yi arar.",
+      "Güncel eğitimde yalnız ilk yardımcı her yaşta 112'yi hemen arar, telefonu hoparlöre alır ve ara vermeden yaşam desteğine başlar. Eski kaynaklarda çocukta önce 5 tur uygulama, sonra 112 yazar.",
     zorluk: "zor",
   },
   {
@@ -430,14 +430,14 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Turnike (boğucu sargı) uygulamasıyla ilgili aşağıdakilerden hangisi YANLIŞTIR?",
     secenekler: [
-      "Yalnızca tek kemikli bölgeye (üst kol veya uyluk) uygulanır",
-      "Tel, ip veya kesici ince malzeme yerine en az 8-10 cm genişliğinde sargı malzemesi kullanılır",
-      "Uygulama saati yaralının görülebilecek bir yerine mutlaka yazılır",
-      "Turnike uygulanan bölgenin üzeri kalın battaniyeyle tamamen kapatılarak gizlenir",
+      "Kol ve uyluk gibi tek kemikli bölgelere uygulanır",
+      "İp veya tel yerine geniş, esnemeyen kumaş kullanılır",
+      "Uygulama saati görülecek şekilde yazılır",
+      "Üzeri battaniyeyle örtülerek sıcak tutulur",
     ],
     dogruIndex: 3,
     aciklama:
-      "Turnike uygulanan bölge kesinlikle örtülmez; sağlık ekiplerinin ve ilk yardımcının turnikeyi ve saatini hemen görebilmesi için açıkta bırakılır.",
+      "Turnikenin üzeri örtülmez; sağlık ekibi turnikeyi ve saatini hemen görebilmelidir. Uzuv kopmasında ön kol ve bacağa da uygulanabilir.",
     zorluk: "zor",
   },
   {
@@ -447,10 +447,10 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Karın bölgesinden delici yaralanma sonucu iç organları dışarı çıkmış bir yaralıya ilk yardımda aşağıdakilerden hangisi uygulanır?",
     secenekler: [
-      "Dışarı çıkan organlar temiz elle dikkatlice karın boşluğuna geri itilir",
-      "Organlar içeri itilmez; üzeri temiz ve ıslak/nemli bir bezle örtülüp bacaklar dizlerden bükülerek sırt üstü yatırılır",
-      "Yaralı yüzüstü yatırılır ve ağızdan bol su verilir",
-      "Yara bölgesi kuru pamukla sıkıca bastırılarak sarılır",
+      "Temiz elle karın boşluğuna geri itilir",
+      "İçeri itilmez, nemli temiz bezle örtülür",
+      "Kuru pamukla sıkıca bastırılıp sarılır",
+      "Yaralı yüzüstü yatırılıp üzerine soğuk uygulanır",
     ],
     dogruIndex: 1,
     aciklama:
@@ -464,10 +464,10 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Göğüs bölgesinde bıçak veya metal parçası gibi BATAN BİR CİSİM bulunan yaralıya ilk yardımda doğru yaklaşım nedir?",
     secenekler: [
-      "Cisim hızlıca çekilip çıkarılır ve yara üzerine turnike uygulanır",
-      "Batan cisim kesinlikle çıkarılmaz; etrafı temiz bezlerle desteklenerek sabitlenir ve yaralı yarı oturur pozisyonda 112 beklenir",
-      "Yaralı sırt üstü yatırılıp ayakları 30 cm yukarı kaldırılır",
-      "Cisim yarım santimetre gevşetilip üzeri bantla kapatılır",
+      "Çekilip çıkarılır, yaraya bası yapılır",
+      "Çıkarılmaz, bulunduğu yerde sabitlenir",
+      "Yarım santimetre geri çekilip bantlanır",
+      "Dışarıda kalan kısmı kesilip üzeri örtülür",
     ],
     dogruIndex: 1,
     aciklama:
@@ -481,10 +481,10 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Kafa travması geçiren bir yaralının kulağından veya burnundan kan ya da berrak (beyin omurilik) sıvı geliyorsa ne yapılmalıdır?",
     secenekler: [
-      "Kanama dursun diye kulak ve burun pamukla sıkıca tıkanır",
-      "Kanama engellenmez, kanayan kulak altta kalacak şekilde temiz bezle hafifçe örtülüp acilen 112 aranır",
-      "Yaralının başı geriye yaslanıp soğuk suyla yıkanır",
-      "Yaralıya şok pozisyonu verilerek ayakları yukarı kaldırılır",
+      "Kulak ve burun pamukla sıkıca tıkanır",
+      "Akıntı durdurulmaz, 112 aranır",
+      "Başı geriye yaslanıp soğuk suyla yıkanır",
+      "Şok pozisyonu verilip ayakları kaldırılır",
     ],
     dogruIndex: 1,
     aciklama:
@@ -500,7 +500,7 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     secenekler: ["Yalnız I", "I ve II", "II ve III", "I, II ve III"],
     dogruIndex: 3,
     aciklama:
-      "Yakıcı maddeler kusarken yemek borusunu ikinci kez yakar; petrol ürünleri akciğere kaçıp kimyasal zatürre yapar; bilinci kapalı kişide kusmuk solunum yolunu tıkar. Hiçbirinde kusturulmaz.",
+      "Yakıcı maddeler kusarken yemek borusunu ikinci kez yakar, petrol ürünleri akciğere kaçar, bilinci kapalı kişide kusmuk solunum yolunu tıkar. Güncel kural: hiçbir zehirlenmede kişi kusturulmaz, yiyecek ve içecek verilmez.",
     zorluk: "zor",
   },
   {
@@ -529,7 +529,7 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     ],
     dogruIndex: 0,
     aciklama:
-      "Göğüs basısı yetişkinlerde iki el üst üste kenetlenerek (5 cm), çocuklarda tek el topuğuyla (5 cm), bebeklerde ise iki parmakla (4 cm) ve hepsinde 30:2 oranıyla dakikada 100-120 hızında uygulanır.",
+      "Yetişkinde iki el (5-6 cm), çocukta tek el (gerekirse iki el, yaklaşık 5 cm), bebekte iki parmak (yaklaşık 4 cm) kullanılır. Tek ilk yardımcı her yaşta 30:2 uygular; çocuk ve bebekte iki ilk yardımcı varsa 15:2 uygulanır.",
     zorluk: "orta",
   },
   {
@@ -539,10 +539,10 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Rentek manevrası ile araçtan yaralı çıkarılırken uyulması gereken adımlarla ilgili aşağıdakilerden hangisi DOĞRUDUR?",
     secenekler: [
-      "Önce yaralının ayaklarının pedallara sıkışmadığından emin olunur, emniyet kemeri açılır ve baş-boyun-gövde ekseni bozulmadan çıkarılır",
-      "Yaralının önce kollarından tutulup hızlıca dışarı çekilir, ardından emniyet kemeri kesilir",
-      "Araçta yangın tehlikesi olmasa bile her kazada tüm yaralılar Rentek ile çıkarılır",
-      "Yaralının başı öne eğilerek nefes alması kolaylaştırılır",
+      "Ayakların pedala sıkışmadığı kontrol edilir, kemer açılır",
+      "Yaralı kollarından çekilir, kemer sonradan kesilir",
+      "Tehlike olmasa da her kazada bütün yaralılara uygulanır",
+      "Baş öne eğilerek nefes alması kolaylaştırılır",
     ],
     dogruIndex: 0,
     aciklama:
@@ -554,16 +554,16 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     dersId: "ilkyardim",
     konuId: "iy-kirik-yanik",
     metin:
-      "Açık göğüs yaralanmasında (yaradan nefesle birlikte hava girip çıkıyorsa) ilk yardımda yara nasıl kapatılır?",
+      "Açık göğüs yaralanması olan, bilinci açık yaralıya hangi pozisyon verilir?",
     secenekler: [
-      "Yara tamamen açık bırakılır, hiçbir örtü konmaz",
-      "Yara üzerine plastik poşet veya naylon sarılı temiz bez konup üç kenarı bantlanır, bir kenarı açık bırakılır",
-      "Yara içi pamuk ve gazlı bezle sıkıca doldurulup dört kenarı hava almayacak şekilde kapatılır",
-      "Yaralı yüzüstü yatırılıp sırtına soğuk kompres uygulanır",
+      "Ayakları yukarıda sırtüstü pozisyon",
+      "Yarı oturur pozisyon",
+      "Yüzüstü düz pozisyon",
+      "Başı aşağıda yan pozisyon",
     ],
     dogruIndex: 1,
     aciklama:
-      "Delici göğüs yaralanmasında içeri hava girişini engelleyip içerideki havanın çıkışına izin vermek için üç tarafı kapalı, bir tarafı açık örtü tekniği kullanılır ve yaralı yarı oturur pozisyonda tutulur.",
+      "Yarı oturur pozisyon solunumu rahatlatır. Güncel eğitimde yara açık bırakılır ya da hava geçişini tıkamayan temiz bezle örtülür; saplanan cisim çıkarılmaz.",
     zorluk: "zor",
   },
   {
@@ -585,10 +585,10 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Egzoz gazı (karbonmonoksit) zehirlenmesi şüphesiyle kapalı garajda baygın bulunan bir kişiye ilk yardımda İLK yapılması gereken nedir?",
     secenekler: [
-      "Garaj içinde hemen suni solunuma başlanır",
-      "İlk yardımcı kendi güvenliğini sağlayarak kişiyi derhal temiz havaya çıkarır, yaşamsal bulgularını değerlendirir ve 112'yi arar",
-      "Kişiye ayran veya süt içirilir",
-      "Kişi olduğu yerde bırakılıp üzerine ıslak havlu konur",
+      "Olduğu yerde suni solunuma başlanır",
+      "Güvenlik sağlanıp kişi temiz havaya çıkarılır",
+      "Kişiye ayran veya süt içirilip beklenir",
+      "Olduğu yerde derlenme pozisyonuna alınır",
     ],
     dogruIndex: 1,
     aciklama:
@@ -602,10 +602,10 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Aşırı soğuğa maruz kalarak donma yaşayan bir kişiye ilk yardımda aşağıdakilerden hangisi YANLIŞTIR?",
     secenekler: [
-      "Kişi ılık bir ortama alınır, ıslak giysileri çıkarılıp kuru giysiler giydirilir",
-      "Bilinci açıksa ılık ve şekerli içecekler verilebilir",
-      "Donmuş uzuvlar karla ovulur ve doğrudan sıcak soba/suya tutulur",
-      "Su toplamış bölgeler patlatılmadan temiz bezle örtülür",
+      "Islak giysileri çıkarılıp kuru giysi giydirilir",
+      "Bilinci açıksa ılık ve şekerli içecek verilir",
+      "Donmuş bölge karla ovulur",
+      "Su toplayan yerler patlatılmadan örtülür",
     ],
     dogruIndex: 2,
     aciklama:
@@ -619,9 +619,9 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Yemek yerken aniden ellerini boğazına götüren, konuşamayan, öksüremeyen ve yüzü morarmaya başlayan bilinci açık bir yetişkinde ilk yardım sırası nasıl olmalıdır?",
     secenekler: [
-      "Öksürmesi teşvik edilir, kesinlikle dokunulmaz",
-      "Sırtına (iki kürek kemiği arasına) 5 kez süpürür tarzda vurulur, çıkmazsa 5 kez Heimlich (karına bası) uygulanır ve dönüşümlü sürdürülür",
-      "Hemen sırt üstü yatırılıp 30:2 temel yaşam desteğine başlanır",
+      "Öksürmesi istenir, dokunulmadan beklenir",
+      "5 sırt vuruşu, ardından 5 karın basısı yapılır",
+      "Hemen yatırılıp 30:2 yaşam desteğine başlanır",
       "Bol su içirilip başı geriye yaslanır",
     ],
     dogruIndex: 1,
@@ -646,16 +646,16 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     dersId: "ilkyardim",
     konuId: "iy-kanama-sok",
     metin:
-      "Kopmuş bir uzvun (örneğin parmak) hastaneyle birlikte taşınmasında doğru muhafaza yöntemi hangisidir?",
+      "Kopmuş bir uzvun (örneğin parmak) yaralıyla birlikte hastaneye taşınmasında doğru yöntem hangisidir?",
     secenekler: [
-      "Kopmuş uzuv doğrudan buz parçalarının içine konularak dondurulur",
-      "Kopmuş uzuv nemli steril gazlı beze sarılıp su geçirmez temiz poşete konur; bu poşet içi buzlu su dolu ikinci bir poşetin içine yerleştirilir",
-      "Kopmuş uzuv alkol veya tentürdiyot dolu kavanoz içinde taşınır",
-      "Kopmuş uzuv sıcak suya batırılmış bezle sarılarak ılık tutulur",
+      "Doğrudan buzun içine konup dondurulur",
+      "Temiz beze sarılıp torbayla buzlu suya konur",
+      "Alkol dolu bir kavanozun içinde taşınır",
+      "Bol suyla yıkanıp ılık bezle sarılır",
     ],
     dogruIndex: 1,
     aciklama:
-      "Kopmuş uzuv doğrudan buza veya suya temas etmemelidir (doku donar/bozulur). Nemli temiz beze sarılıp kapalı poşete konur, o poşet buzlu su dolu ikinci torbaya yerleştirilir ve en geç 6 saat içinde hastaneye ulaştırılır.",
+      "Uzuv temiz beze sarılıp su geçirmez, ağzı kapalı torbaya konur; bu torba içinde su ve buz bulunan ikinci torbaya yerleştirilir. Uzuv buza doğrudan değmez.",
     zorluk: "zor",
   },
   {
@@ -665,14 +665,14 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Kan şekeri aniden düşen (hipoglisemi: soğuk terleme, titreme, hızlı nabız, halsizlik) ancak bilinci AÇIK olan bir kişiye ilk yardımda ne yapılır?",
     secenekler: [
-      "Ağızdan kesinlikle hiçbir şey verilmez, yalnızca sırt üstü yatırılır",
-      "Ağızdan şekerli su veya kesme şeker verilir, durumu 15-20 dakikada düzelmezse 112 aranır",
-      "Kişiye tuzlu ayran içirilip soğuk duş aldırılır",
-      "Hemen koma pozisyonuna getirilip insülin enjekte edilir",
+      "Bir şey verilmez, sırtüstü yatırılıp beklenir",
+      "Şekerli su veya kesme şeker verilir",
+      "Tuzlu ayran içirilip duş aldırılır",
+      "İnsülin yapılıp derlenme pozisyonuna alınır",
     ],
     dogruIndex: 1,
     aciklama:
-      "Kan şekeri düşmesinde kişi bilinçliyse ağızdan şekerli su/şeker vermek hızlıca toparlanmasını sağlar (bilinci kapalıysa kesinlikle ağızdan bir şey verilmez ve 112 aranır).",
+      "Bilinci açıksa ağızdan şeker verilir; 15-20 dakikada düzelmezse 112 aranır. Bilinci kapalıysa ağızdan hiçbir şey verilmez, 112 aranır.",
     zorluk: "orta",
   },
 
@@ -710,10 +710,10 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Benzinli bir motorun egzozundan normal çalışma sıcaklığında yoğun SİYAH duman çıkıyorsa ve yakıt tüketimi belirgin artmışsa bunun en olası nedeni nedir?",
     secenekler: [
-      "Motor soğutma suyunun yanma odasına karışması",
-      "Hava filtresinin tıkanması veya yakıt sistemindeki arıza nedeniyle motorun zengin karışımla (fazla yakıtla) çalışması",
-      "Motorun yağ segmanlarının aşınıp yağ yakması",
-      "Egzoz susturucusunun paslanarak delinmesi",
+      "Yanma odasına soğutma suyu karışması",
+      "Motorun fazla yakıtla çalışması",
+      "Segmanların aşınıp yağ yakması",
+      "Susturucunun paslanıp delinmesi",
     ],
     dogruIndex: 1,
     aciklama:
@@ -727,9 +727,9 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Soğutma sistemindeki termostat 'kapalı konumda' takılı kalırsa motor üzerinde hangi arıza meydana gelir?",
     secenekler: [
-      "Motor hiç ısınamaz ve kalorifer sürekli soğuk üfler",
-      "Soğutma suyu radyatöre gidemediği için motor çok kısa sürede hararet yapar",
-      "Akü aşırı şarj olarak kaynar",
+      "Motor geç ısınır, kalorifer soğuk üfler",
+      "Motor kısa sürede hararet yapar",
+      "Akü aşırı şarj olur",
       "Motor yağı radyatöre karışır",
     ],
     dogruIndex: 1,
@@ -742,16 +742,16 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     dersId: "motor",
     konuId: "mt-yaglama-sogutma",
     metin:
-      "Motor hararet yaptığında (hararet ibresi kırmızı alana girdiğinde) sürücünün yapması gereken doğru işlemler sırasıyla hangisidir?",
+      "Hararet ikaz lambası yanan bir araçta sürücü ne yapmalıdır?",
     secenekler: [
-      "Motor hemen stop edilip radyatör kapağı açılarak soğuk su dökülür",
-      "Araç güvenli yere çekilir, klima kapatılır, motor bir süre rölantide çalıştırılıp (gerekirse kalorifer sıcağa alınarak) soğuması beklenir; kapak asla sıcakken açılmaz",
-      "Vites yükseltilerek yüksek hızda rüzgarla motor soğutulmaya çalışılır",
-      "Motor bloğunun dış yüzeyine soğuk su dökülür",
+      "Radyatör kapağını açıp soğuk su eklemeli",
+      "Motoru durdurup soğumasını beklemeli",
+      "Vites büyütüp hızlanarak motoru soğutmalı",
+      "Motorun üzerine soğuk su dökmeli",
     ],
     dogruIndex: 1,
     aciklama:
-      "Hararette motor sıcakken radyatör kapağı açılmaz (basınçlı kaynar su fışkırır) ve sıcak motora soğuk su dökülmez (blok çatlar). Güvenli yerde klima kapatılır, soğuması beklenir.",
+      "Araç güvenli yere çekilir, motor durdurulur ve soğuması beklenir. Radyatör kapağı sıcakken açılmaz (kaynar su fışkırır), sıcak motora soğuk su dökülmez (çatlayabilir).",
     zorluk: "orta",
   },
   {
@@ -761,10 +761,10 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Dört zamanlı BENZİNLİ bir motorda emme zamanında silindire ne alınır ve sıkıştırılan karışım ne ile ateşlenir?",
     secenekler: [
-      "Sadece hava alınır — enjektörden püskürtülen motorinle kendiliğinden tutuşur",
-      "Yakıt-hava karışımı alınır — ateşleme (iş) zamanında buji kıvılcımı ile ateşlenir",
-      "Sadece benzin alınır — kızdırma bujisi ile ısıtılarak yakılır",
-      "Yağ-yakıt karışımı alınır — egzoz supabı açılınca yanar",
+      "Yalnızca hava alınır, sıkışınca kendiliğinden tutuşur",
+      "Yakıt-hava karışımı alınır, buji ateşler",
+      "Yalnızca benzin alınır, kızdırma bujisi yakar",
+      "Yalnızca hava alınır, buji ateşler",
     ],
     dogruIndex: 1,
     aciklama:
@@ -778,10 +778,10 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Seyir halindeyken gaza basıldığında motor devri (takometre) hızla yükseldiği halde araç hızlanmıyorsa ve yanık balata kokusu geliyorsa arıza büyük olasılıkla hangi parçadadır?",
     secenekler: [
-      "Direksiyon kutusu",
-      "Kavrama (debriyaj) balatası aşınmış ve kaçırıyordur",
-      "Radyatör termostatı arızalıdır",
-      "Arka diferansiyel yağı eksilmiştir",
+      "Direksiyon kutusunda",
+      "Kavramada (debriyaj)",
+      "Termostatta",
+      "Diferansiyelde",
     ],
     dogruIndex: 1,
     aciklama:
@@ -824,10 +824,10 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Dizel motorlu bir araçta soğuk havada kontağı açtığımızda gösterge panelinde 'yay (spiral)' şeklindeki kızdırma bujisi lambası yanıyorsa sürücü ne yapmalıdır?",
     secenekler: [
-      "Lamba yanarken hemen marşa basıp gaz pedalına sonuna kadar basmalıdır",
-      "Kızdırma (ısıtma) lambasının sönmesini bekleyip ardından marşa basmalıdır",
-      "Lamba akü arızası gösterdiği için aracı hiç çalıştırmamalıdır",
-      "Vitesi 2. vitese takıp aracı iterek çalıştırmalıdır",
+      "Lamba yanarken gaza basıp marş yapmalıdır",
+      "Lambanın sönmesini bekleyip marş yapmalıdır",
+      "Akü arızası olduğu için servis çağırmalıdır",
+      "İkinci vitese takıp aracı ittirmelidir",
     ],
     dogruIndex: 1,
     aciklama:
@@ -841,7 +841,7 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Aracı düz yolda sürerken belirli bir hızda (örneğin 80-100 km/s) direksiyon simidinde belirgin titreme oluşuyorsa ilk olarak hangi bakım/ayar kontrol edilmelidir?",
     secenekler: [
-      "Subap ayarı",
+      "Supap ayarı",
       "Tekerlek balans ayarı",
       "Far yükseklik ayarı",
       "Rölanti devri ayarı",
@@ -856,16 +856,16 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     dersId: "motor",
     konuId: "mt-aktarma",
     metin:
-      "Araçta güç aktarma organlarının motordan tekerleklere doğru sıralaması aşağıdakilerden hangisidir?",
+      "Önden motorlu, arkadan itişli bir araçta güç aktarma organlarının motordan tekerleklere doğru sırası hangisidir?",
     secenekler: [
-      "Vites kutusu → Debriyaj → Diferansiyel → Şaft → Akslar",
-      "Debriyaj (Kavrama) → Vites kutusu (Şanzıman) → Şaft → Diferansiyel → Akslar",
-      "Diferansiyel → Şaft → Vites kutusu → Debriyaj → Akslar",
-      "Akslar → Diferansiyel → Debriyaj → Vites kutusu → Şaft",
+      "Vites kutusu → Kavrama → Diferansiyel → Şaft → Akslar",
+      "Kavrama → Vites kutusu → Şaft → Diferansiyel → Akslar",
+      "Diferansiyel → Şaft → Vites kutusu → Kavrama → Akslar",
+      "Kavrama → Şaft → Vites kutusu → Akslar → Diferansiyel",
     ],
     dogruIndex: 1,
     aciklama:
-      "Motordan çıkan hareket sırasıyla Kavrama (Debriyaj) → Vites Kutusu → Şaft → Diferansiyel → Akslar yoluyla tekerleklere iletilir.",
+      "Hareket; kavrama (debriyaj), vites kutusu, şaft, diferansiyel ve akslar yoluyla tekerleklere iletilir. Önden çekişli araçlarda şaft bulunmaz.",
     zorluk: "orta",
   },
   {
@@ -876,9 +876,9 @@ export const MEB_KALITE_SORULARI: Soru[] = [
       "Araçta aydınlatma ve ikaz sistemi kontrollerinde fren pedalına basıldığında stop (fren) lambalarının hiçbiri yanmıyorsa ilk bakılacak iki parça hangisidir?",
     secenekler: [
       "Alternatör kayışı ve bujiler",
-      "Fren lambası sigortası ve fren müşiri (pedal anahtarı)",
-      "Marş motoru ve akü elektroliti",
-      "Radyatör fan müşiri ve termostat",
+      "Sigorta ve fren müşiri",
+      "Marş motoru ve akü",
+      "Fan müşiri ve termostat",
     ],
     dogruIndex: 1,
     aciklama:
@@ -892,10 +892,10 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Araç motorunun ömrünü uzatmak ve yağlama sistemini korumak için aşağıdakilerden hangisi doğrudur?",
     secenekler: [
-      "Motor yağı değiştirilirken eski yağ filtresi temizlenip tekrar takılır",
-      "Her motor yağı değişiminde yağ filtresi de mutlaka yenisiyle değiştirilir ve üreticinin önerdiği viskozitede yağ kullanılır",
-      "Soğuk havada motor çalışır çalışmaz yüksek devirde gaz vererek yağın çabuk ısınması sağlanır",
-      "Yağ seviyesi MAX çizgisinin çok üzerine kadar doldurularak yedek yağ bulundurulur",
+      "Yağ değişirken eski filtre temizlenip takılır",
+      "Yağla birlikte yağ filtresi de değiştirilir",
+      "Soğuk motor yüksek devirde ısıtılır",
+      "Yağ, MAX çizgisinin üzerine kadar doldurulur",
     ],
     dogruIndex: 1,
     aciklama:
@@ -913,10 +913,10 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Engelli sürücüler için ayrılmış park yerine aracını park eden bir sürücü, trafik adabı kapsamındaki hak türlerinden özellikle hangisini ihlal etmiş olur?",
     secenekler: [
-      "Yalnızca çevre hakkını",
-      "Birey hakkını (diğer bireylerin yaşamını kolaylaştıran haklarını)",
-      "Yalnızca devletin vergi hakkını",
-      "Sadece kendi can güvenliği hakkını",
+      "Çevre hakkını",
+      "Birey hakkını",
+      "Yaşam hakkını",
+      "Kamu hakkını",
     ],
     dogruIndex: 1,
     aciklama:
@@ -930,10 +930,10 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Trafikte yaşanan bir anlaşmazlıkta karşı tarafı suçlayan 'Sen dili' yerine kendi duygusunu ve durumu ifade eden 'Ben dili' kullanmanın temel faydası nedir?",
     secenekler: [
-      "Karşı sürücüyü baskı altına alarak kendi haklılığını kabul ettirmek",
-      "Karşı tarafı savunmaya ve öfkeye itmeden yapıcı iletişim kurup çatışmayı önlemek",
-      "Trafik polisinin kusur oranını belirlemesini kolaylaştırmak",
-      "Tartışmanın ses tonunu yükselterek çevrenin dikkatini çekmek",
+      "Karşı tarafa kendi haklılığını kabul ettirmek",
+      "Karşı tarafı savunmaya itmeden iletişim kurmak",
+      "Polisin kusur oranını belirlemesini sağlamak",
+      "Tartışmayı daha kısa sürede kazanmak",
     ],
     dogruIndex: 1,
     aciklama:
@@ -947,10 +947,10 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Trafikte 'iç denetim' ile 'dış denetim' arasındaki farkı aşağıdakilerden hangisi en doğru açıklar?",
     secenekler: [
-      "İç denetim aracın teknik muayenesi, dış denetim trafik polisinin kontrolüdür",
-      "Dış denetim yalnızca polis, kamera veya ceza korkusuyla kurala uymak; iç denetim ise kimse görmese dahi vicdan ve sorumlulukla kurala uymaktır",
-      "İç denetim yalnızca profesyonel sürücüler, dış denetim aday sürücüler için geçerlidir",
-      "Dış denetim trafik adabının, iç denetim ise trafik cezalarının sonucudur",
+      "İç denetim araç muayenesi, dış denetim polis kontrolüdür",
+      "İç denetim vicdanla, dış denetim ceza korkusuyla uymaktır",
+      "İç denetim ceza korkusuyla, dış denetim vicdanla uymaktır",
+      "İç denetim aday sürücü, dış denetim usta sürücü içindir",
     ],
     dogruIndex: 1,
     aciklama:
@@ -965,9 +965,9 @@ export const MEB_KALITE_SORULARI: Soru[] = [
       "Kendi geçiş hakkı bulunduğu halde, yaşlı veya hareket kabiliyeti kısıtlı bir yayanın karşıya güvenle geçmesi için durup bekleyen sürücü hangi trafik adabı değerini sergilemiştir?",
     secenekler: [
       "Rekabet ve öncelik savunması",
-      "Feragat ve fedakârlık (diğerkâmlık)",
-      "Dış denetim korkusu",
-      "Trafik akışını yavaşlatma ihlali",
+      "Feragat ve fedakârlık",
+      "Dış denetim",
+      "Tahammülsüzlük",
     ],
     dogruIndex: 1,
     aciklama:
@@ -991,7 +991,7 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     dersId: "adab",
     konuId: "ad-temel-degerler",
     metin:
-      "Aşağıdaki sürücü davranışlarından hangisi trafikte 'tahammülsüzlük' ve 'saygısızlık' örneğidir?\n\nI. Kırmızı ışıktan yeşile geçer geçmez öndeki araca kornayla baskı yapmak\nII. Yağmurlu havada su birikintisinden hızla geçerek yayalara su sıçratmak\nIII. Tali yoldan ana yola katılmaya çalışan araca güvenli boşluk bırakarak yardımcı olmak",
+      "Aşağıdaki sürücü davranışlarından hangileri trafikte 'tahammülsüzlük' ve 'saygısızlık' örneğidir?\n\nI. Kırmızı ışıktan yeşile geçer geçmez öndeki araca kornayla baskı yapmak\nII. Yağmurlu havada su birikintisinden hızla geçerek yayalara su sıçratmak\nIII. Tali yoldan ana yola katılmaya çalışan araca güvenli boşluk bırakarak yardımcı olmak",
     secenekler: ["Yalnız I", "I ve II", "II ve III", "I, II ve III"],
     dogruIndex: 1,
     aciklama:
@@ -1005,10 +1005,10 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Gece uzun yolculuğa çıkan bir sürücünün göz kapakları ağırlaşmaya ve son birkaç kilometreyi nasıl geçtiğini hatırlamamaya (otomatik pilot hissi) başlaması halinde yapması gereken EN DOĞRU davranış nedir?",
     secenekler: [
-      "Müzik sesini açıp pencereyi aralayarak varış noktasına kadar hızlanmak",
-      "En yakın güvenli dinlenme tesisine çekip kısa süre uyumak veya mümkünse dinlenmiş başka bir sürücüyle yer değiştirmek",
-      "Yalnızca arka arkaya birkaç fincan kahve içip hemen yola devam etmek",
-      "Sol şeride geçip takip mesafesini azaltarak dikkatini canlı tutmaya çalışmak",
+      "Camı açıp varış noktasına kadar hızlanmak",
+      "Güvenli bir yerde durup uyumak",
+      "Kahve içip hemen yola devam etmek",
+      "Müziğin sesini açıp sol şeritten gitmek",
     ],
     dogruIndex: 1,
     aciklama:
@@ -1022,10 +1022,10 @@ export const MEB_KALITE_SORULARI: Soru[] = [
     metin:
       "Trafik kazası sonrası olay yerinde yaralıya yardım ederken sergilenen aşağıdaki davranışlardan hangisi hem trafik adabına hem sorumluluk bilincine uygundur?",
     secenekler: [
-      "Yaralının görüntülerini kaydedip çevrimiçi platformlarda paylaşmak",
-      "Yaralının mahremiyetine saygı göstermek, panik yaratmadan sakinleştirmek ve sağlık ekibine doğru bilgi aktarmak",
-      "Kaza sorumluluğunu belirlemek için yaralıyla yüksek sesle tartışmak",
-      "Ambulans gelmeden önce kendi aracıyla yaralıyı hızla hareket ettirmek",
+      "Yaralının görüntüsünü paylaşıp yardım istemek",
+      "Yaralıyı sakinleştirip mahremiyetini korumak",
+      "Kusuru belirlemek için yaralıyla tartışmak",
+      "Yaralıyı kendi aracıyla hemen taşımak",
     ],
     dogruIndex: 1,
     aciklama:

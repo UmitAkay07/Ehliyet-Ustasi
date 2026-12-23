@@ -29,10 +29,10 @@ export const SENARYO_SORULARI: Soru[] = [
     metin:
       "Animasyondaki iki yönlü yolda 1 numaralı aracın tarafında kesikli, 2 numaralı aracın tarafında devamlı sarı çizgi bulunmaktadır. Bu yol kesimi için aşağıdakilerden hangisi doğrudur?",
     secenekler: [
-      "Her iki yöndeki araçlar da uygun boşlukta öndeki aracı geçebilir",
-      "Yalnızca 1 numaralı araç kurallara uyarak öndeki aracı geçebilir, 2 numaralı araç şerit değiştiremez",
-      "Yalnızca 2 numaralı araç sollama yapabilir, 1 numaralı araç kendi şeridinde kalmalıdır",
-      "Çift çizgi bulunduğu için her iki yönde de öndeki aracı geçmek kesinlikle yasaktır",
+      "Her iki yöndeki araçlar da yol boşsa öndeki aracı geçebilir",
+      "Yalnızca 1 numaralı araç öndeki aracı geçebilir",
+      "Yalnızca 2 numaralı araç öndeki aracı geçebilir",
+      "Çift çizgi olduğu için iki yönde de geçmek yasaktır",
     ],
     dogruIndex: 1,
     aciklama:
@@ -46,10 +46,10 @@ export const SENARYO_SORULARI: Soru[] = [
     metin:
       "Animasyondaki 1 numaralı araç, 'Duraklamak ve Park Etmek Yasaktır' levhası bulunan otobüs durağı alanına yanaşmaktadır. Bu alanla ilgili doğru kural aşağıdakilerden hangisidir?",
     secenekler: [
-      "Dörtlü ikaz lambaları yakılmak şartıyla 5 dakikaya kadar beklenebilir",
-      "Sürücü araçtan ayrılmadığı sürece yolcu indirme-bindirme için duraklanabilir",
-      "Hem duraklama hem de park etme yasaktır; otobüs durağına her iki yönden 15 m içinde park edilemez",
-      "Yalnızca mesai saatleri dışında ve gece saatlerinde kısa süreli park edilebilir",
+      "Dörtlüler yakılırsa 5 dakikaya kadar beklenebilir",
+      "Sürücü araçtan inmezse yolcu indirmek için duraklanabilir",
+      "Hem duraklamak hem de park etmek yasaktır",
+      "Gece saatlerinde kısa süreli park edilebilir",
     ],
     dogruIndex: 2,
     aciklama:
@@ -63,10 +63,10 @@ export const SENARYO_SORULARI: Soru[] = [
     metin:
       "Animasyonda 1 numaralı araç yaya geçidi önünde durmuşken, arkasından gelen 2 numaralı araç sol şeride çıkarak geçide doğru ilerlemektedir. 2 numaralı sürücünün bu davranışı hakkında hangisi doğrudur?",
     secenekler: [
-      "Yaya henüz kendi şeridine gelmediği için korna çalarak geçebilir",
-      "Yaya geçidi önünde duran aracın yanından geçmek yasaktır; o da durup yayaya yol vermelidir",
-      "Hızını 30 km/s'nin altına düşürürse sol şeritten kontrollü şekilde geçebilir",
-      "Yalnızca ışıklı trafik cihazı varsa durması gerekir, kontrolsüz geçitte geçiş hakkı aracındır",
+      "Yaya kendi şeridine gelmediği için yavaşça geçebilir",
+      "Duran aracı geçmemeli, o da durup yayaya yol vermelidir",
+      "Hızını 30 km/s'nin altına düşürürse geçebilir",
+      "Geçitte ışık bulunmadığı için geçiş hakkı kendisindedir",
     ],
     dogruIndex: 1,
     aciklama:
@@ -114,10 +114,10 @@ export const SENARYO_SORULARI: Soru[] = [
     metin:
       "Animasyonda 1 numaralı sürücü kamyonu geçmek için sol şeride yöneldiğinde karşı yönden 3 numaralı aracın yaklaştığını fark ediyor. Bu durumda 1 numaralı sürücü ne yapmalıdır?",
     secenekler: [
-      "Vites küçültüp tam gaz vererek kamyonu bir an önce geçmeye çalışmalıdır",
-      "Karşıdan gelen araca selektör yaparak kendi şeridinin kenarına çekilmesini istemelidir",
-      "Geçişten derhal vazgeçip hızını azaltarak güvenli biçimde tekrar sağ şeride dönmelidir",
-      "Karşı şeritte durup karşıdan gelen aracın solundan geçmesini beklemelidir",
+      "Vites küçültüp gaza basarak geçişi hızla tamamlamalıdır",
+      "Selektör yaparak karşıdaki aracın kenara çekilmesini istemelidir",
+      "Geçişten vazgeçip yavaşlayarak sağ şeride dönmelidir",
+      "Karşı şeritte durup diğer aracın yanından geçmesini beklemelidir",
     ],
     dogruIndex: 2,
     aciklama:
@@ -131,10 +131,10 @@ export const SENARYO_SORULARI: Soru[] = [
     metin:
       "Animasyondaki ışıksız yaya geçidinde yaya henüz kaldırım kenarından geçide adım atmak üzeredir. Yaklaşan 1 numaralı sürücünün yasal yükümlülüğü nedir?",
     secenekler: [
-      "Yaya henüz yolun ortasına gelmediği için mevcut hızını koruyarak geçebilir",
-      "Hızını azaltarak geçit önünde durmalı ve yayaya ilk geçiş hakkını vermelidir",
-      "Kısa korna ile yayayı uyarıp aracın geçmesini beklemesini sağlamalıdır",
-      "Yalnızca yaya geçit çizgisinin ortasına ulaştığında durması zorunludur",
+      "Yaya yola inmediği için aynı hızla geçebilir",
+      "Yavaşlayıp durmalı ve yayaya yol vermelidir",
+      "Kısa korna çalıp yayanın beklemesini sağlamalıdır",
+      "Yaya yolun ortasına ulaşırsa durmalıdır",
     ],
     dogruIndex: 1,
     aciklama:
@@ -165,14 +165,14 @@ export const SENARYO_SORULARI: Soru[] = [
     metin:
       "Animasyonda 'Öndeki Taşıtı Geçmek Yasaktır' levhası ve çift devamlı çizgiye rağmen karşı şeride geçerek kamyonu sollamaya çalışan 1 numaralı sürücü hakkında aşağıdakilerden hangisi doğrudur?",
     secenekler: [
-      "Karşıdan gelen araç yavaşlamadığı için olası kazada tali kusurlu sayılır",
+      "Karşıdan gelen araç yavaşlamadığı için olası kazada o asli kusurlu olur",
       "Kamyon sağa yanaşmadığı için kusur iki sürücü arasında eşit paylaşılır",
-      "Geçme yasağı olan yerde sollama yaptığı için olası kazada asli kusurlu sayılır",
-      "Sadece sinyal vermemişse kusurlu olur, sinyal vermişse kusuru hafifler",
+      "Yasak yerde geçme yaptığı için olası kazada asli kusurlu sayılır",
+      "Sinyal verip kısa sürede geçerse olası kazada asli kusurlu sayılmaz",
     ],
     dogruIndex: 2,
     aciklama:
-      "Geçme yasağı bulunan yerlerde (levha, devamlı çizgi, viraj, tepe üstü, kavşak vb.) öndeki aracı geçmek trafik kazalarında doğrudan asli (tam) kusur sayılan hallerdendir.",
+      "Geçme yasağı olan yerde öndeki aracı geçmek, trafik kazalarında asli kusur sayılan hâllerdendir. Levha ve devamlı çizgi bu yasağı bildirir.",
     zorluk: "orta",
   },
   {
@@ -199,10 +199,10 @@ export const SENARYO_SORULARI: Soru[] = [
     metin:
       "Animasyondaki trafik ışığı yeşilden tek başına yanan sarı ışığa geçmektedir. Dur çizgisine güvenle durabilecek mesafede bulunan 1 numaralı sürücü ne yapmalıdır?",
     secenekler: [
-      "Kırmızı ışık henüz yanmadığı için hızlanıp yaya geçidinden önce geçmelidir",
-      "Yolun trafiğe kapanmak üzere olduğunu bilerek dur çizgisi gerisinde durmalıdır",
-      "Dörtlü flaşörlerini yakarak yaya geçidi üzerinde durup beklemelidir",
-      "Yalnızca yaya geçitte yürüyorsa durmalı, yaya yoksa devam etmelidir",
+      "Kırmızı henüz yanmadığı için hızlanıp kavşağı geçmelidir",
+      "Dur çizgisinin gerisinde durmalıdır",
+      "Dörtlülerini yakıp yaya geçidinin üstünde durmalıdır",
+      "Yalnızca geçitte yaya varsa durmalı, yoksa devam etmelidir",
     ],
     dogruIndex: 1,
     aciklama:
@@ -216,10 +216,10 @@ export const SENARYO_SORULARI: Soru[] = [
     metin:
       "Animasyonda 1 numaralı sürücü sol şeride geçerken, 2 numaralı motosiklet aracın sol arka kör noktasında kalmaktadır. Bu tür kazaları önlemek için aşağıdakilerden hangisi en etkili yöntemdir?",
     secenekler: [
-      "Yalnızca iç dikiz aynasına bakarak şerit değişimini hızlıca tamamlamak",
-      "Şerit değiştirmeden önce yan aynalara ek olarak başı hafifçe çevirip omuz üstü kör nokta kontrolü yapmak",
-      "Sinyal verdikten hemen sonra şeride girmek, arkadaki aracın fren yapmasını beklemek",
-      "Sol şeride geçerken hızı ani şekilde düşürerek motosikletin geçmesini beklemek",
+      "Yalnızca iç dikiz aynasına bakıp şerit değiştirmek",
+      "Aynalara ek olarak omuz üstünden kör noktaya bakmak",
+      "Sinyal verdikten hemen sonra şeride geçmek",
+      "Yan aynayı motosikleti gösterecek kadar içe çevirmek",
     ],
     dogruIndex: 1,
     aciklama:
@@ -267,14 +267,14 @@ export const SENARYO_SORULARI: Soru[] = [
     metin:
       "Animasyonda engelli park kartı bulunmayan 1 numaralı sürücü engelli park alanına yanaşmaktadır. Engelli park yerlerine izinsiz park edilmesi durumunda hangi yaptırım uygulanır?",
     secenekler: [
-      "Yalnızca 15 dakikadan fazla kalınırsa standart park cezası uygulanır",
-      "Normal yasak park cezasının iki katı idari para cezası uygulanır ve araç çekilebilir",
-      "Sürücü araç içinde bekliyorsa idari yaptırım uygulanmaz",
-      "Yalnızca yazılı uyarı yapılır, araç çekilmez",
+      "15 dakikadan kısa sürerse uyarı yapılır, ceza yazılmaz",
+      "Park cezası iki kat artırılır ve araç kaldırılabilir",
+      "Sürücü araçta bekliyorsa ceza uygulanmaz",
+      "Normal park cezası yazılır, araç kaldırılmaz",
     ],
     dogruIndex: 1,
     aciklama:
-      "Engellilerin araçları için ayrılmış park yerlerine yetkisiz park edilmesi durumunda normal park yasağı cezasının iki katı idari para cezası uygulanır ve araç trafikten çekilebilir.",
+      "Engellilerin araçları için ayrılmış yere park edilirse para cezası iki kat artırılır ve araç trafik zabıtasınca kaldırılabilir.",
     zorluk: "orta",
   },
   {
@@ -284,14 +284,14 @@ export const SENARYO_SORULARI: Soru[] = [
     metin:
       "Animasyonda 'DUR' ışığı yanan 1 numaralı okul servisi öğrenci indirirken 2 numaralı araç geçide yaklaşmaktadır. 2 numaralı sürücü nasıl davranmalıdır?",
     secenekler: [
-      "Karşı şeritte olduğu için hızını azaltmadan kendi şeridinden geçebilir",
-      "Yalnızca okul geçit görevlisi işaret verirse durması gerekir",
-      "Aracını durdurarak öğrencilerin güvenle geçişini tamamlamasını ve servisin 'DUR' ışığının sönmesini beklemelidir",
-      "Korna çalarak öğrencileri uyarıp yavaşça yoluna devam etmelidir",
+      "Karşı şeritte olduğu için yavaşlayıp kendi şeridinden geçebilir",
+      "Yalnızca okul geçidi görevlisi işaret verirse durması gerekir",
+      "Durmalı ve servisin 'DUR' ışığı sönene kadar beklemelidir",
+      "Yolda öğrenci görünmüyorsa korna çalıp dikkatle geçebilir",
     ],
     dogruIndex: 2,
     aciklama:
-      "Okul taşıtlarının arkasındaki 'DUR' işaret lambası yandığında diğer araç sürücüleri durmak ve öğrencilerin güvenle inip binmesini / geçmesini beklemek zorundadır.",
+      "Okul taşıtı \"DUR\" işaretini yaktığında, karşı yönden gelenler dahil bütün araçların durması zorunludur.",
     zorluk: "kolay",
   },
   {
@@ -301,10 +301,10 @@ export const SENARYO_SORULARI: Soru[] = [
     metin:
       "Animasyonda 3 numaralı araç hızlanma şeridinden otoyola katılmaktadır. Otoyola katılım sırasında 3 numaralı sürücü için hangisi doğrudur?",
     secenekler: [
-      "Sağdan katıldığı için otoyoldaki 1 numaralı araç ona yol vermek zorundadır",
-      "Hızlanma şeridinin sonunda tamamen durup tüm şeritlerin boşalmasını beklemelidir",
-      "Hızlanma şeridinde hızını otoyol trafiğine uyarlamalı, sinyal vererek otoyoldaki araçlara yol verdikten sonra güvenli boşlukta katılmalıdır",
-      "Doğrudan sol şeride geçerek 1 numaralı aracın önünü kesmeden hızlanmalıdır",
+      "Sağdan katıldığı için otoyoldaki araçlar ona yol vermelidir",
+      "Hızlanma şeridinin sonunda durup yolun boşalmasını beklemelidir",
+      "Hızını trafiğe uydurup otoyoldaki araçlara yol vererek katılmalıdır",
+      "Doğrudan sol şeride geçip sağ şeridi arkadan gelenlere bırakmalıdır",
     ],
     dogruIndex: 2,
     aciklama:
@@ -335,10 +335,10 @@ export const SENARYO_SORULARI: Soru[] = [
     metin:
       "Animasyonda 1 numaralı araç, 2 numaralı aracı solladıktan sonra tekrar sağ şeride geçecektir. Sağ şeride dönüş için en doğru zaman hangisidir?",
     secenekler: [
-      "2 numaralı aracın ön tamponu hizasına ulaşılır ulaşılmaz",
-      "2 numaralı araç iç dikiz aynasından tamamen görüldüğünde sağ sinyal verilerek",
+      "2 numaralı aracın ön tamponu geçilir geçilmez",
+      "2 numaralı araç iç dikiz aynasında tamamen görülünce",
       "Sol şeritte en az 500 metre daha gidildikten sonra",
-      "2 numaralı araç selektör ile izin işareti verdiğinde",
+      "2 numaralı araç selektörle işaret verdiğinde",
     ],
     dogruIndex: 1,
     aciklama:
@@ -364,7 +364,7 @@ export const SENARYO_SORULARI: Soru[] = [
     ],
     dogruIndex: 1,
     aciklama:
-      "Geçiş üstünlüğüne sahip araçların aynı kavşakta karşılaşmasında öncelik sırası (CİPS): 1-Cankurtaran (Ambulans), 2-İtfaiye, 3-Polis/Zabıta, 4-Sivil Savunma aracıdır. Bu nedenle doğru sıra 1 - 2 - 3'tür.",
+      "Geçiş üstünlüğü olan araçlar karşılaşınca cankurtaran itfaiyeden önce geçer; ikisi de görev hâlinde olduğundan otomobil her ikisine yol verir. Doğru sıra: 1 - 2 - 3.",
     zorluk: "orta",
   },
   {
@@ -391,10 +391,10 @@ export const SENARYO_SORULARI: Soru[] = [
     metin:
       "Animasyonda dur çizgisinde bekleyen 1 numaralı araca kırmızı ışıkla birlikte sarı ışık yanmaya başlamıştır. Bu işaret sürücüye neyi bildirir?",
     secenekler: [
-      "Yolun trafiğe kapanmak üzere olduğunu ve durulması gerektiğini",
-      "Işığın arızalandığını, kontrollü şekilde hemen geçilebileceğini",
-      "Yolun trafiğe açılmak üzere olduğunu, harekete hazırlanılması gerektiğini",
-      "Sadece sağa dönüşlerin serbest bırakıldığını",
+      "Yolun trafiğe kapanmak üzere olduğunu",
+      "Işığın arızalı olduğunu, dikkatle geçilebileceğini",
+      "Yolun açılmak üzere olduğunu, hazırlanılması gerektiğini",
+      "Yalnızca sağa dönüşlerin serbest bırakıldığını",
     ],
     dogruIndex: 2,
     aciklama:
@@ -408,10 +408,10 @@ export const SENARYO_SORULARI: Soru[] = [
     metin:
       "Animasyondaki kavşakta 1 numaralı araç yönünde fasılalı (yanıp sönen) kırmızı ışık, 2 numaralı araç yönünde ise fasılalı sarı ışık yanmaktadır. Sürücüler nasıl davranmalıdır?",
     secenekler: [
-      "Her iki araç da tamamen durmalı, sağdan gelen 2 önce geçmelidir",
-      "1 numaralı araç mutlaka durup yol vermeli, 2 numaralı araç yavaşlayıp dikkatle geçmelidir",
-      "2 numaralı araç mutlaka durmalı, 1 numaralı araç yavaşlayarak geçmelidir",
-      "Işıklar arızalı olduğundan her iki sürücü de korna çalarak devam etmelidir",
+      "İki araç da durmalı, sağdan gelen önce geçmelidir",
+      "1 durup yol vermeli, 2 yavaşlayıp dikkatle geçmelidir",
+      "2 durup yol vermeli, 1 yavaşlayıp dikkatle geçmelidir",
+      "Kavşak kontrolsüz sayılır, iki sürücü de yalnızca sağdan gelene yol verir",
     ],
     dogruIndex: 1,
     aciklama:
@@ -425,10 +425,10 @@ export const SENARYO_SORULARI: Soru[] = [
     metin:
       "Animasyonda düz gitmek isteyen 1 numaralı aracın önündeki trafik lambasında kırmızı ışıkla birlikte yalnızca 'sola yeşil ok' yanmaktadır. 1 numaralı sürücü ne yapmalıdır?",
     secenekler: [
-      "Yeşil ok yandığı için karşıdan araç yoksa düz devam edebilir",
-      "Kavşak boş olduğu için yavaşlayarak düz geçebilir",
-      "Düz yön için kırmızı yandığından dur çizgisinde beklemelidir",
-      "Sola dönmek zorunda olduğu için hemen sola sinyal verip dönmelidir",
+      "Yeşil ok yandığı için karşıdan araç yoksa düz geçebilir",
+      "Kavşak boşsa yavaşlayarak düz geçebilir",
+      "Dur çizgisinde beklemelidir",
+      "Sola dönmek zorundadır, sinyal verip dönmelidir",
     ],
     dogruIndex: 2,
     aciklama:
@@ -442,10 +442,10 @@ export const SENARYO_SORULARI: Soru[] = [
     metin:
       "Animasyondaki kavşakta trafik görevlisi her iki kolunu omuz hizasında yere paralel uzatmıştır. Bu duruşa göre hangi numaralı araçlar geçiş yapabilir?",
     secenekler: [
-      "Yalnız 1 ve 2 numaralı araçlar (görevlinin kollarının gösterdiği yön)",
-      "Yalnız 3 ve 4 numaralı araçlar (görevlinin ön ve arka cephesi)",
-      "Tüm araçlar yavaşlayarak kontrollü geçebilir",
-      "Yalnızca sağa dönecek olan araçlar geçebilir",
+      "Yalnız 1 ve 2 numaralı araçlar",
+      "Yalnız 3 ve 4 numaralı araçlar",
+      "Bütün araçlar yavaşlayarak geçebilir",
+      "Yalnızca sağa dönecek araçlar",
     ],
     dogruIndex: 0,
     aciklama:
@@ -459,10 +459,10 @@ export const SENARYO_SORULARI: Soru[] = [
     metin:
       "Animasyondaki kavşakta trafik görevlisi tek kolunu dikey olarak yukarı kaldırmıştır. Bu işaret kavşaktaki sürücülere neyi bildirir?",
     secenekler: [
-      "Yalnızca sağdan gelen araçların durması gerektiğini",
-      "Trafiğin bütün yönler için durması (açık yönün kapanmak üzere olması) gerektiğini",
+      "Yalnızca sağdan gelenlerin duracağını",
+      "Yolun bütün yönlere kapanmak üzere olduğunu",
       "Trafiğin hızlanması gerektiğini",
-      "Sadece sola dönüşlerin serbest olduğunu",
+      "Yalnızca sola dönüşlerin serbest olduğunu",
     ],
     dogruIndex: 1,
     aciklama:
@@ -476,10 +476,10 @@ export const SENARYO_SORULARI: Soru[] = [
     metin:
       "Animasyondaki kontrollü hemzemin geçitte kırmızı ışık yanıp sönmekte ve bariyer kapanmaktadır. 1 numaralı sürücü için aşağıdakilerden hangisi doğrudur?",
     secenekler: [
-      "Tren henüz görünmüyorsa bariyer tamamen inmeden hızla geçebilir",
-      "Bariyerin yarım kaldığı kısımdan karşı şeride geçerek demiryolunu aşabilir",
-      "Dur çizgisi gerisinde durmalı, tren geçip bariyer tamamen açılana ve ışık sönene kadar beklemelidir",
-      "Sadece sesli uyarı (çan) duyulursa durması gerekir",
+      "Tren görünmüyorsa bariyer inmeden geçebilir",
+      "Bariyerin açık kalan yanından geçebilir",
+      "Bariyer açılıp ışık sönene kadar beklemelidir",
+      "Sesli uyarı yoksa durup kontrol ederek geçebilir",
     ],
     dogruIndex: 2,
     aciklama:
@@ -493,10 +493,10 @@ export const SENARYO_SORULARI: Soru[] = [
     metin:
       "Animasyonda gece yerleşim yeri dışında seyreden 1 numaralı araç, karşı yönden gelen 2 numaralı araçla karşılaşmaktadır. 1 numaralı sürücü farlarını nasıl kullanmalıdır?",
     secenekler: [
-      "Yolu daha iyi görmek için uzun farlarını açık tutmalı, sadece yan yana gelince kapatmalıdır",
-      "Karşıdan gelen sürücünün gözünü kamaştırmamak için yakını gösteren (kısa) farlara geçmelidir",
-      "Farlarını tamamen kapatıp yalnızca park lambalarıyla geçmelidir",
-      "Sis farlarını yakarak uzun farları desteklemelidir",
+      "Uzun farları açık tutmalı, yan yana gelince kapatmalıdır",
+      "Yakını gösteren (kısa) farlara geçmelidir",
+      "Farları kapatıp park lambalarıyla geçmelidir",
+      "Uzun farlara ek olarak sis farlarını yakmalıdır",
     ],
     dogruIndex: 1,
     aciklama:
@@ -510,10 +510,10 @@ export const SENARYO_SORULARI: Soru[] = [
     metin:
       "Animasyonda gece seyir halindeki 1 numaralı araç, öndeki 2 numaralı aracı yakından takip ederken uzağı gösteren (uzun) farlarını açık bırakmıştır. Bu durumun temel sakıncası nedir?",
     secenekler: [
-      "Aracın aküsü kısa sürede tamamen boşalır",
-      "Öndeki sürücünün iç ve yan dikiz aynalarından gözü kamaşarak görüş güvenliği bozulur",
-      "Yalnızca şehir içinde yasaktır, şehirler arası yollarda sakıncası yoktur",
-      "Öndeki aracın hızını algılamayı kolaylaştırdığı için güvenlidir",
+      "Yalnızca karşıdan gelen sürücüyü etkiler, öndekini etkilemez",
+      "Öndeki sürücünün gözünü aynalardan kamaştırır",
+      "Şehir içinde yasaktır, şehirler arası yolda sakıncası yoktur",
+      "Öndeki araç hızlanmadıkça sakıncası yoktur",
     ],
     dogruIndex: 1,
     aciklama:
@@ -544,10 +544,10 @@ export const SENARYO_SORULARI: Soru[] = [
     metin:
       "Animasyondaki iki şeritli yolda sağ şerit tamamen boş olmasına rağmen 1 numaralı araç sürekli sol şeritte ilerleyerek arkadan gelen 2 numaralı aracı engellemektedir. Bu durumla ilgili doğru kural nedir?",
     secenekler: [
-      "Azami hız sınırında gidiliyorsa sol şeridin sürekli kullanılması serbesttir",
-      "Çok şeritli yollarda en sol şerit sürekli işgal edilemez; yalnızca geçme ve sola dönüş için kullanılır",
-      "Arkadaki 2 numaralı araç sağ şeride geçip sağdan sollama yapmak zorundadır",
-      "Yalnızca kamyon ve otobüslerin sol şeridi sürekli kullanması yasaktır",
+      "Azami hızla gidiyorsa sol şeridi sürekli kullanabilir",
+      "Sol şerit sürekli işgal edilemez, sağa geçmelidir",
+      "Arkadaki araç onu sağdan geçmek zorundadır",
+      "Sol şeridi sürekli kullanma yasağı yalnız ağır taşıtlar içindir",
     ],
     dogruIndex: 1,
     aciklama:
@@ -559,11 +559,11 @@ export const SENARYO_SORULARI: Soru[] = [
     dersId: "trafik",
     konuId: "gecis-ustunlugu",
     metin:
-      "Animasyondaki kavşakta 1 numaralı otomobil sağa dönmek isterken, sağ şeridinden 2 numaralı motosiklet düz devam etmektedir. İlk geçiş hakkı hangisinindir?",
+      "Animasyondaki kavşakta 1 numaralı otomobil sağa dönmek isterken, sağ yanından 2 numaralı motosiklet düz devam etmektedir. İlk geçiş hakkı hangisinindir?",
     secenekler: [
-      "Daha büyük araç olduğu için 1 numaralı otomobilindir",
-      "Sağ sinyalini yaktığı için 1 numaralı otomobilindir",
-      "Kurallara uygun olarak doğru geçmekte olan 2 numaralı motosikletindir",
+      "Daha büyük araç olduğu için 1 numaralı aracındır",
+      "Sinyalini önce yaktığı için 1 numaralı aracındır",
+      "Düz gittiği için 2 numaralı motosikletindir",
       "Kavşağa daha yakın olan aracındır",
     ],
     dogruIndex: 2,
@@ -579,9 +579,9 @@ export const SENARYO_SORULARI: Soru[] = [
       "Animasyonda 2 numaralı araç bir otoparktan (geçiş yolundan) karayoluna çıkmak üzeredir; 1 numaralı araç ise karayolunda seyretmektedir. İlk geçiş hakkı kime aittir?",
     secenekler: [
       "Sağdan yaklaştığı için 2 numaralı araca",
-      "Karayolunda seyretmekte olan 1 numaralı araca",
-      "Kontrolsüz kavşak olduğundan hızı yüksek olana",
-      "Dörtlü flaşörünü yakan araca",
+      "Karayolunda giden 1 numaralı araca",
+      "Kontrolsüz kavşak sayıldığı için önce gelene",
+      "Sinyalini önce yakan araca",
     ],
     dogruIndex: 1,
     aciklama:
@@ -602,7 +602,7 @@ export const SENARYO_SORULARI: Soru[] = [
     ],
     dogruIndex: 1,
     aciklama:
-      "Eğimsiz iki yönlü dar yollarda aksine işaret yoksa geçiş kolaylığı sırası: Otomobil → Minibüs → Kamyonet → Otobüs → Kamyon → LTT → İş Makinesi → Motorsuz Araç şeklindedir. Kamyon (2), otomobile (1) yol vermelidir.",
+      "Eğimsiz dar yolda aksine işaret yoksa otomobil, minibüs, kamyonet, otobüs, kamyon, arazi taşıtı, lastik tekerlekli traktör, iş makinesi sırasında önce yazılana sonra yazılan yol verir. Kamyon (2), otomobile (1) yol verir.",
     zorluk: "zor",
   },
   {
@@ -612,10 +612,10 @@ export const SENARYO_SORULARI: Soru[] = [
     metin:
       "Animasyondaki eğimli ve iki aracın yan yana geçemeyeceği dar yolda 1 numaralı araç yokuş çıkmakta, 2 numaralı araç ise yokuş inmektedir. Aksine bir işaret yoksa geçiş hakkı kime aittir?",
     secenekler: [
-      "Fren mesafesi daha uzun olduğu için yokuş inen 2 numaralı araca",
-      "Yokuş çıkmakta olan 1 numaralı araca (inen sürücü çıkan sürücüye yol verir)",
-      "Motor hacmi daha büyük olan araca",
-      "Sadece gündüz çıkana, gece inene öncelik verilir",
+      "Fren mesafesi uzun olduğu için inen 2 numaralı araca",
+      "Yokuş çıkan 1 numaralı araca",
+      "Daha geniş olan araca",
+      "Hiçbirine, ikisi de geri gitmelidir",
     ],
     dogruIndex: 1,
     aciklama:
@@ -629,10 +629,10 @@ export const SENARYO_SORULARI: Soru[] = [
     metin:
       "Animasyonda 1 numaralı aracın yönünde yeşil ışık yanmakta ancak ilerideki trafik nedeniyle 2 ve 3 numaralı araçlar kavşak içini doldurmuştur. 1 numaralı sürücü ne yapmalıdır?",
     secenekler: [
-      "Yeşil ışık yandığı için 3 numaralı aracın hemen arkasına kadar kavşağa girmelidir",
-      "Korna çalarak 3 numaralı aracı ilerlemeye zorlamalıdır",
-      "Yeşil ışık yansa bile kavşak içi dolu olduğundan dur çizgisinde beklemelidir",
-      "Sol şeride çıkarak kavşak içinde yer açılmasını beklemelidir",
+      "Yeşil yandığı için kavşağa girip 3 numaralı aracın arkasında beklemelidir",
+      "Kornayla 3 numaralı aracı ilerlemesi için uyarmalıdır",
+      "Kavşak boşalana kadar dur çizgisinde beklemelidir",
+      "Sol şeride çıkıp kavşağı oradan geçmelidir",
     ],
     dogruIndex: 2,
     aciklama:
@@ -644,16 +644,16 @@ export const SENARYO_SORULARI: Soru[] = [
     dersId: "trafik",
     konuId: "gecis-ustunlugu",
     metin:
-      "Animasyondaki iki şeritli yoğun yolda arkadan siren ve tepe lambaları açık bir ambulans yaklaşmaktadır. 1 ve 2 numaralı araçların yaptığı 'fermuar yöntemi (yaşam koridoru)' nasıl uygulanır?",
+      "Animasyondaki iki şeritli yoğun yolda arkadan siren ve tepe lambaları açık bir ambulans yaklaşmaktadır. Araçlar ambulansa yol açmak için nasıl yanaşmalıdır?",
     secenekler: [
-      "Her iki şeritteki araçlar da en sağ şeride geçerek sol şeridi boşaltır",
-      "Sol şeritteki araçlar sola, sağ şeritteki araçlar sağa yanaşarak ortada geçiş koridoru açar",
-      "Tüm araçlar bulundukları şeritte ani fren yaparak oldukları yerde durur",
-      "Sadece ambulansın tam önündeki araç şerit değiştirir, diğerleri konumunu korur",
+      "Her iki şeritteki araçlar da en sağa geçerek sol şeridi boşaltmalıdır",
+      "Sol şerittekiler sola, sağ şerittekiler sağa yanaşmalıdır",
+      "Bütün araçlar bulundukları yerde ani fren yapıp durmalıdır",
+      "Yalnızca ambulansın önündeki araç şerit değiştirmelidir",
     ],
     dogruIndex: 1,
     aciklama:
-      "Fermuar yöntemi (yaşam koridoru) ile iki şeritli yollarda sol şerittekiler sola, sağ şerittekiler sağa yanaşarak ortada acil durum araçlarının hızla geçebileceği kesintisiz bir koridor oluşturur.",
+      "Sol şerittekiler sola, sağ şerittekiler sağa yanaşınca ortada ambulansın durmadan geçebileceği bir koridor (yaşam koridoru / fermuar yöntemi) açılır.",
     zorluk: "orta",
   },
   {
@@ -663,14 +663,14 @@ export const SENARYO_SORULARI: Soru[] = [
     metin:
       "Animasyonda 1 numaralı araç en sağ şeritten 2 numaralı aracın önüne kırarak sola dönmektedir. Sola dönüş yapacak bir sürücünün kurallara uygun davranışı aşağıdakilerden hangisidir?",
     secenekler: [
-      "Sağ şeritte kalıp son anda sol sinyal vererek dar kavisle dönmek",
-      "Yerleşim içinde en az 30 m (dışında 150 m) önceden sol şeride geçmek, hızını azaltıp geniş kavisle dönmek",
-      "Kavşak merkezine gelip dörtlü flaşör yakarak sola dönmek",
-      "Hızını artırarak sol şeritteki aracın önüne geçip dar kavisle dönmek",
+      "Sağ şeritte kalıp son anda sol sinyal vererek dönmek",
+      "Önceden sol şeride geçip yavaşlayarak geniş kavisle dönmek",
+      "Kavşağın ortasında dörtlüleri yakıp dar kavisle dönmek",
+      "Hızlanıp sol şeritteki aracın önüne geçerek dönmek",
     ],
     dogruIndex: 1,
     aciklama:
-      "Sola dönüşlerde sürücü, dönüşten önce (yerleşim içinde en az 30 m, dışında 150 m) dönüş yönündeki en sol şeride geçmeli, hızını azaltmalı ve dönüşü geniş kavisle tamamlamalıdır.",
+      "Sola dönecek sürücü sinyal verip en sola önceden geçer; kavşağa yerleşim yerinde 30, dışında 150 metre kala şerit değiştirmek yasaktır. Hızını azaltır, geniş kavisle döner.",
     zorluk: "orta",
   },
   {
@@ -678,7 +678,7 @@ export const SENARYO_SORULARI: Soru[] = [
     dersId: "ilkyardim",
     konuId: "iy-olay-yeri",
     metin:
-      "Animasyonda arıza/kaza yapan 1 numaralı araç yol kenarında durmuştur. İkincil kazaları önlemek ve olay yeri güvenliğini sağlamak için aşağıdakilerden hangileri yapılmalıdır?\n\nI. Aracın dörtlü ikaz lambalarını yakmak ve kontağı kapatmak\nII. Reflektörü yerleşim içinde en az 30 m, yerleşim dışında en az 150 m geriye yerleştirmek\nIII. Yaralı varsa olay yerinde yangın/patlama riski olmadan derhal araçtan çıkarmak",
+      "Animasyonda arıza/kaza yapan 1 numaralı araç yol kenarında durmuştur. İkincil kazaları önlemek ve olay yeri güvenliğini sağlamak için aşağıdakilerden hangileri yapılmalıdır?\n\nI. Aracın dörtlü ikaz lambalarını yakmak ve kontağı kapatmak\nII. Reflektörü diğer sürücülerin en az 150 metreden görebileceği şekilde yerleştirmek\nIII. Yaralı varsa olay yerinde yangın/patlama riski olmadan derhal araçtan çıkarmak",
     secenekler: [
       "Yalnız I",
       "I ve II",
@@ -687,7 +687,7 @@ export const SENARYO_SORULARI: Soru[] = [
     ],
     dogruIndex: 1,
     aciklama:
-      "Olay yeri güvenliği için dörtlüler yakılır, kontak kapatılır ve reflektör yerleşim içinde en az 30 m, dışında en az 150 m geriye konulur. Ancak III yanlıştır: yangın, patlama gibi hayati tehlike yoksa yaralı omurga hasarı riski nedeniyle araçtan çıkarılmaz.",
+      "Olay yeri güvenliği için dörtlüler yakılır, kontak kapatılır ve reflektör diğer sürücülerin en az 150 m'den görebileceği şekilde konulur. III yanlıştır: yangın veya patlama gibi hayati tehlike yoksa yaralı, omurga hasarı riski nedeniyle araçtan çıkarılmaz.",
     zorluk: "zor",
   },
 ];

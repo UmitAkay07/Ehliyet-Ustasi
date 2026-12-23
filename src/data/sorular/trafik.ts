@@ -16,7 +16,7 @@ export const TRAFIK_SORULARI: Soru[] = [
     dersId: "trafik",
     konuId: "isikli-isaretler",
     metin: "Kırmızı ışıkla birlikte yanan sarı ışık sürücüye neyi bildirir?",
-    secenekler: ["Yolun trafiğe kapanmak üzere olduğunu", "Kalkışa (harekete) hazırlanılması gerektiğini", "Yavaşlayıp durulması gerektiğini", "Sadece sağa dönüş yapılabileceğini"],
+    secenekler: ["Yolun trafiğe kapanmak üzere olduğunu", "Harekete hazırlanılması gerektiğini", "Yavaşlayıp durulması gerektiğini", "Yalnızca sağa dönüş yapılabileceğini"],
     dogruIndex: 1,
     aciklama: "Kırmızı ışıkla birlikte yanan sarı ışık, yeşil ışığın yanmak üzere olduğunu ve sürücünün kalkışa hazırlanması gerektiğini bildirir.",
     zorluk: "kolay"
@@ -48,7 +48,7 @@ export const TRAFIK_SORULARI: Soru[] = [
     metin: "Aşağıdaki araçlardan hangisi, görev halindeyken (sirenleri ve tepe lambaları açıkken) trafik kurallarına (kırmızı ışık, hız limiti) uymak zorunda DEĞİLDİR?",
     secenekler: ["Yolcu otobüsü", "Makam aracı", "İtfaiye aracı", "Öğrenci servisi"],
     dogruIndex: 2,
-    aciklama: "Cankurtaran (Ambulans), İtfaiye, Polis ve Sivil Savunma araçları görev halindeyken can ve mal güvenliğini tehlikeye atmamak şartıyla geçiş üstünlüğüne sahiptir.",
+    aciklama: "Cankurtaran, itfaiye, zabıta ile afet ve acil durum araçları görev hâlindeyken trafik kısıtlama ve yasaklarına bağlı değildir. Ancak duyulur ve görünür işaret vermek, can ve mal güvenliğini tehlikeye atmamak zorundadırlar.",
     zorluk: "kolay"
   },
   {
@@ -56,7 +56,7 @@ export const TRAFIK_SORULARI: Soru[] = [
     dersId: "trafik",
     konuId: "sollama",
     metin: "Aşağıdaki yerlerden hangisinde öndeki aracı geçmek (sollama yapmak) YASAK değildir?",
-    secenekler: ["Yaya ve okul geçitlerine yaklaşırken", "Görüşün yetersiz olduğu tepe üstleri ve dönemeçlerde", "İki yönlü trafiğin kullanıldığı köprü ve tünellerde", "Bölünmüş yollarda ve otoyollarda"],
+    secenekler: ["Yaya ve okul geçitlerine yaklaşırken", "Görüşün yetersiz olduğu tepe üstleri ve dönemeçlerde", "İki yönlü trafiğin kullanıldığı köprü ve tünellerde", "Yeterli görüş olan bölünmüş yollarda"],
     dogruIndex: 3,
     aciklama: "Yaya geçitleri, tepe üstleri, virajlar, köprüler ve tüneller gibi görüşün kısıtlı veya yaya riskinin yüksek olduğu yerlerde sollama yapmak yasaktır. Bölünmüş yollarda ise kurallara uygun sollama yapılabilir.",
     zorluk: "kolay"
@@ -65,8 +65,8 @@ export const TRAFIK_SORULARI: Soru[] = [
     id: "tr-007",
     dersId: "trafik",
     konuId: "yer-isaretlemeleri",
-    metin: "Yol üzerine çizilmiş olan 'Kesikli (Tırtıklı) Çizgi' sürücülere neyi bildirir?",
-    secenekler: ["Hiçbir şekilde şerit değiştirilemeyeceğini", "Karşı yönden gelen trafiğin olmadığını", "Kurallara uymak şartıyla öndeki aracın geçilebileceğini (şerit değiştirilebileceğini)", "Park etmenin yasak olduğunu"],
+    metin: "Yol üzerine çizilmiş kesikli çizgi sürücülere neyi bildirir?",
+    secenekler: ["Şerit değiştirmenin yasak olduğunu", "Karşı yönden trafik gelmeyeceğini", "Kurallara uyarak şerit değiştirilebileceğini", "Yol kenarına park edilebileceğini"],
     dogruIndex: 2,
     aciklama: "Devamlı (düz) çizgi sollama ve şerit değiştirme yasağını; kesikli çizgi ise uygun şartlarda öndeki aracın geçilebileceğini bildirir.",
     zorluk: "kolay"
@@ -85,10 +85,10 @@ export const TRAFIK_SORULARI: Soru[] = [
     id: "tr-009",
     dersId: "trafik",
     konuId: "belgeler-cezalar",
-    metin: "Otomobil sürücülerinin, alkolmetre ile yapılan denetimlerde kandaki alkol oranının yasal sınırı en fazla kaç promil olmalıdır?",
-    secenekler: ["0.00 promil (Sıfır tolerans)", "0.20 promil", "0.50 promil", "1.00 promil"],
+    metin: "Aday sürücü olmayan hususi otomobil sürücüsü için yasal alkol sınırı kaç promildir?",
+    secenekler: ["0.00 promil", "0.20 promil", "0.50 promil", "1.00 promil"],
     dogruIndex: 2,
-    aciklama: "Hususi otomobil sürücüleri için yasal alkol sınırı 0.50 promildir. Ticari araç sürücüleri için ise sınır 0.20 promildir.",
+    aciklama: "Hususi otomobil sürücülerinde sınır 0.50 promildir. Diğer bütün araçların (taksi, kamyonet, motosiklet vb.) sürücülerinde ve aday sürücülerde 0.20 promildir.",
     zorluk: "orta"
   },
   {
@@ -96,9 +96,9 @@ export const TRAFIK_SORULARI: Soru[] = [
     dersId: "trafik",
     konuId: "gecis-ustunlugu",
     metin: "Geçiş üstünlüğüne sahip araçların (Ambulans, İtfaiye, Polis) bir kavşakta aynı anda karşılaşması durumunda ilk geçiş hakkı sırası nasıl olmalıdır?",
-    secenekler: ["1. İtfaiye, 2. Ambulans, 3. Polis", "1. Ambulans, 2. İtfaiye, 3. Polis", "1. Polis, 2. İtfaiye, 3. Ambulans", "Hepsi aynı anda geçer"],
+    secenekler: ["1. İtfaiye, 2. Ambulans, 3. Polis", "1. Ambulans, 2. İtfaiye, 3. Polis", "1. Polis, 2. İtfaiye, 3. Ambulans", "Kavşağa ilk gelen önce geçer"],
     dogruIndex: 1,
-    aciklama: "Geçiş üstünlüğü sırası (CİPS kuralı): 1-Cankurtaran (Ambulans), 2-İtfaiye, 3-Polis, 4-Sivil Savunma aracı şeklindedir. Hayat kurtaran araç daima ilk sıradadır.",
+    aciklama: "Karşılaşma sırası: 1) cankurtaran, 2) itfaiye ve orman yangınıyla mücadele araçları, 3) polis, jandarma gibi zabıta araçları; ardından trafik ile afet ve acil durum görevlilerinin araçları gelir.",
     zorluk: "zor"
   },
   {
@@ -115,10 +115,10 @@ export const TRAFIK_SORULARI: Soru[] = [
     id: "tr-012",
     dersId: "trafik",
     konuId: "belgeler-cezalar",
-    metin: "Aşağıdakilerden hangisi trafik kazalarında 'asli kusur' (kesin suçlu olma) sayılan hallerden biridir?",
-    secenekler: ["Kırmızı ışıkta geçmek", "Gündüz farları açık araç kullanmak", "Hız sınırını %10 aşmak", "Araçta ilk yardım çantası bulundurmamak"],
+    metin: "Aşağıdakilerden hangisi trafik kazalarında asli kusur sayılan hâllerdendir?",
+    secenekler: ["Kırmızı ışıkta geçmek", "Gündüz farları açık araç kullanmak", "Araçta yedek lastik bulundurmamak", "Araçta ilk yardım çantası bulundurmamak"],
     dogruIndex: 0,
-    aciklama: "Kırmızı ışıkta geçmek, dur levhasında durmamak, ters yöne girmek, arkadan çarpmak gibi ihlaller kazalarda doğrudan asli (tam) kusur sayılır.",
+    aciklama: "Kırmızı ışıkta veya görevlinin dur işaretinde geçmek, arkadan çarpmak, geçme yasağı olan yerde geçmek ve kavşakta geçiş önceliğine uymamak asli kusur sayılan hâllerdendir.",
     zorluk: "kolay"
   },
   {
@@ -127,10 +127,10 @@ export const TRAFIK_SORULARI: Soru[] = [
     konuId: "trafik-isaretleri",
     metin: "Trafik görevlisinin her iki kolunu omuz hizasında yere paralel olarak iki yana açtığı duruş pozisyonu sürücülere neyi ifade eder?",
     secenekler: [
-      "Bütün yönler için trafiğin durması gerektiğini",
-      "Kolların gösterdiği istikametteki (omuz hizasındaki) trafiğin açık, görevlinin ön ve arka cephesindeki trafiğin kapalı olduğunu",
-      "Görevlinin ön ve arka cephesindeki trafiğin açık, kolların gösterdiği yönlerin kapalı olduğunu",
-      "Yalnızca sağa ve sola dönüşlerin serbest olduğunu"
+      "Bütün yönlerin trafiğe kapandığını",
+      "Kolların gösterdiği yönün açık, ön ve arkanın kapalı olduğunu",
+      "Ön ve arkanın açık, kolların gösterdiği yönün kapalı olduğunu",
+      "Yalnızca sağa ve sola dönüşlerin serbest olduğunu",
     ],
     dogruIndex: 1,
     aciklama: "Trafik görevlisinin kollarını iki yana açtığı pozisyonda, kolların gösterdiği doğrultudaki (sağ ve sol omuz hizası) yollar trafiğe AÇIK, görevlinin ön ve arka cephesine bakan yollar trafiğe KAPALIDIR.",
@@ -141,7 +141,7 @@ export const TRAFIK_SORULARI: Soru[] = [
     dersId: "trafik",
     konuId: "sollama",
     metin: "Trafikte arkasından yaklaşan bir aracın kendisini geçmek (sollamak) istediğini bildiren ışıklı veya sesli işaretini (selektör veya korna) alan bir sürücü ne yapmalıdır?",
-    secenekler: ["Hızını artırıp öndeki araca yaklaşmalıdır", "Kornaya basarak diğer sürücüyü engellemelidir", "Hızını artırmadan bulunduğu şeridi korumalı, gerekirse hafif sağa yanaşarak geçişi kolaylaştırmalıdır", "Hemen fren yapıp durmalıdır"],
+    secenekler: ["Hızını artırıp öndeki araçla arasını kapatmalıdır", "Sola yaklaşıp geçişin uygun olmadığını göstermelidir", "Hızını artırmamalı, şeridini koruyup geçişi kolaylaştırmalıdır", "Sol sinyal vererek geçişe hazır olduğunu bildirmelidir"],
     dogruIndex: 2,
     aciklama: "Sollanan araç sürücüsü hızını sabit tutmalı, bulunduğu şeridi izlemeli ve geçiş yapan araca engel olmamalıdır.",
     zorluk: "kolay"
@@ -162,10 +162,10 @@ export const TRAFIK_SORULARI: Soru[] = [
     konuId: "gecis-ustunlugu",
     metin: "Aksine bir işaret bulunmayan dönel kavşaklara yaklaşan bir sürücü nasıl davranmalıdır?",
     secenekler: [
-      "Kavşak içindeki araçlara ilk geçiş hakkını vermeli ve yavaşlamalıdır",
-      "Sağdan yaklaştığı için geçiş hakkını kendi kullanıp kavşağa girmelidir",
-      "Kavşak içindeki aracın sağ şeride geçmesini bekleyip sol şeritten girmelidir",
-      "Hızını koruyarak kavşak adasının solundan dönüş yapmalıdır"
+      "Kavşak içindeki araçlara yol vermelidir",
+      "Sağdan yaklaştığı için önce kendisi geçmelidir",
+      "Kavşağa önce ulaşan araç olduğunu görürse durmadan girmelidir",
+      "Ada etrafında dönmeden en kısa yoldan sola geçmelidir",
     ],
     dogruIndex: 0,
     aciklama: "Dönel kavşaklarda aksine bir işaret yoksa, ilk geçiş hakkı her zaman kavşak İÇİNDE dönmekte olan araçlarındır.",
@@ -176,9 +176,9 @@ export const TRAFIK_SORULARI: Soru[] = [
     dersId: "trafik",
     konuId: "duraklama-park",
     metin: "Aşağıdaki yerlerin hangisinde duraklama yapmak yasaktır?",
-    secenekler: ["Taşıt yolu kenarındaki ceplerde", "Trafik işaret levhalarına yerleşim yeri içinde 15 metre mesafe içinde", "Banketlerde", "Açık otoparklarda"],
+    secenekler: ["Taşıt yolu kenarındaki ceplerde", "Yerleşim yerinde trafik levhalarına 10 metre kala", "Yerleşim yeri dışında kavşağa 200 metre kala", "Tek yönlü yolun sağ kenarında"],
     dogruIndex: 1,
-    aciklama: "Trafik işaret levhalarına; yerleşim yeri içinde 15 metre, yerleşim yeri dışında 100 metre mesafe içinde duraklamak ve park etmek yasaktır.",
+    aciklama: "İşaret levhalarına yaklaşım yönünde yerleşim yeri içinde 15 metre, yerleşim yeri dışında 100 metre mesafe içinde duraklamak ve park etmek yasaktır. 10 metre bu yasak alanın içindedir.",
     zorluk: "zor"
   },
   {
@@ -196,7 +196,7 @@ export const TRAFIK_SORULARI: Soru[] = [
     dersId: "trafik",
     konuId: "gecis-ustunlugu",
     metin: "İki yönlü dar bir dağ yolunda (eğimli yolda) karşılaşan inen araç ile çıkan araç sürücüleri arasında geçiş hakkı kuralı nasıldır?",
-    secenekler: ["Çıkan araç inen araca yol vermelidir", "İnen araç (yokuş aşağı giden), çıkan araca (yokuş yukarı gidene) yol vermelidir", "Ağır olan araç hafif olana yol vermelidir", "Hızlı olan araç önce geçmelidir"],
+    secenekler: ["Çıkan araç, inen araca yol verir", "İnen araç, çıkan araca yol verir", "Hafif araç, ağır araca yol verir", "Dar kesime sonra ulaşan araç yol verir"],
     dogruIndex: 1,
     aciklama: "Eğimli (yokuşlu) iki yönlü dar yollarda aksi bir işaret yoksa, daima inen araç, çıkan araca yol vermek, gerekirse sağa yanaşıp durmak veya geri gitmek zorundadır.",
     zorluk: "orta"
@@ -205,18 +205,18 @@ export const TRAFIK_SORULARI: Soru[] = [
     id: "tr-020",
     dersId: "trafik",
     konuId: "cevre-guvenlik",
-    metin: "Çocuk bağlama sistemleri (Çocuk Koltuğu) kullanımıyla ilgili olarak aşağıdakilerden hangisi doğrudur?",
-    secenekler: ["Sadece uzun yollarda kullanılması mecburidir", "Boyu 150 cm'den ve kilosu 36 kg'dan az olan çocukların araçlarda özel çocuk koltuğunda seyahat etmesi zorunludur", "Arka koltukta annesinin kucağında taşınması daha güvenlidir", "Sadece 3 yaşından küçükler için zorunludur"],
+    metin: "Çocukların otomobilde taşınmasıyla ilgili aşağıdakilerden hangisi doğrudur?",
+    secenekler: ["Çocuk koltuğu yalnızca şehirler arası yolculuklarda zorunludur", "Boyu 150 cm'den kısa ve 36 kg'dan hafif çocukta çocuk koltuğu zorunludur", "Arka koltukta bir yetişkinin kucağında oturan çocuk için koltuk gerekmez", "Çocuk koltuğu zorunluluğu çocuk 3 yaşını doldurunca sona erer"],
     dogruIndex: 1,
-    aciklama: "Mevzuata göre boyu 1.50 metreden kısa ve 36 kilogramın altındaki çocukların araç içerisinde çocuk bağlama sistemleriyle (çocuk koltuğu vb.) taşınması zorunludur.",
+    aciklama: "Boyu 150 cm'den kısa ve 36 kg'dan hafif çocuklar, ağırlıklarına uygun çocuk bağlama sistemiyle taşınır. Boyu 135 cm'den uzun olanlar ön koltuk dışındaki koltuklarda emniyet kemeriyle de oturabilir.",
     zorluk: "orta"
   },
   {
     id: "tr-021",
     dersId: "trafik",
     konuId: "yaya-gecit",
-    metin: "Yaya geçitlerine yaklaşan sürücülerin yapması gereken en doğru hareket nedir?",
-    secenekler: ["Hızını artırıp geçitten hemen geçmek", "Korna çalarak yayaları uyarmak", "Hızını azaltmak ve geçitten geçen veya geçmek üzere olan yayalara ilk geçiş hakkını vermek", "Sadece trafik polisi varsa durmak"],
+    metin: "Işıksız bir yaya geçidine yaklaşan sürücü ne yapmalıdır?",
+    secenekler: ["Yaya henüz yola inmediyse aynı hızla geçmeli", "Kornayla uyarıp yayanın kaldırımda beklemesini sağlamalı", "Yavaşlayıp geçen veya geçmek üzere olan yayaya yol vermeli", "Yalnızca trafik görevlisi varsa yavaşlamalı"],
     dogruIndex: 2,
     aciklama: "Yaya geçitlerinde ilk geçiş hakkı mutlak suretle yayalarındır. Sürücüler yaklaşırken hızını azaltmalı ve yayalara yol vermelidir.",
     zorluk: "kolay"
@@ -227,13 +227,13 @@ export const TRAFIK_SORULARI: Soru[] = [
     konuId: "belgeler-cezalar",
     metin: "Ülkemizde tescil belgesi (ruhsat) ve tescil plakası olmadan karayoluna çıkarılan araçlar hakkında uygulanacak yaptırım nedir?",
     secenekler: [
-      "Sürücüye 7 gün tescil süresi tanınarak yola devam etmesine izin verilir",
-      "İdari para cezası uygulanır ve araç trafikten men edilir",
-      "Yalnızca sürücünün ehliyetine 20 ceza puanı işlenir, araç bırakılır",
-      "Araç yalnızca şehirler arası yollarda trafikten men edilir"
+      "Sürücüye 7 gün tescil süresi tanınır, yola devam eder",
+      "Para cezası uygulanır ve araç trafikten men edilir",
+      "Yalnızca sürücüye 20 ceza puanı yazılır, araç bırakılır",
+      "Araç yalnızca şehirler arası yollarda trafikten men edilir",
     ],
     dogruIndex: 1,
-    aciklama: "Plakasız ve tescilsiz olarak karayoluna çıkmak yasaktır; tespit edilmesi halinde idari para cezası uygulanır ve araç trafikten men edilir.",
+    aciklama: "Plakasız ve tescilsiz araçla karayoluna çıkmak yasaktır; idari para cezası uygulanır ve araç trafikten men edilir.",
     zorluk: "orta"
   },
   {
@@ -251,9 +251,9 @@ export const TRAFIK_SORULARI: Soru[] = [
     dersId: "trafik",
     konuId: "aydinlatma-sinyal",
     metin: "Sisli, karlı ve sağanak yağmurlu havalarda (görüşün yetersiz olduğu durumlarda) gündüz vakti bile araçlarda hangi farların kullanılması zorunludur?",
-    secenekler: ["Sadece park lambalarının", "Sadece uzun farların", "Yakını gösteren (kısa) farların ve varsa sis farlarının", "Dörtlü flaşörlerin"],
+    secenekler: ["Yalnızca park lambalarının", "Uzağı gösteren (uzun) farların", "Yakını gösteren (kısa) farların", "Dörtlü ikaz lambalarının"],
     dogruIndex: 2,
-    aciklama: "Görüş mesafesinin azaldığı sis, kar veya şiddetli yağmur gibi durumlarda, gündüz bile olsa aracın fark edilebilmesi için kısa farlar ve sis farları yakılmalıdır.",
+    aciklama: "Sis, kar veya şiddetli yağmur gibi görüşün azaldığı durumlarda gündüz bile yakını gösteren farlar yakılır; varsa sis farları da kullanılır.",
     zorluk: "orta"
   },
   {
@@ -261,9 +261,9 @@ export const TRAFIK_SORULARI: Soru[] = [
     dersId: "trafik",
     konuId: "cevre-guvenlik",
     metin: "Otoyollarda (Erişme Kontrollü Karayollarında) aşağıdakilerden hangisinin yapılması YASAKTIR?",
-    secenekler: ["Şerit değiştirmek", "Asgari (en az) 40 km/s hızın altına düşmek, duraklamak ve geri gitmek", "Sollama yapmak", "Kısa farları kullanmak"],
+    secenekler: ["Şerit değiştirmek", "Geri geri gitmek", "Öndeki aracı soldan geçmek", "130 km/s hızla gitmek"],
     dogruIndex: 1,
-    aciklama: "Otoyollarda trafiğin akışını tehlikeye atacak şekilde durmak, duraklamak, park etmek, geri gitmek, U dönüşü yapmak ve 40 km/s asgari hızın altında gitmek yasaktır.",
+    aciklama: "Otoyollarda durmak, duraklamak, park etmek, geri gitmek, geriye dönmek ve zorunluluk yokken 40 km/s asgari hızın altında gitmek yasaktır.",
     zorluk: "kolay"
   }
 ];
