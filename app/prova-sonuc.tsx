@@ -23,7 +23,7 @@ type IncelemeFiltre = "hepsi" | "hatali";
 export default function ProvaSonucScreen() {
   const { colors, fontSize, fontFamily, spacing, radius } = useTheme();
   const router = useRouter();
-  const detay = provaDetayAl();
+  const detay = useMemo(() => provaDetayAl(), []);
   const viewShotRef = React.useRef<ViewShot>(null);
   const [dialog, setDialog] = useState<{ title: string; message?: string; buttons: DialogButton[] } | null>(null);
   const [incelemeFiltre, setIncelemeFiltre] = useState<IncelemeFiltre>("hepsi");
@@ -482,6 +482,7 @@ export default function ProvaSonucScreen() {
             siraNo={item.siraNo}
             toplam={detay.sorular.length}
             sahneOtomatik={false}
+            tohum={detay.tohum ?? 0}
           />
         )}
         ItemSeparatorComponent={() => <View style={{ height: spacing.xxl }} />}

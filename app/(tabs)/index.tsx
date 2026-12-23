@@ -137,13 +137,13 @@ export default function HomeScreen() {
       {/* Countdown: plain typography, no card */}
       <Pressable onPress={() => router.push("/(tabs)/profil")} style={{ marginBottom: spacing.xxl }}>
         <Text style={{ color: colors.textMuted, fontSize: fontSize.sm, fontFamily: fontFamily.bold, marginBottom: 2 }}>
-          Sınava kalan süre
+          {kalanGun != null && kalanGun < 0 ? "Sınavının üzerinden" : "Sınava kalan süre"}
         </Text>
         {sinavTarihi && kalanGun != null ? (
           <>
             <View style={{ flexDirection: "row", alignItems: "baseline", gap: 10 }}>
               <Text style={{ color: colors.text, fontSize: 64, fontFamily: fontFamily.extrabold, letterSpacing: -1 }}>
-                {Math.max(kalanGun, 0)}
+                {Math.abs(kalanGun)}
               </Text>
               <Text style={{ color: colors.primary, fontSize: fontSize.lg, fontFamily: fontFamily.bold }}>
                 {kalanGun === 0 ? "bugün" : kalanGun < 0 ? "gün geçti" : "gün"}

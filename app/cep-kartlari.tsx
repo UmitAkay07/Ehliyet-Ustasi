@@ -228,7 +228,7 @@ export default function CepKartlariScreen() {
                     <EgitmenAvatar id={egitmen.id} boyut={40} />
                     <View style={{ flex: 1 }}>
                       <Text style={{ color: ders.renk, fontSize: 11, fontFamily: fontFamily.extrabold, letterSpacing: 0.5 }}>
-                        {ders.kisaAd.toUpperCase()} · {aktifKart.etiket}
+                        {ders.kisaAd.toLocaleUpperCase("tr-TR")} · {aktifKart.etiket}
                       </Text>
                       <Text style={{ color: colors.textFaint, fontSize: 11.5, fontFamily: fontFamily.semibold }}>
                         {egitmen.ad}

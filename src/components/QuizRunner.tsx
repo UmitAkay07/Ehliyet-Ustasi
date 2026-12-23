@@ -109,6 +109,7 @@ export function QuizRunner({ sorular, baslik, altBaslik, yenidenBaslatilabilir =
   return (
     <Screen
       kaydirmaIpucu
+      basaSarAnahtari={index}
       footer={
         <View
           style={{

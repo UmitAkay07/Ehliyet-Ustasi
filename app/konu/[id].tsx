@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import * as Speech from "expo-speech";
 import { seslendir, seslendirmeHazirla } from "@/services/seslendirme";
@@ -123,10 +123,18 @@ export default function KonuDetayScreen() {
 
   useEffect(() => {
     seslendirmeHazirla();
-    return () => {
-      Speech.stop();
-    };
   }, []);
+
+  // Ekrandan ayrılınca (geri ya da teste geçiş) okuma durur; yoksa test çözülürken cevaplar okunuyordu
+  useFocusEffect(
+    useCallback(
+      () => () => {
+        Speech.stop();
+        setSesli(false);
+      },
+      []
+    )
+  );
 
   if (!konu) {
     return (
@@ -226,7 +234,7 @@ export default function KonuDetayScreen() {
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
           <View style={{ width: 7, height: 7, borderRadius: 3.5, backgroundColor: ders.renk }} />
           <Text style={{ color: ders.renk, fontSize: fontSize.xs, fontFamily: fontFamily.extrabold, letterSpacing: 0.4 }}>
-            {ders.ad.toUpperCase()}
+            {ders.ad.toLocaleUpperCase("tr-TR")}
           </Text>
         </View>
         <Text style={{ color: colors.text, fontSize: fontSize.xxl, fontFamily: fontFamily.extrabold, lineHeight: 32 }}>

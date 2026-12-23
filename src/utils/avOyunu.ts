@@ -13,6 +13,20 @@ export const AV_BASLANGIC_CAN = 3;
 export const AV_BONUS_SERI = 5;
 export const AV_BONUS_SURE_SN = 3;
 
+/** Av'a giren levhalar: sınav önceliğine göre ilk 96 */
+export const AV_LEVHA_SAYISI = 96;
+
+/**
+ * Oyunda sorulabilecek levhalar. Resmi olmayan levha asla sorulmaz: eskiden bunların yerine genel bir
+ * levha çiziliyor ve görsel, doğru şıkla uyuşmuyordu.
+ */
+export function avLevhaHavuzu(
+  levhalar: readonly TrafikIsareti[],
+  gorseliVar: (id: string) => boolean
+): TrafikIsareti[] {
+  return levhalar.slice(0, AV_LEVHA_SAYISI).filter((l) => gorseliVar(l.id));
+}
+
 export interface AvSorusu {
   tur: "levha" | "gosterge";
   id: string;
@@ -87,7 +101,7 @@ export function avSorusuUret(
   sonGorulenler: readonly string[] = [],
   rng: () => number = Math.random
 ): AvSorusu {
-  const levhaHavuzu = levhalar.slice(0, 96); // Sınav öncelikli ilk 96 levha
+  const levhaHavuzu = levhalar;
   const secilenTur: "levha" | "gosterge" =
     mod === "levha"
       ? "levha"

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { AppState, BackHandler, Pressable, Text, View } from "react-native";
 import { SvgXml } from "react-native-svg";
 import { Ionicons } from "@expo/vector-icons";
 import { Screen, ScreenHeader, Button } from "@/components/ui";
@@ -7,12 +7,14 @@ import { IsaretGorseli } from "@/components/IsaretGorseli";
 import { avKapakSvg, gostergeSvg } from "@/animations/gostergeMotoru";
 import { GOSTERGE_LAMBALARI } from "@/data/gostergeler";
 import { TRAFIK_ISARETLERI } from "@/data/isaretler";
+import { ISARET_IMAGES } from "@/data/isaretImageMap";
 import {
   AV_BASLANGIC_CAN,
   AV_BONUS_SERI,
   AV_BONUS_SURE_SN,
   AV_SURE_SN,
   avDereceHesapla,
+  avLevhaHavuzu,
   avSorusuUret,
   komboCarpani,
   puanHesapla,
@@ -51,6 +53,11 @@ const MODLAR: { id: AvModu; baslik: string; aciklama: string; ikon: IconName }[]
   },
 ];
 
+/** Yanlış cevapta doğru şık ve anlam bu kadar görünür (süre bu sırada durur) */
+const YANLIS_GOSTERIM_MS = 2800;
+
+const AV_LEVHALARI = avLevhaHavuzu(TRAFIK_ISARETLERI, (id) => id in ISARET_IMAGES);
+
 export default function LevhaAviScreen() {
   const { colors, fontSize, fontFamily, spacing, radius } = useTheme();
   const avRekor = useAppStore((s) => s.avRekor);
@@ -77,9 +84,13 @@ export default function LevhaAviScreen() {
   const skorRef = useRef(0);
   const enIyiSeriRef = useRef(0);
   const oncekiRekorRef = useRef(0);
+  const sureDurduRef = useRef(false);
+  const canRef = useRef(AV_BASLANGIC_CAN);
+  const [duraklatildi, setDuraklatildi] = useState(false);
 
   skorRef.current = skor;
   enIyiSeriRef.current = enIyiSeri;
+  canRef.current = can;
 
   usePuanIstegiTetikle(asama === "sonuc");
 
@@ -103,6 +114,8 @@ export default function LevhaAviScreen() {
   useEffect(() => {
     if (asama !== "oyun") return;
     const id = setInterval(() => {
+      // Cevap gösterilirken ve oyun duraklatılmışken süre işlemez
+      if (sureDurduRef.current) return;
       setKalanSn((onceki) => {
         if (onceki <= 1) {
           clearInterval(id);
@@ -124,14 +137,54 @@ export default function LevhaAviScreen() {
 
   const sonrakiSoru = useCallback(
     (hedefMod: AvModu) => {
-      const yeni = avSorusuUret(hedefMod, TRAFIK_ISARETLERI, GOSTERGE_LAMBALARI, gorulenRef.current);
+      const yeni = avSorusuUret(hedefMod, AV_LEVHALARI, GOSTERGE_LAMBALARI, gorulenRef.current);
       gorulenRef.current = [...gorulenRef.current.slice(-18), yeni.id];
       setSoru(yeni);
       setSecilenIdx(null);
       setBildirim(null);
+      sureDurduRef.current = false;
     },
     []
   );
+
+  // Uygulama arka plana geçince oyun durur; dönünce yeni soruyla sürer (arada bakıp düşünmek avantaj olmasın)
+  useEffect(() => {
+    if (asama !== "oyun") return;
+    const abonelik = AppState.addEventListener("change", (durum) => {
+      if (durum === "active" || bittiRef.current) return;
+      if (gecisTimerRef.current) clearTimeout(gecisTimerRef.current);
+      gecisTimerRef.current = null;
+      sureDurduRef.current = true;
+      setDuraklatildi(true);
+    });
+    return () => abonelik.remove();
+  }, [asama]);
+
+  const devamEt = () => {
+    setDuraklatildi(false);
+    if (canRef.current <= 0) oyunuBitir();
+    else sonrakiSoru(mod);
+  };
+
+  /** Çıkış: cevap verildiyse skor kaydedilip sonuç gösterilir, verilmediyse mod seçimine dönülür */
+  const oyundanCik = useCallback(() => {
+    if (dogruSayisi + yanlislar.length > 0) {
+      oyunuBitir();
+      return;
+    }
+    bittiRef.current = true;
+    if (gecisTimerRef.current) clearTimeout(gecisTimerRef.current);
+    setAsama("giris");
+  }, [dogruSayisi, yanlislar.length, oyunuBitir]);
+
+  useEffect(() => {
+    if (asama !== "oyun") return;
+    const abonelik = BackHandler.addEventListener("hardwareBackPress", () => {
+      oyundanCik();
+      return true;
+    });
+    return () => abonelik.remove();
+  }, [asama, oyundanCik]);
 
   const oyunuBaslat = (seciliMod: AvModu = mod) => {
     if (gecisTimerRef.current) clearTimeout(gecisTimerRef.current);
@@ -147,6 +200,7 @@ export default function LevhaAviScreen() {
     setDogruSayisi(0);
     setYanlislar([]);
     setYeniRekor(false);
+    setDuraklatildi(false);
     sonrakiSoru(seciliMod);
     setAsama("oyun");
   };
@@ -154,6 +208,7 @@ export default function LevhaAviScreen() {
   const secenekSec = (idx: number) => {
     if (!soru || secilenIdx !== null || bittiRef.current) return;
     setSecilenIdx(idx);
+    sureDurduRef.current = true;
 
     const dogru = idx === soru.dogruIndex;
     if (dogru) {
@@ -189,7 +244,7 @@ export default function LevhaAviScreen() {
         if (bittiRef.current) return;
         if (kalanCan <= 0) oyunuBitir();
         else sonrakiSoru(mod);
-      }, 1350);
+      }, YANLIS_GOSTERIM_MS);
     }
   };
 
@@ -424,7 +479,7 @@ export default function LevhaAviScreen() {
                   {y.soru.tur === "gosterge" && y.soru.gostergeRenk ? (
                     <SvgXml xml={gostergeSvg(y.soru.id, y.soru.gostergeRenk, 48)} width={48} height={48} />
                   ) : (
-                    <IsaretGorseli isaretId={y.soru.id} kategori={y.soru.kategori} boyut={44} />
+                    <IsaretGorseli isaretId={y.soru.id} boyut={44} etiket={y.soru.hedefAd} />
                   )}
                 </View>
                 <View style={{ flex: 1, gap: 2 }}>
@@ -471,16 +526,25 @@ export default function LevhaAviScreen() {
   const carpan = komboCarpani(seri);
   const sureYuzde = Math.max(0, Math.min(100, (kalanSn / AV_SURE_SN) * 100));
 
+  if (duraklatildi) {
+    return (
+      <Screen>
+        <ScreenHeader title="Oyun Duraklatıldı" subtitle={`${kalanSn} sn · ${skor} puan · ${can} can`} />
+        <Text style={{ color: colors.textMuted, fontSize: fontSize.md, lineHeight: 22 }}>
+          Süren durdu. Devam ettiğinde yeni bir soruyla sürer.
+        </Text>
+        <Button label="Devam Et" icon="play" size="lg" onPress={devamEt} />
+        <Button label="Oyunu Bitir" variant="secondary" onPress={oyundanCik} />
+      </Screen>
+    );
+  }
+
   return (
     <Screen contentStyle={{ gap: spacing.md }}>
       {/* Üst HUD: Çıkış · Canlar · Süre · Skor */}
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing.sm }}>
         <Pressable
-          onPress={() => {
-            bittiRef.current = true;
-            if (gecisTimerRef.current) clearTimeout(gecisTimerRef.current);
-            setAsama("giris");
-          }}
+          onPress={oyundanCik}
           hitSlop={10}
           accessibilityRole="button"
           accessibilityLabel="Oyundan çık"
@@ -638,7 +702,7 @@ export default function LevhaAviScreen() {
             {soru.tur === "gosterge" && soru.gostergeRenk ? (
               <SvgXml xml={gostergeSvg(soru.id, soru.gostergeRenk, 108)} width={108} height={108} />
             ) : (
-              <IsaretGorseli isaretId={soru.id} kategori={soru.kategori} boyut={102} />
+              <IsaretGorseli isaretId={soru.id} boyut={102} />
             )}
           </View>
 

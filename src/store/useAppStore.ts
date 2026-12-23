@@ -2,6 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import * as Notifications from "expo-notifications";
+import { yarimProvaSil } from "@/services/yarimProva";
 import type { DersId, Soru } from "@/types";
 import { kalanGunHesapla, tekrarGuncelle } from "@/utils/tekrar";
 import type { TekrarKaydi } from "@/utils/tekrar";
@@ -60,6 +61,8 @@ interface AppState {
   gunlukAktivite: Record<string, number>; // YYYY-MM-DD -> çözülen soru sayısı
   /** Günün sorusu cevaplandı mı: YYYY-MM-DD -> soruId */
   gununSorusuCevap: Record<string, string>;
+  /** Günün sorusunda seçilen şık: YYYY-MM-DD -> özgün şık indeksi (eski kayıtlarda yok) */
+  gununSorusuSecim: Record<string, number>;
   /** Favori sorular: soruId -> eklenme zamanı */
   favoriler: Record<string, number>;
   /** Ehliyet yol haritasında tamamlanan adımlar: adım kimliği -> tamamlanma zamanı */
@@ -81,12 +84,14 @@ interface AppState {
   puanIstegiGosterildiIsaretle: () => void;
   puanVerildiIsaretle: () => void;
   setSinavTarihi: (tarih: string | null) => void;
-  gununSorusuIsaretle: (gun: string, soruId: string) => void;
+  gununSorusuIsaretle: (gun: string, soruId: string, secilenIndex: number) => void;
   favoriDegistir: (soruId: string) => void;
   yolAdimiDegistir: (adimId: string) => void;
   onboardingiTamamla: () => void;
   konuOkundu: (konuId: string) => void;
   soruCevapla: (soru: Soru, secilenIndex: number) => boolean;
+  /** Birden çok cevabı tek kayıtta işler (prova bitişi) */
+  cevaplariIsle: (cevaplar: { soru: Soru; secilenIndex: number }[]) => void;
   hataSil: (soruId: string) => void;
   provaKaydet: (sonuc: Omit<ProvaSonucu, "id" | "tarih">) => void;
   setSonProvaDetayi: (detay: unknown | null) => void;
@@ -126,6 +131,7 @@ const KAYIT_SEMASI: Record<string, AlanTuru> = {
   provaGecmisi: "dizi",
   gunlukAktivite: "nesne",
   gununSorusuCevap: "nesne",
+  gununSorusuSecim: "nesne",
   favoriler: "nesne",
   yolHaritasi: "nesne",
   puanIstegiGosterildi: "mantiksal",
@@ -177,6 +183,55 @@ export function depoKurtarildiginda(dinleyici: () => void): () => void {
   };
 }
 
+type IlerlemeAlanlari = Pick<AppState, "settings" | "cozulenSorular" | "hatalar" | "tekrar" | "gunlukAktivite">;
+
+/** Bir cevabın ilerlemeye etkisi: çözülenler, hata defteri, tekrar takvimi, günlük aktivite */
+function cevabiIsle(state: IlerlemeAlanlari, soru: Soru, secilenIndex: number): IlerlemeAlanlari {
+  const dogru = secilenIndex === soru.dogruIndex;
+  const gun = bugunAnahtar();
+  const simdi = Date.now();
+
+  const hatalar = { ...state.hatalar };
+  if (dogru) {
+    delete hatalar[soru.id];
+  } else {
+    hatalar[soru.id] = {
+      soruId: soru.id,
+      dersId: soru.dersId,
+      konuId: soru.konuId,
+      eklenme: hatalar[soru.id]?.eklenme ?? simdi,
+    };
+  }
+
+  // Tekrar takvimi yardımcı bir özelliktir: bir hata olsa bile cevap, hata defteri ve
+  // günlük aktivite kaydedilmeye devam etmeli.
+  let tekrar = state.tekrar;
+  try {
+    tekrar = tekrarGuncelle(
+      state.tekrar,
+      soru.id,
+      dogru,
+      simdi,
+      kalanGunHesapla(state.settings.sinavTarihi, simdi),
+      // eski sürümden kalan, tekrar kaydı olmayan hata girdisi kaybolmasın
+      state.hatalar[soru.id]?.eklenme
+    );
+  } catch (hata) {
+    console.warn("Tekrar takvimi güncellenemedi", hata);
+  }
+
+  return {
+    settings: state.settings,
+    cozulenSorular: {
+      ...state.cozulenSorular,
+      [soru.id]: { dogru, tarih: simdi, deneme: (state.cozulenSorular[soru.id]?.deneme ?? 0) + 1 },
+    },
+    hatalar,
+    tekrar,
+    gunlukAktivite: { ...state.gunlukAktivite, [gun]: (state.gunlukAktivite[gun] ?? 0) + 1 },
+  };
+}
+
 export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
@@ -188,6 +243,7 @@ export const useAppStore = create<AppState>()(
       provaGecmisi: [],
       gunlukAktivite: {},
       gununSorusuCevap: {},
+      gununSorusuSecim: {},
       favoriler: {},
       yolHaritasi: {},
       puanIstegiGosterildi: false,
@@ -215,9 +271,10 @@ export const useAppStore = create<AppState>()(
       setSinavTarihi: (tarih) =>
         set((s) => ({ settings: { ...s.settings, sinavTarihi: tarih } })),
 
-      gununSorusuIsaretle: (gun, soruId) =>
+      gununSorusuIsaretle: (gun, soruId, secilenIndex) =>
         set((s) => ({
           gununSorusuCevap: { ...s.gununSorusuCevap, [gun]: soruId },
+          gununSorusuSecim: { ...s.gununSorusuSecim, [gun]: secilenIndex },
         })),
 
       favoriDegistir: (soruId) =>
@@ -245,58 +302,19 @@ export const useAppStore = create<AppState>()(
         })),
 
       soruCevapla: (soru, secilenIndex) => {
-        const dogru = secilenIndex === soru.dogruIndex;
-        const state = get();
-        const oncekiCozum = state.cozulenSorular[soru.id];
-        const gun = bugunAnahtar();
+        set(cevabiIsle(get(), soru, secilenIndex));
+        return secilenIndex === soru.dogruIndex;
+      },
 
-        const yeniHatalar = { ...state.hatalar };
-        if (dogru) {
-          delete yeniHatalar[soru.id];
-        } else {
-          yeniHatalar[soru.id] = {
-            soruId: soru.id,
-            dersId: soru.dersId,
-            konuId: soru.konuId,
-            eklenme: yeniHatalar[soru.id]?.eklenme ?? Date.now(),
-          };
-        }
-
-        const simdi = Date.now();
-        // Tekrar takvimi yardımcı bir özelliktir: bir hata olsa bile cevap, hata defteri ve
-        // günlük aktivite kaydedilmeye devam etmeli.
-        let yeniTekrar = state.tekrar;
-        try {
-          yeniTekrar = tekrarGuncelle(
-            state.tekrar,
-            soru.id,
-            dogru,
-            simdi,
-            kalanGunHesapla(state.settings.sinavTarihi, simdi),
-            // eski sürümden kalan, tekrar kaydı olmayan hata girdisi kaybolmasın
-            state.hatalar[soru.id]?.eklenme
-          );
-        } catch (hata) {
-          console.warn("Tekrar takvimi güncellenemedi", hata);
-        }
-
+      cevaplariIsle: (cevaplar) => {
+        // Tek yazım: her cevap için ayrı yazınca prova bitişinde kayıt 50 kez baştan yazılıyordu
+        const son = cevaplar.reduce<IlerlemeAlanlari>((d, c) => cevabiIsle(d, c.soru, c.secilenIndex), get());
         set({
-          cozulenSorular: {
-            ...state.cozulenSorular,
-            [soru.id]: {
-              dogru,
-              tarih: simdi,
-              deneme: (oncekiCozum?.deneme ?? 0) + 1,
-            },
-          },
-          hatalar: yeniHatalar,
-          tekrar: yeniTekrar,
-          gunlukAktivite: {
-            ...state.gunlukAktivite,
-            [gun]: (state.gunlukAktivite[gun] ?? 0) + 1,
-          },
+          cozulenSorular: son.cozulenSorular,
+          hatalar: son.hatalar,
+          tekrar: son.tekrar,
+          gunlukAktivite: son.gunlukAktivite,
         });
-        return dogru;
       },
 
       hataSil: (soruId) =>
@@ -343,6 +361,7 @@ export const useAppStore = create<AppState>()(
 
       herseyiSifirla: () => {
         Notifications.cancelAllScheduledNotificationsAsync().catch(() => {});
+        yarimProvaSil();
         set((s) => ({
           okunanKonular: {},
           cozulenSorular: {},
@@ -351,6 +370,7 @@ export const useAppStore = create<AppState>()(
           provaGecmisi: [],
           gunlukAktivite: {},
           gununSorusuCevap: {},
+          gununSorusuSecim: {},
           favoriler: {},
           yolHaritasi: {},
           sonProvaDetayi: null,
@@ -375,6 +395,7 @@ export const useAppStore = create<AppState>()(
         provaGecmisi: s.provaGecmisi,
         gunlukAktivite: s.gunlukAktivite,
         gununSorusuCevap: s.gununSorusuCevap,
+        gununSorusuSecim: s.gununSorusuSecim,
         favoriler: s.favoriler,
         yolHaritasi: s.yolHaritasi,
         puanIstegiGosterildi: s.puanIstegiGosterildi,

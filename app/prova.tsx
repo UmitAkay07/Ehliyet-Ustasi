@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
-import { useRouter } from "expo-router";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { BackHandler, Pressable, ScrollView, Text, View } from "react-native";
+import { Stack, useFocusEffect, useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Screen, ScreenHeader, Button, ProgressBar, ConfirmDialog, useKaydirIpucu } from "@/components/ui";
@@ -9,8 +9,12 @@ import { SoruBileseni } from "@/components/SoruBileseni";
 import { ProvaOzeti } from "@/components/ProvaOzeti";
 import { useTheme, ICERIK_MAX_GENISLIK } from "@/theme";
 import { useAppStore } from "@/store/useAppStore";
-import { provaSorulariUret } from "@/data/sorular";
+import { provaSorulariUret, soruBul } from "@/data/sorular";
 import { provaDetayKaydet } from "@/utils/provaSonuc";
+import { yeniTohum } from "@/utils/sikSirasi";
+import { yarimProvaKaydet, yarimProvaOku, yarimProvaSil } from "@/services/yarimProva";
+import type { YarimProva } from "@/utils/yarimProvaKurali";
+import type { Soru } from "@/types";
 
 const SINAV_SANIYE = 45 * 60;
 
@@ -25,12 +29,14 @@ export default function ProvaScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const kaydirIpucu = useKaydirIpucu();
-  const soruCevapla = useAppStore((s) => s.soruCevapla);
+  const cevaplariIsle = useAppStore((s) => s.cevaplariIsle);
   const provaKaydet = useAppStore((s) => s.provaKaydet);
 
   const [basladi, setBasladi] = useState(false);
   const [dialog, setDialog] = useState<{ title: string; message?: string; buttons: DialogButton[] } | null>(null);
-  const sorular = useMemo(() => provaSorulariUret(), []);
+  const [sorular, setSorular] = useState<Soru[]>(() => provaSorulariUret());
+  const [tohum, setTohum] = useState(() => yeniTohum());
+  const [yarim, setYarim] = useState<YarimProva | null>(null);
   const [cevaplar, setCevaplar] = useState<(number | null)[]>(() =>
     new Array(sorular.length).fill(null)
   );
@@ -50,6 +56,58 @@ export default function ProvaScreen() {
    */
   const bitisZamani = useRef<number | null>(null);
 
+  // Önceki açılıştan süresi dolmamış yarım prova kaldıysa devam seçeneği sunulur
+  useEffect(() => {
+    let iptal = false;
+    yarimProvaOku().then((kayit) => {
+      if (!iptal && kayit && kayit.soruIdler.every((id) => soruBul(id))) setYarim(kayit);
+    });
+    return () => {
+      iptal = true;
+    };
+  }, []);
+
+  const yarimdanDevam = (kayit: YarimProva) => {
+    setSorular(kayit.soruIdler.map((id) => soruBul(id)!));
+    setCevaplar(kayit.cevaplar);
+    setIsaretli(kayit.isaretli);
+    setIndex(kayit.index);
+    setTohum(kayit.tohum);
+    bitisZamani.current = kayit.bitis;
+    setKalan(Math.max(0, Math.ceil((kayit.bitis - Date.now()) / 1000)));
+    setBasladi(true);
+  };
+
+  // Her değişiklikte sınavın durumu saklanır: telefon gelse ya da sistem uygulamayı kapatsa da sürdürülebilir
+  useEffect(() => {
+    if (!basladi || bitirildi.current || bitisZamani.current === null) return;
+    yarimProvaKaydet({ soruIdler: sorular.map((s) => s.id), cevaplar, isaretli, index, bitis: bitisZamani.current, tohum });
+  }, [basladi, sorular, cevaplar, isaretli, index, tohum]);
+
+  const cikisSor = useCallback(() => {
+    setDialog({
+      title: "Sınavdan Çık",
+      message:
+        "Süre işlemeye devam eder. Süre dolmadan geri dönersen kaldığın yerden devam edebilirsin. Çıkmak istiyor musun?",
+      buttons: [
+        { text: "Sınavda kal", style: "cancel" },
+        { text: "Çık", style: "destructive", onPress: () => router.back() },
+      ],
+    });
+  }, [router]);
+
+  // Android geri tuşu da X düğmesi gibi sorar; eskiden 45. soruda bile sınavı sormadan siliyordu
+  useFocusEffect(
+    useCallback(() => {
+      if (!basladi) return;
+      const abonelik = BackHandler.addEventListener("hardwareBackPress", () => {
+        cikisSor();
+        return true;
+      });
+      return () => abonelik.remove();
+    }, [basladi, cikisSor])
+  );
+
   useEffect(() => {
     if (!basladi) return;
     if (bitisZamani.current === null) bitisZamani.current = Date.now() + SINAV_SANIYE * 1000;
@@ -68,6 +126,11 @@ export default function ProvaScreen() {
 
   const cevaplananSayisi = cevaplar.filter((c) => c !== null).length;
 
+  // Yeni soruya geçince sayfa başa döner
+  useEffect(() => {
+    kaydirIpucu.ref.current?.scrollTo({ y: 0, animated: false });
+  }, [index]);
+
   const secim = (i: number) => {
     setCevaplar((prev) => {
       const kopya = [...prev];
@@ -84,16 +147,20 @@ export default function ProvaScreen() {
     let dogru = 0;
     let yanlis = 0;
     let bos = 0;
+    const islenecek: { soru: Soru; secilenIndex: number }[] = [];
     sorular.forEach((soru, i) => {
       const cevap = anlikCevaplar[i];
       if (cevap === null || cevap === undefined) {
         bos += 1;
       } else {
-        const d = soruCevapla(soru, cevap);
-        if (d) dogru += 1;
+        islenecek.push({ soru, secilenIndex: cevap });
+        if (cevap === soru.dogruIndex) dogru += 1;
         else yanlis += 1;
       }
     });
+
+    cevaplariIsle(islenecek);
+    yarimProvaSil();
 
     const puan = dogru * 2;
     const gecti = puan >= 70;
@@ -105,7 +172,7 @@ export default function ProvaScreen() {
     const sureSaniye = otomatik ? SINAV_SANIYE : Math.min(SINAV_SANIYE, Math.round(gecenSn));
 
     provaKaydet({ dogru, yanlis, bos, puan, gecti, sureSaniye });
-    provaDetayKaydet({ sorular, cevaplar: anlikCevaplar, dogru, yanlis, bos, puan, gecti, sureSaniye });
+    provaDetayKaydet({ sorular, cevaplar: anlikCevaplar, dogru, yanlis, bos, puan, gecti, sureSaniye, tohum });
     router.replace("/prova-sonuc");
   };
 
@@ -150,7 +217,24 @@ export default function ProvaScreen() {
           ))}
         </View>
         <View style={{ gap: spacing.sm }}>
-          <Button label="Provaya Başla" onPress={() => setBasladi(true)} />
+          {yarim ? (
+            <Button
+              label={`Yarım kalan provaya devam et (${yarim.cevaplar.filter((c) => c !== null).length}/${yarim.cevaplar.length})`}
+              icon="play"
+              onPress={() => {
+                if (yarim.bitis > Date.now()) yarimdanDevam(yarim);
+                else setYarim(null);
+              }}
+            />
+          ) : null}
+          <Button
+            label={yarim ? "Yeni provaya başla" : "Provaya Başla"}
+            variant={yarim ? "secondary" : "primary"}
+            onPress={() => {
+              bitisZamani.current = Date.now() + SINAV_SANIYE * 1000;
+              setBasladi(true);
+            }}
+          />
           <Button label="Vazgeç" variant="ghost" onPress={() => router.back()} />
         </View>
       </Screen>
@@ -162,21 +246,16 @@ export default function ProvaScreen() {
 
   return (
     <SafeAreaView edges={["top"]} style={{ flex: 1, width: "100%", maxWidth: ICERIK_MAX_GENISLIK, alignSelf: "center", backgroundColor: colors.background }}>
+      {/* iOS kenar kaydırması sınavı sormadan kapatmasın */}
+      <Stack.Screen options={{ gestureEnabled: false }} />
       {/* Üst bar: süre + ilerleme */}
       <View style={{ paddingHorizontal: spacing.lg, paddingTop: spacing.sm, gap: spacing.sm }}>
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.sm }}>
             <Pressable
-              onPress={() => {
-                setDialog({
-                  title: "Sınavdan Çık",
-                  message: "Sınavı yarıda bırakmak istediğinize emin misiniz? İlerlemeniz kaydedilmeyecek.",
-                  buttons: [
-                    { text: "İptal", style: "cancel" },
-                    { text: "Çık", style: "destructive", onPress: () => router.back() },
-                  ],
-                });
-              }}
+              onPress={cikisSor}
+              accessibilityRole="button"
+              accessibilityLabel="Sınavdan çık"
               hitSlop={8}
               style={{ width: 24, height: 24, alignItems: "center", justifyContent: "center" }}
             >
@@ -279,6 +358,7 @@ export default function ProvaScreen() {
             onSecim={secim}
             siraNo={index + 1}
             toplam={sorular.length}
+            tohum={tohum}
           />
         </ScrollView>
         {kaydirIpucu.ipucu}

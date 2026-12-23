@@ -8,18 +8,10 @@ import Svg, {
   Text as SvgText,
   Path,
   Ellipse,
-  SvgXml,
 } from "react-native-svg";
-import type { IsaretKategori } from "@/types";
-import { TRAFIK_ISARETLERI } from "@/data/isaretler";
 import { ISARET_IMAGES } from "@/data/isaretImageMap";
-import { ISARET_SVG } from "@/data/isaretSvgMap";
 
 const VB = "0 0 48 48";
-
-
-
-
 
 function TehlikeUcgen({ children }: { children: React.ReactNode }) {
   return (
@@ -564,57 +556,33 @@ function IsaretCizim({ id }: { id: string }): React.ReactElement | null {
   }
 }
 
-function KategoriVarsayilan({ kategori }: { kategori: IsaretKategori }) {
-  switch (kategori) {
-    case "tehlike":
-      return (
-        <TehlikeUcgen>
-          <Line x1={24} y1={16} x2={24} y2={30} stroke="#111827" strokeWidth={3} strokeLinecap="round" />
-          <Circle cx={24} cy={35} r={2.2} fill="#111827" />
-        </TehlikeUcgen>
-      );
-    case "yasak":
-      return (
-        <YasakDaire>
-          <Line x1={11} y1={11} x2={37} y2={37} stroke="#DC2626" strokeWidth={4.5} strokeLinecap="round" />
-        </YasakDaire>
-      );
-    case "mecburiyet":
-      return (
-        <MecburiDaire>
-          <Polygon points="24,10 32,24 26,24 26,36 22,36 22,24 16,24" fill="#FFFFFF" />
-        </MecburiDaire>
-      );
-    case "bilgi":
-      return (
-        <BilgiKare>
-          <SvgText x={24} y={30} fill="#FFFFFF" fontSize={18} fontWeight="bold" textAnchor="middle">
-            i
-          </SvgText>
-        </BilgiKare>
-      );
-    case "durakPark":
-      return (
-        <>
-          <Circle cx={24} cy={24} r={20} fill="#1D4ED8" stroke="#DC2626" strokeWidth={3.5} />
-          <Line x1={12} y1={12} x2={36} y2={36} stroke="#DC2626" strokeWidth={4} strokeLinecap="round" />
-        </>
-      );
-    case "isikDurum":
-      return <IsikGovde aktif="hepsi" />;
-    default:
-      return <Circle cx={24} cy={24} r={20} fill="#94A3B8" />;
-  }
+/**
+ * Görseli olmayan levhanın yeri. Gerçek bir levhaya benzememeli: eskiden türüne göre genel bir levha
+ * çiziliyordu ve "Park yeri" sorusunda "Park etmek yasaktır" levhası görünüyordu.
+ */
+function GorselYok() {
+  return (
+    <>
+      <Rect x={5} y={5} width={38} height={38} rx={6} fill="none" stroke="#94A3B8" strokeWidth={2} strokeDasharray="4 3" />
+      <SvgText x={24} y={22} fill="#94A3B8" fontSize={7} fontWeight="bold" textAnchor="middle">
+        Görsel
+      </SvgText>
+      <SvgText x={24} y={32} fill="#94A3B8" fontSize={7} fontWeight="bold" textAnchor="middle">
+        yok
+      </SvgText>
+    </>
+  );
 }
 
 export function IsaretGorseli({
-  kategori,
   isaretId,
   boyut = 48,
+  etiket = "Trafik işareti görseli",
 }: {
-  kategori?: IsaretKategori;
   isaretId?: string;
   boyut?: number;
+  /** Ekran okuyucu metni; soruda cevabı söylememek için varsayılan geneldir, katalogda levhanın adı verilir */
+  etiket?: string;
 }) {
   const resmi = isaretId ? ISARET_IMAGES[isaretId] : undefined;
   if (resmi) {
@@ -622,23 +590,16 @@ export function IsaretGorseli({
       <Image
         source={resmi}
         style={{ width: boyut, height: boyut, resizeMode: "contain" }}
-        accessibilityLabel={isaretId}
+        accessibilityLabel={etiket}
       />
     );
   }
 
-  const resmiSvg = isaretId ? ISARET_SVG[isaretId] : undefined;
-  if (resmiSvg) {
-    return <SvgXml xml={resmiSvg} width={boyut} height={boyut} />;
-  }
-
   const cizim = isaretId ? IsaretCizim({ id: isaretId }) : null;
-  const kayit = isaretId ? TRAFIK_ISARETLERI.find((i) => i.id === isaretId) : undefined;
-  const yedekKategori = kayit?.kategori ?? kategori ?? "bilgi";
 
   return (
-    <Svg width={boyut} height={boyut} viewBox={VB}>
-      {cizim ?? <KategoriVarsayilan kategori={yedekKategori} />}
+    <Svg width={boyut} height={boyut} viewBox={VB} accessibilityLabel={etiket}>
+      {cizim ?? <GorselYok />}
     </Svg>
   );
 }

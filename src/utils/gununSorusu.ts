@@ -2,16 +2,11 @@ import { SORULAR } from "@/data/sorular";
 import type { Soru } from "@/types";
 import { bugunAnahtar } from "@/store/useAppStore";
 import { kalanGunHesapla } from "@/utils/tekrar";
+import { gunIndeksi } from "@/utils/gunSecimi";
 
 /** Gün bazlı deterministik soru seçimi (aynı gün aynı soru) */
 export function gununSorusunuAl(tarih = new Date()): Soru {
-  const anahtar = bugunAnahtar(tarih);
-  let hash = 0;
-  for (let i = 0; i < anahtar.length; i++) {
-    hash = (hash * 31 + anahtar.charCodeAt(i)) >>> 0;
-  }
-  const index = SORULAR.length ? hash % SORULAR.length : 0;
-  return SORULAR[index];
+  return SORULAR[gunIndeksi(bugunAnahtar(tarih), SORULAR.length)];
 }
 
 /** YYYY-MM-DD veya null → kalan gün sayısı (hesap utils/tekrar.ts ile ortaktır) */

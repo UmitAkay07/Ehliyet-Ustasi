@@ -5,7 +5,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Calendar, LocaleConfig } from "react-native-calendars";
 import { useTheme, ICERIK_MAX_GENISLIK } from "@/theme";
-import { useAppStore, seriHesapla } from "@/store/useAppStore";
+import { useAppStore, bugunAnahtar, seriHesapla } from "@/store/useAppStore";
 import { useOyun } from "@/store/useOyun";
 import { YOL_HARITASI_ONAYLI, yolIlerlemesi } from "@/data/yolHaritasi";
 import { genelIlerleme } from "@/utils/progress";
@@ -204,6 +204,11 @@ export default function ProfilScreen() {
         },
       ],
     });
+  };
+
+  const tarihiKaldir = () => {
+    setSinavTarihi(null);
+    setTarihSeciciAcik(false);
   };
 
   const toggleTema = () => {
@@ -417,8 +422,8 @@ export default function ProfilScreen() {
                 Sınav Tarihini Seç
               </Text>
               <Calendar
-                current={settings.sinavTarihi ? settings.sinavTarihi.split("T")[0] : new Date().toISOString().split("T")[0]}
-                minDate={new Date().toISOString().split("T")[0]}
+                current={settings.sinavTarihi ? settings.sinavTarihi.split("T")[0] : bugunAnahtar()}
+                minDate={bugunAnahtar()}
                 onDayPress={setTarih}
                 theme={{
                   calendarBackground: colors.surfaceElevated,
@@ -448,6 +453,22 @@ export default function ProfilScreen() {
                   }
                } as any}
               />
+              {settings.sinavTarihi ? (
+                <Pressable
+                  onPress={tarihiKaldir}
+                  accessibilityRole="button"
+                  style={({ pressed }) => ({
+                    paddingVertical: spacing.md,
+                    alignItems: "center",
+                    marginTop: spacing.sm,
+                    opacity: pressed ? 0.6 : 1,
+                  })}
+                >
+                  <Text style={{ color: colors.danger, fontSize: fontSize.sm, fontFamily: fontFamily.bold }}>
+                    Sınav tarihini kaldır
+                  </Text>
+                </Pressable>
+              ) : null}
               <Pressable
                 onPress={() => setTarihSeciciAcik(false)}
                 style={({ pressed }) => ({

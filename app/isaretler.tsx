@@ -6,6 +6,7 @@ import { IsaretGorseli } from "@/components/IsaretGorseli";
 import { useTheme } from "@/theme";
 import { ISARET_KATEGORILERI, TRAFIK_ISARETLERI } from "@/data/isaretler";
 import { ISARET_IMAGE_ATTRIBUTION } from "@/data/isaretImageMap";
+import { normalize } from "@/utils/arama";
 import type { IsaretKategori, TrafikIsareti } from "@/types";
 
 export default function IsaretlerScreen() {
@@ -15,13 +16,13 @@ export default function IsaretlerScreen() {
   const [arama, setArama] = useState("");
 
   const liste = useMemo(() => {
-    const q = arama.trim().toLowerCase();
+    const q = normalize(arama);
     return TRAFIK_ISARETLERI.filter((i) => {
       if (aktif !== "hepsi" && i.kategori !== aktif) return false;
       if (!q) return true;
       return (
-        i.ad.toLowerCase().includes(q) ||
-        i.anlam.toLowerCase().includes(q) ||
+        normalize(i.ad).includes(q) ||
+        normalize(i.anlam).includes(q) ||
         i.id.toLowerCase().includes(q)
       );
     });
@@ -67,7 +68,7 @@ export default function IsaretlerScreen() {
           justifyContent: "center",
         }}
       >
-        <IsaretGorseli isaretId={isaret.id} kategori={isaret.kategori} boyut={40} />
+        <IsaretGorseli isaretId={isaret.id} boyut={40} etiket={isaret.ad} />
       </View>
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: colors.text, fontSize: fontSize.md, fontFamily: fontFamily.bold }}>

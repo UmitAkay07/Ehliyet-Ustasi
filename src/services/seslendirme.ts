@@ -1,4 +1,5 @@
 import * as Speech from "expo-speech";
+import { metniBol } from "@/utils/metinBol";
 
 let hazirlik: Promise<void> | null = null;
 
@@ -24,5 +25,15 @@ export function seslendirmeHazirla(): Promise<void> {
  * bir ses cihazda yüklü olmayabiliyor ve o zaman motor hiç konuşmuyordu (emülatörde görüldü).
  */
 export function seslendir(metin: string, secenekler: Speech.SpeechOptions = {}): void {
-  Speech.speak(metin, { language: "tr", ...secenekler });
+  // Android tek seferde en çok 4000 karakter okur; uzun metin sıraya parça parça verilir
+  const parcalar = metniBol(metin);
+  const { onStart, onDone, ...ortak } = secenekler;
+  parcalar.forEach((parca, i) => {
+    Speech.speak(parca, {
+      language: "tr",
+      ...ortak,
+      ...(i === 0 && onStart ? { onStart } : {}),
+      ...(i === parcalar.length - 1 && onDone ? { onDone } : {}),
+    });
+  });
 }

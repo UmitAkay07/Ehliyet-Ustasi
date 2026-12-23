@@ -186,7 +186,7 @@ export default function AraScreen() {
               <Baslik metin="Trafik İşaretleri" sayi={isaretler.length} />
               {isaretler.map(({ oge: i }, n) => (
                 <View key={i.id} style={satirStil(n === 0)}>
-                  <IsaretGorseli isaretId={i.id} kategori={i.kategori} boyut={44} />
+                  <IsaretGorseli isaretId={i.id} boyut={44} etiket={i.ad} />
                   <View style={{ flex: 1, gap: 2 }}>
                     <Text style={{ color: colors.text, fontSize: fontSize.sm, fontFamily: fontFamily.bold }}>{i.ad}</Text>
                     <Text style={{ color: colors.textMuted, fontSize: fontSize.xs, fontFamily: fontFamily.semibold, lineHeight: 17 }} numberOfLines={3}>

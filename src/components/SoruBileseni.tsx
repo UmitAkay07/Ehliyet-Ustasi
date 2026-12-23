@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useRef } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@/theme";
@@ -9,6 +9,7 @@ import { SenaryoSahnesi } from "@/animations/SenaryoSahnesi";
 import { SENARYO_SAHNELERI } from "@/data/senaryolar";
 import type { Sahne } from "@/animations/sahne";
 import { gorunenNot } from "@/data/tuzakNotlari";
+import { sikSirasi, yeniTohum } from "@/utils/sikSirasi";
 
 
 interface SoruBileseniProps {
@@ -21,6 +22,8 @@ interface SoruBileseniProps {
   toplam?: number;
   /** Senaryo sahnesi kendiliğinden oynasın mı (uzun listelerde kapalı: dokununca oynar) */
   sahneOtomatik?: boolean;
+  /** Şık sırası tohumu; verilmezse her açılışta yenisi üretilir (prova, sonuç ekranında aynı sırayı göstermek için verir) */
+  tohum?: number;
 }
 
 const SIKLAR = ["A", "B", "C", "D", "E"];
@@ -34,6 +37,7 @@ export function SoruBileseni({
   siraNo,
   toplam,
   sahneOtomatik = true,
+  tohum,
 }: SoruBileseniProps) {
   const { colors, fontSize, fontWeight, fontFamily, spacing, radius } = useTheme();
   const gorselIsaret = soru.gorselIsaretId
@@ -46,27 +50,13 @@ export function SoruBileseni({
   const yanlisNedeni =
     tuzak && secilenIndex != null && secilenIndex !== soru.dogruIndex ? tuzak.yanlis?.[secilenIndex] : undefined;
 
-  const { shift, L, uiSecenekler, uiDogruIndex, uiSecilenIndex } = useMemo(() => {
-    // Soru ID'sinden matematiksel bir hash (kaydırma miktarı) üretiyoruz
-    let hash = 0;
-    for (let i = 0; i < soru.id.length; i++) {
-      hash = (hash << 5) - hash + soru.id.charCodeAt(i);
-      hash |= 0;
-    }
-    const L = soru.secenekler.length;
-    const s = Math.abs(hash) % L;
-
-    // Şıkları s kadar kaydır
-    const yeniSecenekler = new Array(L);
-    for (let i = 0; i < L; i++) {
-      yeniSecenekler[(i + s) % L] = soru.secenekler[i];
-    }
-    
-    const yeniDogru = (soru.dogruIndex + s) % L;
-    const yeniSecilen = secilenIndex != null ? (secilenIndex + s) % L : null;
-
-    return { shift: s, L, uiSecenekler: yeniSecenekler, uiDogruIndex: yeniDogru, uiSecilenIndex: yeniSecilen };
-  }, [soru.id, soru.secenekler, soru.dogruIndex, secilenIndex]);
+  // Şıklar her açılışta yeniden karışır; aynı ekranda soruya geri dönünce sıra değişmez
+  const kendiTohumu = useRef(tohum ?? yeniTohum()).current;
+  const kullanilanTohum = tohum ?? kendiTohumu;
+  const sira = useMemo(
+    () => sikSirasi(soru.id, soru.secenekler, kullanilanTohum),
+    [soru.id, soru.secenekler, kullanilanTohum]
+  );
 
   return (
     <View style={{ gap: spacing.lg }}>
@@ -97,7 +87,7 @@ export function SoruBileseni({
               gap: spacing.sm,
             }}
           >
-            <IsaretGorseli isaretId={gorselIsaret.id} kategori={gorselIsaret.kategori} boyut={88} />
+            <IsaretGorseli isaretId={gorselIsaret.id} boyut={88} />
             <Text style={{ color: colors.textFaint, fontSize: fontSize.xs }}>Trafik işareti</Text>
           </View>
         )}
@@ -110,9 +100,10 @@ export function SoruBileseni({
       </View>
 
       <View style={{ gap: spacing.md }}>
-        {uiSecenekler.map((secenek, i) => {
-          const secili = uiSecilenIndex === i;
-          const dogruSik = i === uiDogruIndex;
+        {sira.map((ozgunIndex, i) => {
+          const secenek = soru.secenekler[ozgunIndex];
+          const secili = secilenIndex === ozgunIndex;
+          const dogruSik = ozgunIndex === soru.dogruIndex;
 
           let arkaPlan = colors.surface;
           let kenar = colors.border;
@@ -137,12 +128,9 @@ export function SoruBileseni({
 
           return (
             <Pressable
-              key={i}
+              key={ozgunIndex}
               disabled={cevaplandi && geriBildirimGoster}
-              onPress={() => {
-                const originalIndex = (i - shift + L) % L;
-                onSecim(originalIndex);
-              }}
+              onPress={() => onSecim(ozgunIndex)}
               accessibilityRole="radio"
               accessibilityState={{ checked: secili, disabled: cevaplandi && geriBildirimGoster }}
               accessibilityLabel={`${SIKLAR[i]} şıkkı: ${secenek}`}

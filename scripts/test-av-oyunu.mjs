@@ -2,6 +2,7 @@
 // Çalıştır: node --test scripts/test-av-oyunu.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
 import { GOSTERGE_LAMBALARI } from "../src/data/gostergeler.ts";
 import { avKapakSvg, gostergeSvg } from "../src/animations/gostergeMotoru.ts";
 import { TRAFIK_ISARETLERI } from "../src/data/isaretler.ts";
@@ -9,10 +10,32 @@ import {
   AV_BONUS_SERI,
   AV_BONUS_SURE_SN,
   avDereceHesapla,
+  avLevhaHavuzu,
   avSorusuUret,
   komboCarpani,
   puanHesapla,
 } from "../src/utils/avOyunu.ts";
+
+// isaretImageMap.ts require() kullandığı için Node'da yüklenemez; kimlik → dosya eşlemesi metinden okunur
+const HARITA = new Map(
+  [...readFileSync(new URL("../src/data/isaretImageMap.ts", import.meta.url), "utf8").matchAll(
+    /"([^"]+)":\s*require\("\.\.\/\.\.\/([^"]+)"\)/g
+  )].map((m) => [m[1], m[2]])
+);
+const LEVHALAR = avLevhaHavuzu(TRAFIK_ISARETLERI, (id) => HARITA.has(id));
+
+test("av yalnızca gerçek resmi olan levhaları sorar", () => {
+  assert.ok(LEVHALAR.length >= 60, `havuz çok küçük: ${LEVHALAR.length}`);
+  for (const l of LEVHALAR) {
+    assert.ok(existsSync(new URL(`../${HARITA.get(l.id)}`, import.meta.url)), `${l.id} resmi yok`);
+  }
+  const izinli = new Set(LEVHALAR.map((l) => l.id));
+  for (let i = 0; i < 3000; i++) {
+    const s = avSorusuUret("levha", LEVHALAR, GOSTERGE_LAMBALARI);
+    assert.ok(izinli.has(s.id), `${s.id} havuz dışında`);
+    assert.equal(TRAFIK_ISARETLERI.find((l) => l.id === s.id).ad, s.secenekler[s.dogruIndex]);
+  }
+});
 
 test("22 benzersiz gösterge lambasının tamamı geçerli ve Android SvgXml uyumlu SVG üretir", () => {
   assert.equal(GOSTERGE_LAMBALARI.length, 22);
@@ -54,7 +77,7 @@ test("tüm 3 oyun modu da benzersiz 4 şıklı ve geçerli doğru indeksli sorul
   for (const mod of ["karma", "levha", "gosterge"]) {
     const gorulen = [];
     for (let i = 0; i < 30; i++) {
-      const s = avSorusuUret(mod, TRAFIK_ISARETLERI, GOSTERGE_LAMBALARI, gorulen);
+      const s = avSorusuUret(mod, LEVHALAR, GOSTERGE_LAMBALARI, gorulen);
       assert.equal(s.secenekler.length, 4, `${mod} 4 şık olmalı`);
       assert.equal(new Set(s.secenekler).size, 4, `${mod} şıklar benzersiz olmalı`);
       assert.ok(s.dogruIndex >= 0 && s.dogruIndex < 4);

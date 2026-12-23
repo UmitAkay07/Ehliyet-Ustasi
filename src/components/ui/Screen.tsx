@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { ScrollView, StyleProp, View, ViewStyle } from "react-native";
 import { SafeAreaView, Edge, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme, ICERIK_MAX_GENISLIK } from "@/theme";
@@ -13,6 +13,8 @@ interface ScreenProps {
   footer?: React.ReactNode;
   /** Altta görünmeyen içerik varsa "aşağı kaydır" ipucu göster (uzun soru ekranları için) */
   kaydirmaIpucu?: boolean;
+  /** Değişince sayfa başa döner (yeni soru uzun bir sorunun ortasından başlamasın); yalnızca kaydirmaIpucu ile */
+  basaSarAnahtari?: string | number;
 }
 
 export function Screen({
@@ -23,10 +25,15 @@ export function Screen({
   contentStyle,
   footer,
   kaydirmaIpucu = false,
+  basaSarAnahtari,
 }: ScreenProps) {
   const { colors, spacing } = useTheme();
   const insets = useSafeAreaInsets();
   const ipucuKancasi = useKaydirIpucu();
+
+  useEffect(() => {
+    if (basaSarAnahtari !== undefined) ipucuKancasi.ref.current?.scrollTo({ y: 0, animated: false });
+  }, [basaSarAnahtari]);
 
   const inner = (
     <View
