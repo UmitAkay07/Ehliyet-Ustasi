@@ -63,7 +63,7 @@ export const DIREKSIYON_DERSLERI: DireksiyonDersi[] = [
       { baslik: "Konumlanma", aciklama: "Park cebine paralel ilerlenir; cebin köşe noktası omuz hizasına gelene kadar geçilir." },
       { baslik: "Direksiyonu kırma", aciklama: "Sinyal verilip çevre kontrol edildikten sonra geri vitese geçilir, direksiyon park cebine doğru tam kırılır." },
       { baslik: "Cebe girme", aciklama: "Yavaşça geri gidilir; ayna ve arka camdan cebin çizgileri takip edilerek araç düzgün biçimde cebe alınır." },
-      { baslik: "Düzeltme", aciklama: "Araç çizgilerle paralel hâle geldiğinde direksiyon düzeltilir, gerekirse küçük bir düzeltme hamlesi yapılır." },
+      { baslik: "Düzeltme", aciklama: "Araç çizgilerle paralel hâle geldiğinde direksiyon düzeltilir. Sınavda L park tek hamlede tamamlanır, ileri geri düzeltme yapılmaz." },
       { baslik: "Bitiş", aciklama: "Araç cebe ortalanır, vites boşa alınır ve el freni çekilir." },
     ],
     ipuclari: [
@@ -113,7 +113,7 @@ export const DIREKSIYON_DERSLERI: DireksiyonDersi[] = [
       { baslik: "Hazırlık", aciklama: "U dönüşünün yasak olmadığı, görüşün açık olduğu bir yer seçilir. Sinyal verilir, ayna ve çevre kontrol edilir." },
       { baslik: "Yavaşlama", aciklama: "Hız iyice düşürülür, gerekirse sağa yanaşılarak dönüş için alan oluşturulur." },
       { baslik: "Dönüş", aciklama: "Trafik boşken direksiyon sola tam kırılır ve araç karşı yöne yavaşça döndürülür." },
-      { baslik: "Tamamlama", aciklama: "Gerekirse bir geri-ileri hamlesiyle dönüş tamamlanır, araç yeni yönde şeride yerleşir." },
+      { baslik: "Tamamlama", aciklama: "Dar alanda dönüş en fazla 3 hamlede tamamlanır, araç yeni yönde şeride yerleşir." },
     ],
     ipuclari: [
       "U dönüşünü yalnızca görüşün açık ve güvenli olduğu yerde yap.",

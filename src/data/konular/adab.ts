@@ -92,7 +92,7 @@ export const ADAB_KONULARI: Konu[] = [
       {
         baslik: "2 Saniye (88-89) Kuralı ve Durma Mesafesi",
         metin:
-          "Güvenli sürüşün temeli, öndeki araç aniden fren yaptığında ona çarpmadan durabilecek mesafeyi korumaktır. Toplam durma mesafesi iki parçadan oluşur: İNTİKAL (TEPKİ) MESAFESİ (tehlikeyi görüp ayağı frene götürene kadar geçen ~0,75–1 saniyede alınan yol) + FREN MESAFESİ (frene basıldıktan aracın tam durmasına kadar alınan yol).\n\n2 Saniye Kuralı: Öndeki araç sabit bir noktayı (ağaç, direk, tabela) geçtikten sonra '88 - 89' sayılır. Sayım bitmeden aynı noktaya ulaşılıyorsa takip mesafesi yetersizdir. Kötü hava (yağmur, sis, kar, buz) ve yüklü araç durumlarında bu süre 3–4 saniyeye çıkarılmalıdır.",
+          "Güvenli sürüşün temeli, öndeki araç aniden fren yaptığında ona çarpmadan durabilecek mesafeyi korumaktır. Toplam durma mesafesi iki parçadan oluşur: İNTİKAL (TEPKİ) MESAFESİ (tehlikeyi görüp ayağı frene götürene kadar geçen ~0,75–1 saniyede alınan yol) + FREN MESAFESİ (frene basıldıktan aracın tam durmasına kadar alınan yol).\n\n2 Saniye Kuralı: Öndeki araç sabit bir noktayı (ağaç, direk, tabela) geçtikten sonra '88 - 89' sayılır. Sayım bitmeden aynı noktaya ulaşılıyorsa takip mesafesi yetersizdir. Yağmur, sis ve yüklü araçta bu süre en az 3–4 saniyeye, karlı ve buzlu yolda 6–8 saniyeye çıkarılmalıdır.",
         gorsel: "2-saniye",
         egitmenNotu:
           "Hız 2 katına çıktığında fren mesafesi 2 katına değil, 4 KATINA çıkar! (Örneğin 50 km/s'den 100 km/s'ye çıkınca fren mesafesi dört kat uzar.)",
@@ -106,7 +106,7 @@ export const ADAB_KONULARI: Konu[] = [
     anahtarNoktalar: [
       "Durma mesafesi = Tepki (intikal) mesafesi + Fren mesafesi.",
       "Hız 2 katına çıkınca fren mesafesi yaklaşık 4 katına çıkar.",
-      "2 saniye (88-89) kuralı kuru zeminde asgari güvenli takip süresidir; yağışta 3-4 sn yapılır.",
+      "2 saniye (88-89) kuralı kuru zeminde asgari güvenli takip süresidir; yağışta 3-4, kar ve buzda 6-8 saniyedir.",
       "Şerit değiştirmeden önce aynalara ek olarak kör nokta (omuz üstü) kontrol edilir.",
       "Savunmacı sürüş, diğerlerinin olası hatalarını önceden öngörerek güvenli pay bırakmaktır.",
     ],
@@ -124,7 +124,7 @@ export const ADAB_KONULARI: Konu[] = [
       {
         baslik: "Alkol ve Uyuşturucunun Sürüşe Etkileri ve Yasal Sınırlar",
         metin:
-          "Alkol, merkezi sinir sistemini baskılayan bir maddedir ve çok düşük düzeylerde dahi sürüş güvenliğini ciddi biçimde bozar:\n• Refleks ve tepki süresi uzar, fren yapmak gecikir.\n• Görme keskinliği azalır, yan görüş daralır (tünel görüşü), mesafe ve hız algısı bozulur.\n• Risk değerlendirme yetisi zayıflar ve tehlikeli bir 'sahte özgüven' oluşturur.\n\nYasal Sınırlar ve Yaptırımlar:\n• Hususi otomobil: 0.50 promil üstü yasak.\n• Ticari araç ve Aday Sürücü: 0.20 promil üstü yasak.\n• 5 yıl içinde yakalanmada: 1. kez 6 AY, 2. kez 2 YIL, 3. ve üzeri kez 5 YIL belgeye el konur.\n• Alkol/uyuşturucu ölçümünü REDDETMEK: 2 YIL belge geri alma cezasıdır.\n• Kahve içmek, soğuk duş almak veya yürümek kandaki alkolü hızla düşürmez; alkol yalnızca zamanla karaciğer tarafından metabolize edilir.",
+          "Alkol, merkezi sinir sistemini baskılayan bir maddedir ve çok düşük düzeylerde dahi sürüş güvenliğini ciddi biçimde bozar:\n• Refleks ve tepki süresi uzar, fren yapmak gecikir.\n• Görme keskinliği azalır, yan görüş daralır (tünel görüşü), mesafe ve hız algısı bozulur.\n• Risk değerlendirme yetisi zayıflar ve tehlikeli bir 'sahte özgüven' oluşturur.\n\nYasal Sınırlar ve Yaptırımlar:\n• Hususi otomobil: 0.50 promil üstü yasak.\n• Hususi otomobil dışındaki bütün araçlar (motosiklet, kamyonet, traktör, taksi, otobüs…) ve Aday Sürücü: 0.20 promil üstü yasak.\n• 5 yıl içinde yakalanmada: 1. kez 6 AY, 2. kez 2 YIL, 3. ve üzeri kez 5 YIL belgeye el konur.\n• Alkol/uyuşturucu ölçümünü REDDETMEK: Belge 5 YIL geri alınır (Şubat 2026'da değişti; eski kaynaklarda 2 yıl yazar).\n• Uyuşturucu etkisinde araç kullanmak: Belge İPTAL edilir.\n• Kahve içmek, soğuk duş almak veya yürümek kandaki alkolü hızla düşürmez; alkol yalnızca zamanla karaciğer tarafından metabolize edilir.",
         gorsel: "alkol-etki",
         sinavTuzagi:
           "Sınav sorusu: 'Kandaki alkol oranını hızlıca düşürmek için hangisi etkilidir?' Cevap: HİÇBİRİ (ne kahve, ne soğuk duş, ne egzersiz) — yalnızca ZAMAN etkilidir!",
@@ -144,13 +144,13 @@ export const ADAB_KONULARI: Konu[] = [
           ],
         },
         egitmenNotu:
-          "Uzun yolculuklarda her 2 saatte bir 10–15 dakika mola vermek, camı açıp yürümek ve uyku bastırdığında güvenli yerde 20 dk uyumak en etkili önlemdir.",
+          "Uzun yolculuklarda her 2 saatte bir en az 15 dakika mola vermek, camı açıp yürümek ve uyku bastırdığında güvenli yerde 20 dk uyumak en etkili önlemdir.",
       },
     ],
     anahtarNoktalar: [
       "Alkol refleksleri yavaşlatır, yan görüşü daraltır (tünel görüşü) ve sahte özgüven yaratır.",
-      "Hususi 0.50, ticari ve aday sürücüde 0.20 promil sınırı vardır.",
-      "5 yılda alkol tekrarları: 1. kez 6 ay · 2. kez 2 yıl · 3. kez 5 yıl; reddetme 2 yıl el koymadır.",
+      "Sınır hususi otomobilde 0.50, diğer bütün araçlarda ve aday sürücüde 0.20 promildir.",
+      "5 yılda alkol tekrarları: 1. kez 6 ay · 2. kez 2 yıl · 3. kez 5 yıl. Ölçümü reddetme 5 yıl geri alma, uyuşturucu ise iptaldir.",
       "Ticari sürücü 24 saatte en fazla 9 saat, kesintisiz en fazla 4,5 saat sürebilir (sonrası 45 dk mola).",
       "Uyku geldiğinde cam açmak veya müzik açmak geçicidir; tek çözüm durup dinlenmektir.",
     ],
@@ -160,7 +160,7 @@ export const ADAB_KONULARI: Konu[] = [
     dersId: "adab",
     baslik: "Kaza Anında Doğru Davranış ve Tutanak İşlemleri",
     ozet:
-      "Kaza yeri güvenliği, 112 ve ilk yardım, maddi hasarlı kaza tutanağı şartları, istisnalar ve 5 iş günü sigorta bildirimi.",
+      "Kaza yeri güvenliği, 112 ve ilk yardım, maddi hasarlı kaza tutanağı şartları, polis çağrılması gereken hâller ve sigortaya bildirim.",
     ikon: "construct",
     okumaSuresiDk: 8,
     kapakGorsel: "ilk-yardim-oncelik",
@@ -168,14 +168,14 @@ export const ADAB_KONULARI: Konu[] = [
       {
         baslik: "Kaza Sonrası İlk Adımlar ve Olay Yerinden Ayrılmama",
         metin:
-          "Bir trafik kazasına karışıldığında soğukkanlı kalmak ve sırasıyla şu adımları uygulamak hem yasal hem vicdani sorumluluktur:\n1. Güvenliği Sağla: Dörtlü flaşörleri yak, motoru durdur, el frenini çek, araç LPG'li ise vanayı kapat ve yerleşim içinde 30 m, dışında 150 m mesafeden görünecek şekilde üçgen reflektör yerleştir.\n2. Yaralı Kontrolü: Herhangi bir yaralanma veya ölüm varsa KESİNLİKLE araçlar hareket ettirilmez, 112 Acil Çağrı Merkezi aranır ve eğitimliysen temel ilk yardım uygulanır.\n3. Olay Yerini Terk Etme Yasağı: Maddi hasarlı veya yaralanmalı bir kazadan sonra durmadan kaçmak (olay yerini terk etmek) ağır trafik cezası ve adli sorumluluk doğurur.",
+          "Bir trafik kazasına karışıldığında soğukkanlı kalmak ve sırasıyla şu adımları uygulamak hem yasal hem vicdani sorumluluktur:\n1. Güvenliği Sağla: Dörtlü flaşörleri yak, motoru durdur, el frenini çek, araç LPG'li ise vanayı kapat ve üçgen reflektörü 150 m'den görülebilecek şekilde yerleştir (viraj ve tepe üstünde aracın önüne ve arkasına en az 30'ar metre uzağa).\n2. Yaralı Kontrolü: Herhangi bir yaralanma veya ölüm varsa KESİNLİKLE araçlar hareket ettirilmez, 112 Acil Çağrı Merkezi aranır ve eğitimliysen temel ilk yardım uygulanır.\n3. Olay Yerini Terk Etme Yasağı: Maddi hasarlı veya yaralanmalı bir kazadan sonra durmadan kaçmak (olay yerini terk etmek) ağır para cezası getirir. Kaza ölümlü veya yaralanmalıysa 1–3 yıl HAPİS cezası verilir ve belge 2 YIL geri alınır.",
         egitmenNotu:
           "Sadece maddi hasarlı bir kazada taraflar anlaşıyorsa trafiği tıkamamak için araçların kaza konumunun fotoğrafları çekildikten sonra araçlar güvenli kenara alınabilir!",
       },
       {
         baslik: "Maddi Hasarlı Kaza Tespit Tutanağı ve Tutulamayacağı İstisnalar",
         metin:
-          "Yalnızca maddi hasarla sonuçlanan kazalarda sürücüler anlaşırlarsa trafik polisi çağırmadan 'Maddi Hasarlı Trafik Kazası Tespit Tutanağı' doldurabilirler. Tutanakla birlikte her iki tarafın ehliyet, ruhsat, sigorta poliçesi ve olay yeri/hasar fotoğrafları alınır. Tutanak ve belgeler kazadan itibaren EN GEÇ 5 İŞ GÜNÜ içinde sigorta şirketine bildirilir (kayıtlar SBM / Tramer sistemine işlenir).\n\nKaza Tespit Tutanağının TUTULAMAYACAĞI (Mutlaka Polis/Jandarma Çağrılması Gereken) 7 Hâl (MEB Klasiği!):\n1. Kazada ÖLÜM veya YARALANMA varsa\n2. Sürücülerden birinde ALKOL veya akıl sağlığı şüphesi varsa\n3. Sürücülerden birinin EHLİYETİ yoksa veya sınıfı yetersizse\n4. Sürücü yaşının yasal sınırın altında olması hâlinde\n5. Araçlardan birinin ZORUNLU TRAFİK SİGORTASI yoksa\n6. Kazaya karışan araçlardan biri KAMU KURUMUNA aitse veya KAMU MALINA (bariyer, direk, trafik lambası) zarar verilmişse\n7. Sürücüler tutanak konusunda ANLAŞAMIYORSA.",
+          "Yalnızca maddi hasarla sonuçlanan kazalarda sürücüler anlaşırlarsa trafik polisi çağırmadan 'Maddi Hasarlı Trafik Kazası Tespit Tutanağı' doldurabilirler. Tutanakla birlikte her iki tarafın ehliyet, ruhsat, sigorta poliçesi ve olay yeri/hasar fotoğrafları alınır. Kaza, sigorta şirketine gecikmeden ve EN GEÇ 10 GÜN içinde bildirilir (kayıtlar SBM / Tramer sistemine işlenir).\n\nKaza Tespit Tutanağının TUTULAMAYACAĞI (Mutlaka Polis/Jandarma Çağrılması Gereken) Hâller:\n1. Kazada ÖLÜM veya YARALANMA varsa\n2. Kazaya TEK ARAÇ karışmışsa\n3. Sürücülerden birinde ALKOL veya UYUŞTURUCU şüphesi varsa\n4. Sürücülerden birinin EHLİYETİ yoksa veya sınıfı yetersizse\n5. Araçlardan birinin ZORUNLU TRAFİK SİGORTASI yoksa\n6. Araçlardan biri KAMU KURUMUNA aitse (Sağlık Bakanlığı ambulansları hariç)\n7. KAMU MALINA (bariyer, direk, trafik lambası) veya ÜÇÜNCÜ KİŞİNİN EŞYASINA zarar verilmişse\n8. Sürücüler tutanak konusunda ANLAŞAMIYORSA.",
         tablo: {
           baslik: "Kaza Durumuna Göre İşlem Özeti",
           kolonlar: ["Kaza Durumu", "Yapılacak İşlem"],
@@ -183,19 +183,19 @@ export const ADAB_KONULARI: Konu[] = [
             ["Sadece maddi hasar + taraflar anlaştı", "Fotoğraf çek, kenara al, Kaza Tespit Tutanağı doldur"],
             ["Yaralanma / ölüm / alkol / ehliyetsiz", "Araçları oynatma, derhal 112 (Polis/Jandarma/Sağlık)"],
             ["Kamu malına (direk/bariyer) zarar", "Tutanak tutulmaz, trafik polisi çağrılır"],
-            ["Sigorta şirketine bildirim süresi", "En geç 5 iş günü içinde (SBM / Tramer)"],
+            ["Sigorta şirketine bildirim süresi", "Gecikmeden, en geç 10 gün içinde"],
           ],
         },
         sinavTuzagi:
-          "Kaza yaptığın kişi 'ehliyetimi evde unuttum' veya 'sigortam geçen hafta bitti' derse kendi aranızda kaza tutanağı DOLDURULMAZ — mutlaka polis/jandarma çağrılır!",
+          "Kaza yaptığın kişi 'ehliyetim yok' veya 'sigortam geçen hafta bitti' derse kendi aranızda kaza tutanağı DOLDURULMAZ — mutlaka polis/jandarma çağrılır!",
       },
     ],
     anahtarNoktalar: [
-      "Kaza sonrası önce reflektör (30 m / 150 m), kontak kapatma ve dörtlü flaşörle güvenlik sağlanır.",
+      "Kaza sonrası önce reflektör (150 m'den görülecek), kontak kapatma ve dörtlü flaşörle güvenlik sağlanır.",
       "Yaralanma/ölüm varsa araçlar oynatılmaz ve derhal 112 aranır.",
       "Yalnızca maddi hasarlı kazada taraflar anlaşırsa Kaza Tespit Tutanağı doldurabilir.",
-      "Ölüm/yaralanma, alkol, ehliyetsizlik, sigortasızlık ve kamu malı zararlarında polis çağrılır.",
-      "Maddi hasarlı kaza tutanağı en geç 5 iş günü içinde sigorta şirketine bildirilir.",
+      "Ölüm/yaralanma, tek araçlı kaza, alkol, ehliyetsizlik, sigortasızlık, kamu aracı veya kamu malı zararında polis çağrılır.",
+      "Kaza sigorta şirketine gecikmeden, en geç 10 gün içinde bildirilir.",
     ],
   },
 ];

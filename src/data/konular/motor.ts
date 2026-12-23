@@ -76,7 +76,7 @@ export const MOTOR_KONULARI: Konu[] = [
           kolonlar: ["DOĞRU UYGULAMA", "KESİNLİKLE YASAK (TEHLİKELİ)"],
           satirlar: [
             ["Aracı güvenli kenara çek, klimayı kapat", "Sıcak radyatör kapağını hemen açma (buhar yakar!)"],
-            ["Motoru hemen stop etme (su eksilmemişse rölantide soğut)", "Aşırı sıcak motora soğuk su dökme (blok çatlar!)"],
+            ["Motoru durdur, kaputu açıp kendiliğinden soğumasını bekle", "Aşırı sıcak motora soğuk su dökme (blok çatlar!)"],
             ["Kapağı kalın bezle, motor soğuyunca kademeli aç", "Hararet lambası kırmızıdayken sürmeye devam etme"],
           ],
         },
@@ -145,7 +145,7 @@ export const MOTOR_KONULARI: Konu[] = [
       {
         baslik: "Güç Aktarma Organlarının Sırası ve Görevleri",
         metin:
-          "Motorun ürettiği dönme hareketinin tekerleklere iletilmesini sağlayan sisteme güç aktarma organları denir. Sıralama şöyledir:\nMotor → Kavrama (Debriyaj) → Vites Kutusu (Şanzıman) → Şaft (Kardan Mili) → Diferansiyel → Akslar → Tekerlekler.\n\n• Kavrama (Debriyaj): Motor ile vites kutusu arasındaki güç aktarımını isteğe bağlı olarak keser veya iletir (kalkış ve vites değişimi için).\n• Vites Kutusu (Şanzıman): Araca ileri/geri hareket, ilk kalkışta yüksek çekiş gücü (tork) ve hızlandıkça ekonomik sürüş sağlar.\n• Şaft (Kardan Mili): Vites kutusundan aldığı hareketi diferansiyele iletir.\n• Diferansiyel: Şafttan gelen hareketi 90 derece çevirerek akslara iletir ve özellikle VİRAJLARDA DIŞ TEKERLEĞİN İÇ TEKERLEKTEN DAHA FAZLA DÖNMESİNİ sağlayarak aracın savrulmadan dönmesini mümkün kılar.\n• Akslar: Diferansiyelden aldığı hareketi tekerleklere aktarır.",
+          "Motorun ürettiği dönme hareketinin tekerleklere iletilmesini sağlayan sisteme güç aktarma organları denir. Sıralama şöyledir:\nMotor → Kavrama (Debriyaj) → Vites Kutusu (Şanzıman) → Şaft (Kardan Mili) → Diferansiyel → Akslar → Tekerlekler.\n\n• Kavrama (Debriyaj): Motor ile vites kutusu arasındaki güç aktarımını isteğe bağlı olarak keser veya iletir (kalkış ve vites değişimi için).\n• Vites Kutusu (Şanzıman): Araca ileri/geri hareket, ilk kalkışta yüksek çekiş gücü (tork) ve hızlandıkça ekonomik sürüş sağlar.\n• Şaft (Kardan Mili): Vites kutusundan aldığı hareketi diferansiyele iletir.\n• Diferansiyel: Şafttan gelen hareketi 90 derece çevirerek akslara iletir ve özellikle VİRAJLARDA DIŞ TEKERLEĞİN İÇ TEKERLEKTEN DAHA FAZLA DÖNMESİNİ sağlayarak aracın savrulmadan dönmesini mümkün kılar.\n• Akslar: Diferansiyelden aldığı hareketi tekerleklere aktarır.\n\nBu sıralama motoru önde olan, arkadan itişli araçlar içindir. Önden çekişli araçlarda şaft bulunmaz; vites kutusu ile diferansiyel aynı gövdededir.",
         gorsel: "vites-akisi",
         sinavTuzagi:
           "MEB sorusu: 'Virajlarda tekerleklerin farklı hızlarda dönmesini sağlayan güç aktarma organı hangisidir?' Cevap: DİFERANSİYEL!",
@@ -179,14 +179,14 @@ export const MOTOR_KONULARI: Konu[] = [
       {
         baslik: "Hidrolik Fren Sistemi, Fren Havası ve Fren Hidroliği",
         metin:
-          "Ayak freni (servis freni) dört tekerleğe birden etki ederek aracı yavaşlatır ve durdurur; el freni (park freni) ise genellikle arka tekerleklere etki ederek duran aracı sabitler.\n\n• Fren Hidroliği: Pedal gücünü basınca çevirip balata/disklere iletir. Hidrolik sıvısı zamanla nem emer; nem arttıkça kaynama noktası düşer ve fren performansı azalır (2 yılda bir değiştirilmelidir). Hidrolik seviyesi eksilirse fren tutmaz ve kırmızı fren ikaz lambası yanar.\n• Fren Sisteminin Hava Yapması: Borulara hava karışırsa fren pedalı SÜNGERİMSİ/YUMUŞAK hisseder, pedal dibe kadar iner ve frenleme ciddi biçimde zayıflar.\n• Fren Müşiri Arızası: Fren pedalına basıldığında arka STOP LAMBALARI yanmıyorsa fren müşiri (anahtarı) veya sigortası/ampulü arızalıdır.\n• Westinghause (Servo Fren): Motor vakumuyla pedal basma kuvvetini azaltır; motor stop hâldeyken birkaç basıştan sonra fren pedalı sertleşir.",
+          "Ayak freni (servis freni) dört tekerleğe birden etki ederek aracı yavaşlatır ve durdurur; el freni (park freni) ise genellikle arka tekerleklere etki ederek duran aracı sabitler.\n\n• Fren Hidroliği: Pedal gücünü basınca çevirip balata/disklere iletir. Hidrolik sıvısı zamanla nem emer; nem arttıkça kaynama noktası düşer ve fren performansı azalır (2 yılda bir değiştirilmelidir). Hidrolik seviyesi eksilirse fren tutmaz ve kırmızı fren ikaz lambası yanar.\n• Fren Sisteminin Hava Yapması: Borulara hava karışırsa fren pedalı SÜNGERİMSİ/YUMUŞAK hisseder, pedal dibe kadar iner ve frenleme ciddi biçimde zayıflar.\n• Fren Müşiri Arızası: Fren pedalına basıldığında arka STOP LAMBALARI yanmıyorsa fren müşiri (anahtarı) veya sigortası/ampulü arızalıdır.\n• Westinghouse (Servo Fren): Motor vakumuyla pedal basma kuvvetini azaltır; motor stop hâldeyken birkaç basıştan sonra fren pedalı sertleşir.",
         sinavTuzagi:
           "Fren ayarları sıkı veya dengesizse frenleme sırasında araç bir tarafa ÇEKER; fren sisteminde hava varsa pedal yumuşar ve tutma azalır!",
       },
       {
         baslik: "ABS, ESP ve Uzun İnişlerde Motor Freni",
         metin:
-          "• ABS (Kilitlenmeyi Önleyici Fren Sistemi): Sert veya kaygan zeminde fren yapıldığında tekerleklerin kilitlenmesini önleyerek DİREKSİYON HÂKİMİYETİNİ korur ve engelden kaçış manevrasına imkân tanır. ABS devreye girdiğinde pedalda titreşim ve tıkırtı hissedilir — bu normaldir; pedal pompalanmaz, SONUNA KADAR BASILI TUTULUR.\n• ESP / ESC (Elektronik Stabilite Programı): Virajda veya ani manevrada aracın savrulmasını algılayıp ilgili tekerleklere bağımsız fren uygulayarak aracı yolda tutar.\n• ASR / TCS (Çekiş Kontrolü): Kalkışta tekerleklerin patinaj yapmasını önler.\n• Motor Freni ve Fading (Fren Şişmesi): Uzun ve dik yokuşlardan inerken sürekli ayak frenine basmak disk ve balataları aşırı ısıtıp frenin tutmamasına (fading) yol açar. Bunun yerine vites küçültülerek MOTOR FRENİ kullanılmalı, fren kısa ve aralıklı yapılmalıdır.",
+          "• ABS (Kilitlenmeyi Önleyici Fren Sistemi): Sert veya kaygan zeminde fren yapıldığında tekerleklerin kilitlenmesini önleyerek DİREKSİYON HÂKİMİYETİNİ korur ve engelden kaçış manevrasına imkân tanır. ABS devreye girdiğinde pedalda titreşim ve tıkırtı hissedilir — bu normaldir; pedal pompalanmaz, SONUNA KADAR BASILI TUTULUR.\n• ESP / ESC (Elektronik Stabilite Programı): Virajda veya ani manevrada aracın savrulmasını algılayıp ilgili tekerleklere bağımsız fren uygulayarak aracı yolda tutar.\n• ASR / TCS (Çekiş Kontrolü): Kalkışta tekerleklerin patinaj yapmasını önler.\n• Motor Freni ve Fading (Isınan Frenin Zayıflaması): Uzun ve dik yokuşlardan inerken sürekli ayak frenine basmak disk ve balataları aşırı ısıtıp frenin tutmamasına (fading) yol açar. Bunun yerine vites küçültülerek MOTOR FRENİ kullanılmalı, fren kısa ve aralıklı yapılmalıdır.",
         gorsel: "abs-sema",
         egitmenNotu:
           "Sınav tuzağına düşme: ABS'nin birincil amacı 'her zeminde durma mesafesini sıfırlamak' değil, tekerlek kilitlenmesini önleyip DİREKSİYON KONTROLÜNÜ korumaktır!",
@@ -265,9 +265,16 @@ export const MOTOR_KONULARI: Konu[] = [
       {
         baslik: "Lastik Ebatı Okuma, DOT Tarihi, Rot-Balans ve Kış Lastiği",
         metin:
-          "• Lastik Ebatı (Örnek: 205 / 55 R 16): 205 = taban genişliği (mm), 55 = yanak yüksekliğinin tabana yüzdesi, R = radyal yapı, 16 = jant çapı (inç).\n• DOT Üretim Tarihi: Yanakta bulunan 4 haneli koddur (örneğin '2423' → 2023 yılının 24. haftası). Dişi bitmese bile 5–6 yaşını aşan lastiklerin kauçuğu sertleştiği için tutuşu düşer.\n• Balans Ayarı Bozuksa: Belirli hızlarda (genellikle 80–100 km/s) DİREKSİYONDA TİTREŞİM oluşur.\n• Rot (Ön Düzen) Ayarı Bozuksa: Araç düz yolda sağa veya sola ÇEKER ve lastikler tek taraflı düzensiz aşınır.\n• Kış Lastiği ve Zincir: Hava sıcaklığı +7°C'nin altına düştüğünde yaz lastiği sertleşir; kış lastiği (M+S ve kar tanesi/3PMSF işareti) çok daha iyi tutunma sağlar. Kar zinciri YALNIZCA karlı/buzlu zeminde ve aracın ÇEKİŞ YAPAN TEKERLEKLERİNE takılır (kuru asfaltta takılmaz).",
+          "• Lastik Ebatı (Örnek: 205 / 55 R 16): 205 = taban genişliği (mm), 55 = yanak yüksekliğinin tabana yüzdesi, R = radyal yapı, 16 = jant çapı (inç).\n• DOT Üretim Tarihi: Yanakta bulunan 4 haneli koddur (örneğin '2423' → 2023 yılının 24. haftası). Dişi bitmese bile 5–6 yaşını aşan lastiklerin kauçuğu sertleştiği için tutuşu düşer.\n• Balans Ayarı Bozuksa: Belirli hızlarda (genellikle 80–100 km/s) DİREKSİYONDA TİTREŞİM oluşur.\n• Rot (Ön Düzen) Ayarı Bozuksa: Araç düz yolda sağa veya sola ÇEKER ve lastikler tek taraflı düzensiz aşınır.\n• Kış Lastiği: Hava sıcaklığı +7°C'nin altına düştüğünde yaz lastiği sertleşir; kış lastiği (M+S ve kar tanesi/3PMSF işareti) çok daha iyi tutunma sağlar. Şehirler arası yolcu ve eşya taşıyan araçlarda kış lastiği 15 KASIM – 15 NİSAN arasında ZORUNLUDUR; hususi otomobilde zorunlu değil ama önerilir.\n• Kar zinciri YALNIZCA karlı/buzlu zeminde ve aracın ÇEKİŞ YAPAN TEKERLEKLERİNE takılır (kuru asfaltta takılmaz).",
         egitmenNotu:
           "Lastik değiştirme (stepne) sırası: Düz zemine çek → El freni çek + takoz koy → Bijonları araç yerdeyken hafifçe gevşet → Krikoyla kaldır → Lastiği değiştir → İndirip bijonları çapraz sırayla sık!",
+      },
+      {
+        baslik: "Direksiyon Sistemi ve Süspansiyon (Amortisör, Yay)",
+        metin:
+          "Direksiyon sistemi, sürücünün direksiyona verdiği dönüşü ön tekerleklere iletir. Süspansiyon sistemi ise yoldan gelen darbeleri yumuşatır ve tekerleklerin yolla temasını korur.\n\n• Hidrolik / Elektrikli Direksiyon: Direksiyonu çevirmek için gereken kuvveti azaltır. Destek kesilirse direksiyon kilitlenmez ama belirgin biçimde AĞIRLAŞIR.\n• Direksiyon Boşluğu: Direksiyon çevrildiği hâlde tekerlekler geç dönüyorsa rot, rotil veya direksiyon kutusunda aşınma vardır; araç servise götürülür.\n• Yaylar: Yoldan gelen darbeleri karşılar ve aracın yükünü taşır.\n• Amortisör: Yayların salınımını SÖNÜMLER, yani aracın sürekli zıplamasını önler. Bozuk amortisörde fren mesafesi uzar, araç virajda fazla yatar ve lastikler düzensiz aşınır.",
+        egitmenNotu:
+          "Park hâlindeki aracın bir köşesine bastırıp bırak: araç bir iki kez değil de sürekli sallanıyorsa o köşedeki amortisör zayıflamış olabilir.",
       },
       {
         baslik: "Periyodik Bakım ve Günlük / Haftalık Kontroller",

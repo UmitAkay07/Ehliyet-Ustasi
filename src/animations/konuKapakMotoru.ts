@@ -324,7 +324,7 @@ export const KONU_KAPAK_META: Record<string, KonuKapakMeta> = {
   "yer-isaretlemeleri": { konuId: "yer-isaretlemeleri", egitmen: "kemal", balon1: "Devamlı çizgi duvar,", balon2: "kesik çizgi geçit gibidir!", etiket: "YOL ÇİZGİLERİ" },
   "isikli-isaretler": { konuId: "isikli-isaretler", egitmen: "kemal", balon1: "Fasılalı kırmızı = DUR,", balon2: "fasılalı sarı = YOL VER!", etiket: "TRAFİK IŞIĞI" },
   "gecis-ustunlugu": { konuId: "gecis-ustunlugu", egitmen: "kemal", balon1: "CİPS sırasını unutma,", balon2: "fermuar koridoru aç!", etiket: "GEÇİŞ HAKKI" },
-  "hiz-kurallari": { konuId: "hiz-kurallari", egitmen: "kemal", balon1: "Hızın yarısı metre,", balon2: "okul önü 30 km/s!", etiket: "HIZ · TAKİP" },
+  "hiz-kurallari": { konuId: "hiz-kurallari", egitmen: "kemal", balon1: "Hızın yarısı metre,", balon2: "okul önünde levhaya uy!", etiket: "HIZ · TAKİP" },
   sollama: { konuId: "sollama", egitmen: "kemal", balon1: "Ayna, sinyal, kontrol!", balon2: "Viraj ve tepede geçme.", etiket: "GÜVENLİ GEÇİŞ" },
   "duraklama-park": { konuId: "duraklama-park", egitmen: "kemal", balon1: "5 dakika duraklama,", balon2: "yokuşta tekeri çevir!", etiket: "PARK · DURMA" },
   "yaya-gecit": { konuId: "yaya-gecit", egitmen: "kemal", balon1: "Yaya her zaman öncelikli!", balon2: "Hemzemin geçitte durma.", etiket: "YAYA · GEÇİT" },
@@ -337,7 +337,7 @@ export const KONU_KAPAK_META: Record<string, KonuKapakMeta> = {
   "iy-olay-yeri": { konuId: "iy-olay-yeri", egitmen: "elif", balon1: "Önce kendi güvenliğin!", balon2: "112'ye net bilgi ver.", etiket: "OLAY YERİ" },
   "iy-tyd": { konuId: "iy-tyd", egitmen: "elif", balon1: "30 göğüs basısı + 2 nefes!", balon2: "Derinlik 5 cm, hız 100-120.", etiket: "TYD 30:2" },
   "iy-tikanma": { konuId: "iy-tikanma", egitmen: "elif", balon1: "Öksürebiliyorsa dokunma,", balon2: "tam tıkanmada Heimlich!", etiket: "HEİMLİCH" },
-  "iy-kanama-sok": { konuId: "iy-kanama-sok", egitmen: "elif", balon1: "Baskı yap, 30 cm kaldır!", balon2: "Turnike son çaredir.", etiket: "KANAMA · ŞOK" },
+  "iy-kanama-sok": { konuId: "iy-kanama-sok", egitmen: "elif", balon1: "Baskı yap, bezi kaldırma!", balon2: "Turnike son çaredir.", etiket: "KANAMA · ŞOK" },
   "iy-kirik-yanik": { konuId: "iy-kirik-yanik", egitmen: "elif", balon1: "Kırığı düzeltme, sabitle!", balon2: "Yanığa yoğurt-macun sürme.", etiket: "KIRIK · YANIK" },
   "iy-bilinc-tasima": { konuId: "iy-bilinc-tasima", egitmen: "elif", balon1: "Solunum varsa koma,", balon2: "yangında Rentek manevrası!", etiket: "KOMA · TAŞIMA" },
 
@@ -356,7 +356,7 @@ export const KONU_KAPAK_META: Record<string, KonuKapakMeta> = {
   "ad-ofke-stres": { konuId: "ad-ofke-stres", egitmen: "deniz", balon1: "Derin nefes al, karşılık", balon2: "verme, 'ben dili' kullan!", etiket: "ÖFKE KONTROLÜ" },
   "ad-takip-mesafesi": { konuId: "ad-takip-mesafesi", egitmen: "deniz", balon1: "88 - 89 diye say!", balon2: "Kör noktayı aynayla yokla.", etiket: "GÜVENLİ SÜRÜŞ" },
   "ad-alkol-yorgunluk": { konuId: "ad-alkol-yorgunluk", egitmen: "deniz", balon1: "Alkol ve uykusuzluk", balon2: "refleksi yarıya indirir!", etiket: "ALKOL · UYKU" },
-  "ad-kaza-davranis": { konuId: "ad-kaza-davranis", egitmen: "deniz", balon1: "Önce reflektör ve 112,", balon2: "tutanağı 5 iş gününde ver!", etiket: "KAZA ANINDA" },
+  "ad-kaza-davranis": { konuId: "ad-kaza-davranis", egitmen: "deniz", balon1: "Önce reflektör ve 112,", balon2: "sigortaya 10 günde bildir!", etiket: "KAZA ANINDA" },
 };
 
 /** 32 benzersiz konu için sahne içeriği üretici */
@@ -665,7 +665,7 @@ function sahneIcerigi(konuId: string, t: number): { arkaPlan: string; onPlan: st
           ${[
             ["112", "#EF4444", 154],
             ["TYD", "#F97316", 206],
-            ["EKİP", "#3B82F6", 258],
+            ["OED", "#3B82F6", 258],
             ["HAST.", "#10B981", 310],
           ]
             .map(
@@ -693,7 +693,7 @@ function sahneIcerigi(konuId: string, t: number): { arkaPlan: string; onPlan: st
           <!-- Üçgen Reflektör -->
           <polygon points="172,118 192,152 152,152" fill="${flas ? "#EF4444" : "#DC2626"}" stroke="#FCA5A5" stroke-width="2.5" stroke-linejoin="round"/>
           <polygon points="172,128 183,147 161,147" fill="#334155"/>
-          <text x="172" y="168" fill="#FDE68A" font-size="8.5" font-weight="800" text-anchor="middle" font-family="sans-serif">30m / 150m</text>
+          <text x="172" y="168" fill="#FDE68A" font-size="8.5" font-weight="800" text-anchor="middle" font-family="sans-serif">150 metre</text>
           <!-- 112 Telefon Kartı -->
           <rect x="242" y="72" width="90" height="44" rx="10" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
           <text x="287" y="96" fill="#FFFFFF" font-size="18" font-weight="900" text-anchor="middle" font-family="sans-serif">112</text>
@@ -1060,7 +1060,7 @@ function sahneIcerigi(konuId: string, t: number): { arkaPlan: string; onPlan: st
           <rect x="148" y="82" width="90" height="78" rx="12" fill="#7F1D1D" stroke="#F87171" stroke-width="2"/>
           <text x="193" y="114" fill="#FFFFFF" font-size="16" font-weight="900" text-anchor="middle" font-family="sans-serif">0.50</text>
           <text x="193" y="130" fill="#FCA5A5" font-size="8.5" font-weight="800" text-anchor="middle" font-family="sans-serif">HUSUSİ SINIR</text>
-          <text x="193" y="148" fill="#FEF08A" font-size="8.5" font-weight="800" text-anchor="middle" font-family="sans-serif">TİCARİ: 0.20</text>
+          <text x="193" y="148" fill="#FEF08A" font-size="8.5" font-weight="800" text-anchor="middle" font-family="sans-serif">DİĞER: 0.20</text>
           <rect x="252" y="${r1(82 + dalga)}" width="88" height="78" rx="12" fill="#1E3A8A" stroke="#60A5FA" stroke-width="2"/>
           <text x="296" y="${r1(112 + dalga)}" fill="#FDE047" font-size="15" font-weight="900" text-anchor="middle" font-family="sans-serif">4.5 sa</text>
           <text x="296" y="${r1(130 + dalga)}" fill="#DBEAFE" font-size="8.5" font-weight="800" text-anchor="middle" font-family="sans-serif">KESİNTİSİZ MAX</text>

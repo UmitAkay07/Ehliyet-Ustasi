@@ -104,8 +104,8 @@ export default function BilgiBankasiScreen() {
       {sekme === "hiz" && (
         <View style={{ gap: spacing.lg }}>
           <Text style={{ color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 20 }}>
-            Tablodaki değerler genel azami hız özetidir. Yol işaretleri ve özel durumlar geçerlidir. * değişkenlik
-            gösterir.
+            Tablodaki değerler genel azami hız özetidir. Yol işaretleri ve özel durumlar geçerlidir. * 140 km/s
+            yalnızca yap-işlet-devret (YİD) otoyollarında, 130 km/s diğer otoyollardadır.
           </Text>
           <View>
             <HizBaslik />

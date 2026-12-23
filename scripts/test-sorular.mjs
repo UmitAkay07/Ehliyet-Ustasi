@@ -82,3 +82,28 @@ test("havuzda MEB formatında öncüllü (I-II-III) ve zor sorular yeterli düze
   assert.ok(oncul.length >= 15, `en az 15 öncüllü soru olmalı (${oncul.length})`);
   assert.ok(zor.length >= 50, `en az 50 zor soru olmalı (${zor.length})`);
 });
+
+test("doğru cevap şıkların uzunluğuna bakarak bulunamaz", () => {
+  // Rastgele dağılımda doğru şık soruların yaklaşık %25'inde en uzun şık olur.
+  const say = {};
+  for (const s of sorular) {
+    const uzunluk = s.secenekler.map((x) => x.length);
+    const dogru = uzunluk[s.dogruIndex];
+    const digerleri = uzunluk.filter((_, i) => i !== s.dogruIndex);
+    const g = (say[s.dersId] ??= { adet: 0, enUzun: 0, enKisa: 0 });
+    g.adet++;
+    if (dogru > Math.max(...digerleri)) g.enUzun++;
+    if (dogru < Math.min(...digerleri)) g.enKisa++;
+  }
+  for (const [ders, g] of Object.entries(say)) {
+    assert.ok(g.enUzun / g.adet <= 0.4, `${ders}: doğru şık soruların %${Math.round((100 * g.enUzun) / g.adet)}'inde en uzun`);
+    assert.ok(g.enKisa / g.adet <= 0.4, `${ders}: doğru şık soruların %${Math.round((100 * g.enKisa) / g.adet)}'inde en kısa`);
+  }
+});
+
+test("bir soruda aynı şık iki kez yazılmaz", () => {
+  for (const s of sorular) {
+    const sade = s.secenekler.map((x) => x.trim().toLocaleLowerCase("tr"));
+    assert.equal(new Set(sade).size, 4, `${s.id} içinde aynı şık var`);
+  }
+});

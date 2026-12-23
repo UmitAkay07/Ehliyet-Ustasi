@@ -121,7 +121,12 @@ test("Eski hatalı MEB ifadeleri ve yazım yanlışları tamamen temizlenmiştir
     /cenaze arac[ıi].*ge[çc]i[şs]\s+[üu]st[üu]nl[üu][ğg][üu]\s+vard[ıi]r/i,
     /kasişleri/i,
     /vitesde/i,
-    /turnike bir kez bağlandıktan sonra gevşetilmez/i,
+    // 2026'da değişen ya da kaynağı olmayan eski kurallar
+    /3 kez kırmızı ışık \/ hız/i,
+    /135 cm'den kısa/i,
+    /reddetme 2 yıl/i,
+    /EN GEÇ 5 İŞ GÜNÜ/i,
+    /burun kanatları 5 d/i,
   ];
   for (const r of yasakli) {
     assert.ok(!r.test(tumMetin), `Yasaklı/hatalı ifade bulundu: ${r}`);
@@ -138,11 +143,11 @@ test("Kritik güncel MEB müfredat bilgileri eksiksiz yer almaktadır", () => {
     "140",
     "30 km/s",
     "75 CEZA PUANINI",
-    "15–20 DAKİKADA BİR",
+    "GEVŞETİLMEZ ve AÇILMAZ",
     "Rentek",
     "1.6 MM",
     "4,5 SAAT",
-    "5 İŞ GÜNÜ",
+    "EN GEÇ 10 GÜN",
     "V (Vantilatör) Kayışı",
     "Siyah Duman",
     "Mavi Duman",

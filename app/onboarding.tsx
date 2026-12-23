@@ -14,7 +14,7 @@ const TOPLAM_SORU = SORULAR.length;
 const OZELLIKLER: { ikon: IconName; baslik: string; altBaslik: string }[] = [
   { ikon: "book-outline", baslik: "32 Konu", altBaslik: "Çizgi film + animasyon" },
   { ikon: "help-circle-outline", baslik: `${TOPLAM_SORU} Soru`, altBaslik: "MEB kalitesinde" },
-  { ikon: "car-sport-outline", baslik: "9 Ders", altBaslik: "İnteraktif direksiyon" },
+  { ikon: "car-sport-outline", baslik: "8 Ders", altBaslik: "İnteraktif direksiyon" },
   { ikon: "checkmark-done-outline", baslik: "Prova Sınavı", altBaslik: "Animasyonlu + görselli" },
 ];
 

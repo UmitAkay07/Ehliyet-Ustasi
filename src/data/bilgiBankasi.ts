@@ -31,7 +31,7 @@ export const EHLIYET_SINIFLARI: EhliyetSinifi[] = [
   {
     kod: "A",
     ad: "Motosiklet",
-    minYas: "20 (veya şartlara göre)",
+    minYas: "20 (2 yıllık A2 ile) / 24",
     aciklama: "Tüm motosiklet sınıflarını kapsayan üst belge.",
     ornekArac: "Yüksek güçlü motosiklet",
   },
@@ -64,11 +64,25 @@ export const EHLIYET_SINIFLARI: EhliyetSinifi[] = [
     ornekArac: "Küçük/orta kamyon",
   },
   {
+    kod: "C1E",
+    ad: "Hafif kamyon + römork",
+    minYas: "18",
+    aciklama: "C1 sınıfı araçla römork veya yarı römork çekmek için.",
+    ornekArac: "Hafif kamyon + römork",
+  },
+  {
     kod: "C",
     ad: "Kamyon",
     minYas: "21",
     aciklama: "Ağır kamyon sınıfı.",
     ornekArac: "Kamyon",
+  },
+  {
+    kod: "CE",
+    ad: "Kamyon / çekici + römork (TIR)",
+    minYas: "21",
+    aciklama: "C sınıfı araçla römork veya yarı römork çekmek için.",
+    ornekArac: "Çekici + yarı römork",
   },
   {
     kod: "D1",
@@ -78,11 +92,25 @@ export const EHLIYET_SINIFLARI: EhliyetSinifi[] = [
     ornekArac: "Minibüs",
   },
   {
+    kod: "D1E",
+    ad: "Minibüs + römork",
+    minYas: "21",
+    aciklama: "D1 sınıfı araçla römork çekmek için.",
+    ornekArac: "Minibüs + römork",
+  },
+  {
     kod: "D",
     ad: "Otobüs",
     minYas: "24",
     aciklama: "Otobüs sınıfı yolcu taşıma araçları.",
     ornekArac: "Otobüs",
+  },
+  {
+    kod: "DE",
+    ad: "Otobüs + römork",
+    minYas: "24",
+    aciklama: "D sınıfı araçla römork çekmek için.",
+    ornekArac: "Otobüs + römork",
   },
   {
     kod: "F",
@@ -100,7 +128,7 @@ export const EHLIYET_SINIFLARI: EhliyetSinifi[] = [
   },
 ];
 
-/** Güncel KTK azami hız sınırları özeti — * YİD otoyollarında otomobil 140 km/s, okul/hastane önü 30 km/s. */
+/** Güncel KTK azami hız sınırları özeti — * YİD otoyollarında otomobil 140 km/s, okul/hastane önünde levhadaki sınır. */
 export const HIZ_SINIRLARI = [
   {
     arac: "Otomobil (B)",
@@ -126,9 +154,9 @@ export const HIZ_SINIRLARI = [
   {
     arac: "Kamyonet / Panelvan",
     yerlesim: "50",
-    ciftYon: "80–85*",
-    bolunmus: "85–100*",
-    otoyol: "95–110*",
+    ciftYon: "80–85",
+    bolunmus: "85–100",
+    otoyol: "95–110",
   },
   {
     arac: "Kamyon / Çekici",

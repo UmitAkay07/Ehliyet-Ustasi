@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { Screen, ScreenHeader } from "@/components/ui";
 import { useTheme } from "@/theme";
-import { CEZA_KATEGORILERI, TRAFIK_CEZALARI } from "@/data/cezalar";
+import { CEZA_KATEGORILERI, CEZALAR_SON_KONTROL, TRAFIK_CEZALARI } from "@/data/cezalar";
 import type { TrafikCezasi } from "@/data/cezalar";
 
 export default function CezalarScreen() {
@@ -27,8 +27,8 @@ export default function CezalarScreen() {
       <ScreenHeader title="Trafik Cezaları" subtitle="Bilgilendirme rehberi" />
 
       <Text style={{ color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 20 }}>
-        Tutarlar ve puanlar yıldan yıla değişebilir. Güncel resmi bilgi için ilgili kurum
-        duyurularını kontrol et. Bu liste eğitim amaçlıdır.
+        Tutarlar 2026 yılı içindir ve her yıl ocak ayında artar. Son kontrol: {CEZALAR_SON_KONTROL}. Bu liste
+        eğitim amaçlıdır; kesin bilgi için resmî kurum duyurularına bak.
       </Text>
 
       <TextInput

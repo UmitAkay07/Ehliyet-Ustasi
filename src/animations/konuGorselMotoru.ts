@@ -23,7 +23,7 @@ export const KONU_GORSEL_META: Record<string, GorselMeta> = {
   "gecis-onceligi": { id: "gecis-onceligi", baslik: "Kavşakta Öncelik Hiyerarşisi", altBaslik: "1. Polis → 2. Işık → 3. Levha → 4. Yer Çizgisi", yukseklik: 168, animasyonlu: true, sureMs: 4800 },
   "polis-isaretleri": { id: "polis-isaretleri", baslik: "Trafik Polisi El-Kol İşaretleri", altBaslik: "Omuz yönü GEÇER · Ön ve arka yön DURUR", yukseklik: 176, animasyonlu: true, sureMs: 5400 },
   "isik-sirasi": { id: "isik-sirasi", baslik: "Işıklı İşaret Döngüsü ve Fasılalı Işık", altBaslik: "Fasılalı Kırmızı = DUR · Fasılalı Sarı = YOL VER", yukseklik: 168, animasyonlu: true, sureMs: 5200 },
-  "park-egim": { id: "park-egim", baslik: "Eğimli Yolda Park ve Tekerlek Yönü", altBaslik: "Yokuş aşağı kaldırıma · Yokuş yukarı yola çevir", yukseklik: 168, animasyonlu: true, sureMs: 4600 },
+  "park-egim": { id: "park-egim", baslik: "Eğimli Yolda Park ve Tekerlek Yönü", altBaslik: "Yokuş yukarı: 1. vites · Yokuş aşağı: geri vites", yukseklik: 168, animasyonlu: true, sureMs: 4600 },
   "far-turleri": { id: "far-turleri", baslik: "Far Kullanımı ve Gece Sürüşü", altBaslik: "Kısa far 25 m · Uzun far 100 m · Karşı araçta kısaya geç", yukseklik: 168, animasyonlu: true, sureMs: 4800 },
   "tyd-30-2": { id: "tyd-30-2", baslik: "Temel Yaşam Desteği (30 : 2)", altBaslik: "30 göğüs basısı (5 cm, 100-120/dk) + 2 suni solunum", yukseklik: 172, animasyonlu: true, sureMs: 3600 },
   heimlich: { id: "heimlich", baslik: "Heimlich Manevrası (Tam Tıkanma)", altBaslik: "Göbek ile göğüs kemiği arasına yumrukla içe ve yukarı", yukseklik: 172, animasyonlu: true, sureMs: 3200 },
@@ -34,17 +34,17 @@ export const KONU_GORSEL_META: Record<string, GorselMeta> = {
   "koma-pozisyonu": { id: "koma-pozisyonu", baslik: "Koma (Yarı Yüzükoyun Yan Yatış)", altBaslik: "Bilinç kapalı + solunum var → Dil kaçmasını ve kusmuğu önler", yukseklik: 164, animasyonlu: true, sureMs: 4200 },
 
   // ═══ STATİK PREMIUM İNFOGRAFİKLER (19) ═══
-  "hiz-tablosu": { id: "hiz-tablosu", baslik: "Otomobil Yasal Hız Sınırları (km/s)", altBaslik: "KGM otoyol 130 · YİD otoyol 140 · Okul önü 30 km/s", yukseklik: 168, animasyonlu: false },
+  "hiz-tablosu": { id: "hiz-tablosu", baslik: "Otomobil Yasal Hız Sınırları (km/s)", altBaslik: "KGM otoyol 130 · YİD otoyol 140 · Okul önünde levhaya uy", yukseklik: 168, animasyonlu: false },
   "levha-sekilleri": { id: "levha-sekilleri", baslik: "Trafik Levhası Şekil ve Renk Kodları", altBaslik: "Şekle bakarak levha grubunu 1 saniyede tanı", yukseklik: 160, animasyonlu: false },
   "yol-cizgileri": { id: "yol-cizgileri", baslik: "Yol Çizgileri ve Anlamları", altBaslik: "Devamlı: geçme · Kesik: serbest · Taralı alan: girilmez", yukseklik: 166, animasyonlu: false },
   "yol-kesit": { id: "yol-kesit", baslik: "Karayolu Platform Kesiti", altBaslik: "Banket, taşıt yolu, şerit ve ayırıcı (refüj)", yukseklik: 158, animasyonlu: false },
-  "park-yasak": { id: "park-yasak", baslik: "Duraklama ve Park Mesafe Kuralları", altBaslik: "5 m kavşak/yangın · 15 m durak · 30 m / 150 m reflektör", yukseklik: 162, animasyonlu: false },
+  "park-yasak": { id: "park-yasak", baslik: "Duraklama ve Park Mesafe Kuralları", altBaslik: "5 m kavşak/yangın · 15 m durak · 150 m'den görünen reflektör", yukseklik: 162, animasyonlu: false },
   "emniyet-kemeri": { id: "emniyet-kemeri", baslik: "Emniyet Kemeri + Hava Yastığı + Çocuk Koltuğu", altBaslik: "Kemer ön-arka zorunlu · Airbag tek başına korumaz", yukseklik: 156, animasyonlu: false },
   "belge-kontrol": { id: "belge-kontrol", baslik: "Araçta Bulunması Zorunlu Belgeler", altBaslik: "Ehliyet, ruhsat, trafik sigortası ve geçerli muayene", yukseklik: 158, animasyonlu: false },
   "cips-sirasi": { id: "cips-sirasi", baslik: "Geçiş Üstünlüğü CİPS Sırası", altBaslik: "Aynı anda kavşakta karşılaşılırsa öncelik sırası", yukseklik: 160, animasyonlu: false },
   "abc-diyagram": { id: "abc-diyagram", baslik: "İlk Yardımın ABC'si", altBaslik: "A: Hava Yolu · B: Solunum (Bak-Dinle-Hisset 10 sn) · C: Dolaşım", yukseklik: 156, animasyonlu: false },
   "ilk-yardim-oncelik": { id: "ilk-yardim-oncelik", baslik: "KBK — İlk Yardımcının Öncelik Zinciri", altBaslik: "Koruma (Olay Yeri) → Bildirme (112) → Kurtarma (Müdahale)", yukseklik: 162, animasyonlu: false },
-  "yasam-zinciri": { id: "yasam-zinciri", baslik: "Hayat Kurtarma (Yaşam) Zinciri", altBaslik: "İlk 2 halka ilk yardımcı, son 2 halka profesyonel sağlık ekibi", yukseklik: 154, animasyonlu: false },
+  "yasam-zinciri": { id: "yasam-zinciri", baslik: "Hayat Kurtarma (Yaşam) Zinciri", altBaslik: "İlk 3 halkada ilk yardımcı, son halkada sağlık ekibi", yukseklik: 154, animasyonlu: false },
   "kanama-turleri": { id: "kanama-turleri", baslik: "Kanama Türleri Karşılaştırması", altBaslik: "Atardamar (fışkıran açık kırmızı) en tehlikelisidir", yukseklik: 160, animasyonlu: false },
   "kirik-turleri": { id: "kirik-turleri", baslik: "Kırık, Çıkık ve Burkulma Farkları", altBaslik: "Hiçbiri yerine oturtulmaz · Olduğu gibi tespit edilir", yukseklik: 158, animasyonlu: false },
   "gosterge-renkler": { id: "gosterge-renkler", baslik: "Gösterge Paneli İkaz Renk Kodları", altBaslik: "Kırmızı = Hemen durdur · Sarı = Servise git · Yeşil/Mavi = Bilgi", yukseklik: 156, animasyonlu: false },
@@ -52,7 +52,7 @@ export const KONU_GORSEL_META: Record<string, GorselMeta> = {
   "egzoz-renkler": { id: "egzoz-renkler", baslik: "Egzoz Duman Rengine Göre Arıza Teşhisi", altBaslik: "Siyah: yakıt zengin · Mavi: yağ yakma · Beyaz: su/conta", yukseklik: 158, animasyonlu: false },
   "trafik-degerler": { id: "trafik-degerler", baslik: "Trafik Adabı ve Hak İhlalleri", altBaslik: "Birey, toplum, kamu, yaşam ve çevre haklarını koru", yukseklik: 158, animasyonlu: false },
   "ofke-kontrol": { id: "ofke-kontrol", baslik: "Trafikte Öfke Yönetimi — 4 Adım", altBaslik: "Sen dili çatışma çıkarır · Ben dili ve nefes sakinleştirir", yukseklik: 158, animasyonlu: false },
-  "alkol-etki": { id: "alkol-etki", baslik: "Alkol ve Yorgunluğun Sürüşe Etkisi", altBaslik: "Hususi 0.50 · Ticari/Aday 0.20 promil · 5 yılda 6ay/2yıl/5yıl", yukseklik: 160, animasyonlu: false },
+  "alkol-etki": { id: "alkol-etki", baslik: "Alkol ve Yorgunluğun Sürüşe Etkisi", altBaslik: "Hususi oto 0.50 · Diğer araç/Aday 0.20 · 5 yılda 6ay/2yıl/5yıl", yukseklik: 160, animasyonlu: false },
 };
 
 export const KONU_ANIM_IDS = new Set(
@@ -376,7 +376,7 @@ export function konuGorselSvg(id: string, t = 0, karanlik = true): string {
         <!-- Ön tekerler sola (yola doğru) -->
         <rect x="58" y="60" width="8" height="18" rx="3" fill="#0F172A" transform="rotate(${-tekerAci} 62 69)"/>
         <rect x="106" y="60" width="8" height="18" rx="3" fill="#0F172A" transform="rotate(${-tekerAci} 110 69)"/>
-        <text x="89" y="140" fill="${p.metin}" font-size="7.6" font-weight="800" text-anchor="middle" font-family="sans-serif">Teker YOLA (Sola) · 1. Vites</text>
+        <text x="89" y="140" fill="${p.metin}" font-size="7.6" font-weight="800" text-anchor="middle" font-family="sans-serif">1. Vites · Kaldırımda: SOLA</text>
 
         <!-- Sağ kart: Yokuş Aşağı -->
         <rect x="176" y="12" width="150" height="144" rx="12" fill="${p.kart}" stroke="${p.kenar}" stroke-width="1.4"/>
@@ -388,7 +388,7 @@ export function konuGorselSvg(id: string, t = 0, karanlik = true): string {
         <!-- Ön tekerler sağa (kaldırıma doğru) -->
         <rect x="220" y="92" width="8" height="18" rx="3" fill="#0F172A" transform="rotate(${-tekerAci} 224 101)"/>
         <rect x="268" y="92" width="8" height="18" rx="3" fill="#0F172A" transform="rotate(${-tekerAci} 272 101)"/>
-        <text x="251" y="140" fill="${p.metin}" font-size="7.6" font-weight="800" text-anchor="middle" font-family="sans-serif">Teker KALDIRIMA · Geri Vites</text>
+        <text x="251" y="140" fill="${p.metin}" font-size="7.6" font-weight="800" text-anchor="middle" font-family="sans-serif">Geri Vites · Teker SAĞA</text>
       `;
       break;
     }
@@ -609,7 +609,7 @@ export function konuGorselSvg(id: string, t = 0, karanlik = true): string {
         <circle cx="276" cy="84" r="${r}" fill="none" stroke="#22C55E" stroke-width="2" opacity="0.8"/>
         <text x="278" y="64" fill="#22C55E" font-size="9" font-weight="900" text-anchor="middle" font-family="sans-serif">SOLUNUM VAR ✓</text>
         <rect x="14" y="122" width="312" height="30" rx="8" fill="${p.kartAlt}" stroke="${p.kenar}" stroke-width="1.2"/>
-        <text x="170" y="140" fill="${p.metin}" font-size="7.9" font-weight="800" text-anchor="middle" font-family="sans-serif">Bilinç KAPALI + Solunum VAR → Yan yatış (Omurga şüphesinde çevirme!)</text>
+        <text x="170" y="140" fill="${p.metin}" font-size="7.9" font-weight="800" text-anchor="middle" font-family="sans-serif">Bilinç KAPALI + Solunum VAR → Yan yatış (omurgayı hizada tut)</text>
       `;
       break;
     }
@@ -617,7 +617,7 @@ export function konuGorselSvg(id: string, t = 0, karanlik = true): string {
     // ══════════════════ 19 STATİK PREMIUM İNFOGRAFİK ══════════════════
     case "hiz-tablosu": {
       const satirlar: Array<[string, string, string]> = [
-        ["Okul / Hastane Önü", "30", "#EF4444"],
+        ["Okul / Hastane (levhalı)", "30", "#EF4444"],
         ["Yerleşim Yeri İçi", "50", "#F59E0B"],
         ["Şehirler Arası Çift Yön", "90", "#3B82F6"],
         ["Bölünmüş Yol", "110", "#10B981"],
@@ -716,7 +716,7 @@ export function konuGorselSvg(id: string, t = 0, karanlik = true): string {
         ["5 m", "Kavşak, geçit, yangın musluğu", "#EF4444"],
         ["15 m", "Otobüs / tramvay durakları", "#F59E0B"],
         ["5 dk", "Duraklama üst sınırı", "#3B82F6"],
-        ["30 / 150 m", "Reflektör koyma mesafesi", "#10B981"],
+        ["150 m", "Reflektörün görüleceği mesafe", "#10B981"],
       ];
       icerik = `
         <rect width="${W}" height="${H}" fill="${p.bg}"/>
@@ -741,7 +741,7 @@ export function konuGorselSvg(id: string, t = 0, karanlik = true): string {
         ${[
           ["Emniyet Kemeri", "Ön ve arka tüm koltuklarda zorunlu. Ölüm riskini %45-50 azaltır.", "#10B981"],
           ["Hava Yastığı", "Yalnızca kemer takılıyken tam korur; kemersiz çarpma tehlikelidir.", "#3B82F6"],
-          ["Çocuk Koltuğu", "135 cm ve 36 kg altı çocuklarda arka koltukta ISOFIX koltuk şarttır.", "#F59E0B"],
+          ["Çocuk Koltuğu", "150 cm'den kısa ve 36 kg altı çocuklarda zorunludur.", "#F59E0B"],
         ]
           .map(
             ([b, a, c], i) => `
@@ -786,7 +786,7 @@ export function konuGorselSvg(id: string, t = 0, karanlik = true): string {
           ["C", "1. Cankurtaran", "Ambulans ve organ/doku nakil araçları", "#EF4444"],
           ["İ", "2. İtfaiye", "Yangın ve kurtarma araçları", "#F97316"],
           ["P", "3. Polis / Zabıta", "Emniyet, Jandarma, trafik denetim", "#2563EB"],
-          ["S", "4. Sivil Savunma", "AFAD ve acil afet araçları", "#0D9488"],
+          ["S", "4. Afet araçları", "AFAD (eski adı Sivil Savunma)", "#0D9488"],
         ]
           .map(
             ([h, b, a, c], i) => `
@@ -850,8 +850,8 @@ export function konuGorselSvg(id: string, t = 0, karanlik = true): string {
         ${[
           ["1", "112 Çağır", "İlk yardımcı", "#EF4444", 46],
           ["2", "Temel TYD", "İlk yardımcı", "#F97316", 128],
-          ["3", "Ambulans", "Sağlık ekibi", "#3B82F6", 210],
-          ["4", "Hastane", "Acil servis", "#10B981", 292],
+          ["3", "OED Şok", "İlk yardımcı", "#3B82F6", 210],
+          ["4", "İleri", "Sağlık ekibi", "#10B981", 292],
         ]
           .map(
             ([n, b, a, c, x], i) => `
@@ -864,7 +864,7 @@ export function konuGorselSvg(id: string, t = 0, karanlik = true): string {
           )
           .join("")}
         <rect x="16" y="114" width="308" height="26" rx="8" fill="${p.kartAlt}"/>
-        <text x="170" y="130.5" fill="${p.metin}" font-size="7.9" font-weight="800" text-anchor="middle" font-family="sans-serif">İlk 2 halka İLK YARDIMCININ, son 2 halka PROFESYONEL EKİBİN</text>
+        <text x="170" y="130.5" fill="${p.metin}" font-size="7.9" font-weight="800" text-anchor="middle" font-family="sans-serif">İlk 3 halkada İLK YARDIMCI, son halkada SAĞLIK EKİBİ görev alır</text>
       `;
       break;
     }
@@ -1031,9 +1031,9 @@ export function konuGorselSvg(id: string, t = 0, karanlik = true): string {
         <rect width="${W}" height="${H}" fill="${p.bg}"/>
         ${[
           ["Refleks · Fren", "Tepki süresi belirgin uzar, görüş alanı daralır (tünel görüşü)", "#EF4444"],
-          ["1. Kez Yakalanma", "6 ay ehliyete el koyma (Reddetme: 2 yıl el koyma!)", "#F97316"],
-          ["2. / 3. Kez (5 Yılda)", "2. kez 2 yıl · 3. kez 5 yıl el koyma + psikoteknik", "#DC2626"],
-          ["Yasal Sınırlar", "Hususi: 0.50 promil · Ticari ve Aday Sürücü: 0.20 promil", "#3B82F6"],
+          ["1. Kez Yakalanma", "Belge 6 ay geri alınır (ölçümü ret: 5 yıl)", "#F97316"],
+          ["2. / 3. Kez (5 Yılda)", "2. kez 2 yıl · 3. kez 5 yıl + psikoteknik", "#DC2626"],
+          ["Yasal Sınırlar", "Hususi otomobil: 0.50 · Diğer araçlar ve aday: 0.20", "#3B82F6"],
         ]
           .map(
             ([b, a, c], i) => `

@@ -213,7 +213,7 @@ const sen12: Sahne = {
   yayalar: [{ kareler: [[0, 50, 14], [0.35, 50, 14], [0.95, 50, 46], [1, 50, 46]] }],
   trafikIsiklari: [{ x: 39, y: 12, durumlar: [[0, "yesil"], [0.22, "sari"], [0.5, "kirmizi"]] }],
   ustEkler: uyari(28, 13, [0.45, 1]),
-  lejant: ["Işık yeşilden sarıya ve kırmızıya dönüyor · 1 numaralı araç dur çizgisini zorluyor"],
+  lejant: ["Işık yeşilden sarıya dönüyor · 1 numaralı araç kavşağa yaklaşıyor"],
 };
 
 /** sen-13: Yan ayna kör noktasında motosiklet varken şerit değiştirme */
@@ -280,7 +280,7 @@ const sen16: Sahne = {
 const sen17: Sahne = {
   zemin: "yaya-gecidi",
   araclar: [
-    { renk: "sari", tip: "servis", etiket: "1", kareler: [[0, 32, 25.5], [1, 32, 25.5]], sinyal: { taraf: "dortlu", zaman: [0, 1] } },
+    { renk: "sari", tip: "servis", etiket: "1", kareler: [[0, 64.4, 25.5], [0.04, 64, 25.5], [1, 64, 25.5]], sinyal: { taraf: "dortlu", zaman: [0, 1] } },
     { renk: "yesil", etiket: "2", kareler: [[0, 4, 34.5], [0.45, 34, 34.5], [1, 34, 34.5]] },
   ],
   yayalar: [
@@ -288,7 +288,12 @@ const sen17: Sahne = {
     { cocuk: true, kareler: [[0, 52, 17], [0.4, 52, 17], [1, 52, 46]] },
   ],
   levhalar: [{ tip: "okul", x: 36, y: 49 }],
-  lejant: ["1: DUR ışığı yanan okul servisi · 2: geçide yaklaşan otomobil"],
+  ustEkler: [
+    // Servisin yanan "DUR" ışığı
+    { tip: "rect", x: 59.2, y: 14.8, w: 9.6, h: 5.2, dolgu: R.uyari, kenar: "#FFFFFF", kenarKalinlik: 0.4 },
+    { tip: "metin", x: 64, y: 18.7, s: "DUR", boyut: 3.6, renk: "#FFFFFF", hizala: "middle", kalin: true },
+  ],
+  lejant: ["1: DUR ışığı yanan okul servisi · 2: karşı yönden geçide yaklaşan otomobil"],
 };
 
 /** sen-18: Otoyolda hızlanma şeridinden ana yola katılım */

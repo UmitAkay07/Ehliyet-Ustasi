@@ -22,7 +22,7 @@ export const TRAFIK_KONULARI: Konu[] = [
       {
         baslik: "Yol Türleri: Bölünmüş Yol, Otoyol, Ana Yol ve Tali Yol",
         metin:
-          "Bölünmüş karayolu, bir yöndeki trafiğe ait taşıt yolunun bir ayırıcı (refüj, bariyer veya çift devamlı çizgi) ile diğer taşıt yolundan ayrılmasıyla oluşan yoldur. Bölünmüş yolda karşı şeride geçmek kesinlikle yasaktır.\n\nErişme kontrollü karayolu (otoyol), özellikle transit trafiğe tahsis edilmiş, belirli yerler ve şartlar dışında giriş-çıkışın yasaklandığı yoldur. Otoyollara yayalar, hayvanlar, motorsuz taşıtlar (bisiklet, at arabası), lastik tekerlekli traktörler (LTT) ve iş makineleri kesinlikle giremez.\n\nAna yol, ana trafiğe açık olan ve bunu kesen karayolundaki trafiğin bu yolu geçerken veya bu yola girerken ilk geçiş hakkını vermesi gereken yoldur. Tali yol ise genel olarak üzerindeki trafik yoğunluğu bakımından bağlandığı yoldan daha az önemde olan yoldur. Geçiş yolu ise araçların bir mülke (ev, garaj, akaryakıt istasyonu) girip çıkması için yapılmış olan yolun karayoluna bağlanan kısmıdır.",
+          "Bölünmüş karayolu, bir yöndeki trafiğe ait taşıt yolunun bir ayırıcı (refüj, bariyer veya çift devamlı çizgi) ile diğer taşıt yolundan ayrılmasıyla oluşan yoldur. Bölünmüş yolda karşı şeride geçmek kesinlikle yasaktır.\n\nErişme kontrollü karayolu (otoyol), özellikle transit trafiğe tahsis edilmiş, belirli yerler ve şartlar dışında giriş-çıkışın yasaklandığı yoldur. Otoyollara yayalar, hayvanlar, motorsuz taşıtlar (bisiklet, at arabası), lastik tekerlekli traktörler (LTT) ve iş makineleri giremez (iş makinesi yalnızca yolu işleten kuruluşun izniyle girebilir).\n\nAna yol, ana trafiğe açık olan ve bunu kesen karayolundaki trafiğin bu yolu geçerken veya bu yola girerken ilk geçiş hakkını vermesi gereken yoldur. Tali yol ise genel olarak üzerindeki trafik yoğunluğu bakımından bağlandığı yoldan daha az önemde olan yoldur. Geçiş yolu ise araçların bir mülke (ev, garaj, akaryakıt istasyonu) girip çıkması için yapılmış olan yolun karayoluna bağlanan kısmıdır.",
         sinavTuzagi:
           "Otoyollarda duraklamak, park etmek, geri gitmek ve U dönüşü yapmak kesinlikle yasaktır. Zorunlu arıza hâlinde araç yalnızca sağ emniyet şeridine çekilir.",
       },
@@ -219,7 +219,7 @@ export const TRAFIK_KONULARI: Konu[] = [
       {
         baslik: "Kontrolsüz Kavşaklarda İlk Geçiş Hakkı Kuralları",
         metin:
-          "Trafik polisi, ışık veya levha bulunmayan (kontrolsüz) kavşaklarda MEB sınavlarının en sık çıkan kuralları sırasıyla uygulanır:\n\n1. Bütün sürücüler doğru geçmekte olan TRAMVAYLARA ve bu yoldan geçen diğer araçlara yol verir.\n2. BÖLÜNMÜŞ YOLA çıkan araçlar, bu yoldan geçen araçlara yol verir.\n3. TALİ YOLDAN ana yola çıkanlar, ana yoldan geçenlere yol verir.\n4. GEÇİŞ YOLUNDAN (mülk, garaj, benzinlik) karayoluna çıkanlar, karayolundakilere yol verir.\n5. DÖNEL KAVŞAK dışındaki araçlar, dönel kavşak İÇİNDEKİ araçlara yol verir.\n6. MOTORSUZ TAŞITLAR (bisiklet, at arabası), LASTİK TEKERLEKLİ TRAKTÖR (LTT) ve İŞ MAKİNELERİ diğer tüm motorlu taşıtlara yol verir.\n7. DÖNÜŞ YAPAN sürücüler, doğru geçmekte olan araçlara (ve dönüş yönündeki yaya/bisikletlilere) yol verir.\n8. Yukarıdaki şartlar eşitse, HERKES SAĞINDAN GELEN ARACA ilk geçiş hakkını verir!",
+          "Trafik polisi, ışık veya levha bulunmayan (kontrolsüz) kavşaklarda MEB sınavlarının en sık çıkan kuralları sırasıyla uygulanır:\n\n1. Bütün sürücüler doğru geçmekte olan TRAMVAYLARA ve bu yoldan geçen diğer araçlara yol verir.\n2. BÖLÜNMÜŞ YOLA çıkan araçlar, bu yoldan geçen araçlara yol verir.\n3. TALİ YOLDAN ana yola çıkanlar, ana yoldan geçenlere yol verir.\n4. GEÇİŞ YOLUNDAN (mülk, garaj, benzinlik) karayoluna çıkanlar, karayolundakilere yol verir.\n5. DÖNEL KAVŞAK dışındaki araçlar, dönel kavşak İÇİNDEKİ araçlara yol verir.\n6. DÖNÜŞ YAPAN sürücüler, doğru geçmekte olan araçlara (ve dönüş yönündeki yaya/bisikletlilere) yol verir.\n7. MOTORSUZ TAŞITLAR (bisiklet, at arabası) motorlu araçlara; LASTİK TEKERLEKLİ TRAKTÖR (LTT) ve İŞ MAKİNELERİ diğer motorlu araçlara yol verir.\n8. Yukarıdaki şartlar eşitse, HERKES SAĞINDAN GELEN ARACA ilk geçiş hakkını verir!",
         sinavTuzagi:
           "Kavşak sorularında önce 4 şeye bak: 1) Levha (DUR/YOL VER) var mı? 2) Traktör/iş makinesi/motorsuz araç var mı? 3) Dönen araç var mı? 4) Kalan eşit araçlarda kimin sağı boşsa o İLK geçer!",
       },
@@ -240,7 +240,7 @@ export const TRAFIK_KONULARI: Konu[] = [
       },
     ],
     anahtarNoktalar: [
-      "CİPS sırası: 1-Cankurtaran/Organ Nakil, 2-İtfaiye, 3-Polis/Zabıta, 4-Sivil Savunma.",
+      "CİPS sırası: 1-Cankurtaran/Organ Nakil, 2-İtfaiye, 3-Polis/Zabıta, 4-Afet ve acil durum araçları (AFAD).",
       "Cenaze aracının geçiş üstünlüğü yoktur; görev + siren/tepe lambası şarttır.",
       "Kontrolsüz kavşakta tramvay, ana yol, dönel kavşak içi ve düz giden önceliklidir.",
       "Traktör (LTT), iş makinesi ve motorsuz taşıtlar diğer motorlu araçlara yol verir.",
@@ -261,7 +261,7 @@ export const TRAFIK_KONULARI: Konu[] = [
       {
         baslik: "Araç Türlerine Göre Güncel Yasal Hız Sınırları",
         metin:
-          "Hız sınırları, yolun sınıfına (yerleşim içi, şehirler arası çift yönlü, bölünmüş yol, otoyol) ve aracın türüne göre belirlenir. Türkiye'de otomobiller için KGM otoyollarında hız sınırı 130 km/s, Yap-İşlet-Devret (YİD) otoyollarında ise 140 km/s olarak uygulanmaktadır. Okul, hastane ve yaya yoğunluklu bölgelerde levha ile 30 km/s sınırı getirilir.\n\nOtoyollarda asgari (en az) hız sınırı 40 km/s, şehirler arası normal yollarda ise 15 km/s'dir. Römork veya yarı römork takılı araçlar, kendi sınıfının azami hız sınırından 10 km/s daha düşük hızla gitmek zorundadır. Hız denetimlerinde mevzuat gereği %10 tolerans uygulanır.",
+          "Hız sınırları, yolun sınıfına (yerleşim içi, şehirler arası çift yönlü, bölünmüş yol, otoyol) ve aracın türüne göre belirlenir. Türkiye'de otomobiller için KGM otoyollarında hız sınırı 130 km/s, Yap-İşlet-Devret (YİD) otoyollarında ise 140 km/s olarak uygulanmaktadır. Okul, hastane ve yaya yoğunluklu bölgelerde levha ile daha düşük bir sınır (çoğunlukla 30 km/s) getirilebilir.\n\nOtoyollarda asgari (en az) hız sınırı 40 km/s, şehirler arası normal yollarda ise 15 km/s'dir. Römork veya yarı römork takılı araçlar, kendi sınıfının azami hız sınırından 10 km/s daha düşük hızla gitmek zorundadır. Hız cezası 2026'dan beri sınırın kaç km/s aşıldığına göre kesilir. Yerleşim yeri içinde 46, dışında 51 km/s ve üzeri aşımda sürücü belgesi de 30, 60 veya 90 gün geri alınır.",
         gorsel: "hiz-tablosu",
         tablo: {
           baslik: "KTK Güncel Azami Hız Sınırları (km/s)",
@@ -296,7 +296,7 @@ export const TRAFIK_KONULARI: Konu[] = [
     ],
     anahtarNoktalar: [
       "Otomobil hız sınırları: 50 (yerleşim) / 90 (çift yön) / 110 (bölünmüş) / 130 (KGM) - 140 (YİD otoyol).",
-      "Okul ve hastane önlerinde hız sınırı 30 km/s, otoyolda asgari hız 40 km/s'dir.",
+      "Okul ve hastane önlerinde levhadaki sınıra (çoğunlukla 30 km/s) uyulur; otoyolda asgari hız 40 km/s'dir.",
       "Tehlikeli madde taşıyan araç: 30/50/60/70 km/s ve en az 50 metre takip mesafesi.",
       "Takip mesafesi = Hız ÷ 2 metre = 2 saniye (88-89 kuralı).",
       "Çekme: halat max 5 m (20 km/s); freni bozuk araçta max 1 m çeki demiri (15 km/s), yolcu alınmaz.",
@@ -364,7 +364,8 @@ export const TRAFIK_KONULARI: Konu[] = [
             ["Yangın musluğu & bina giriş-çıkışı", "5 metre"],
             ["Alt/üst geçit ve köprü", "10 metre"],
             ["Otobüs / tramvay durak levhası", "15 metre"],
-            ["Arıza reflektörü (yerleşim içi / dışı)", "30 m / 150 m"],
+            ["Arıza reflektörü (görülebileceği mesafe)", "150 metre"],
+            ["Reflektörün araca uzaklığı (viraj / tepe üstü)", "En az 30 metre"],
             ["Kavşak / tepe / viraj (yerleşim dışı)", "100 metre"],
           ],
         },
@@ -372,7 +373,7 @@ export const TRAFIK_KONULARI: Konu[] = [
       {
         baslik: "Eğimli (Yokuş) Yollarda Doğru Park Tekniği",
         metin:
-          "Eğimli yollarda park ederken el freninin boşalması ihtimaline karşı tekerlek yönü ve vites seçimi hayati önem taşır:\n\n• Yokuş YUKARI Park: Motor durdurulur, el freni çekilir, vites 1. VİTESE (otomatikte P) alınır ve ön tekerlekler YOLA DOĞRU (sola) çevrilir. Böylece araç geriye kayarsa sağ ön lastik kaldırıma yaslanıp aracı durdurur.\n• Yokuş AŞAĞI Park: Motor durdurulur, el freni çekilir, vites GERİ VİTESE (R) alınır ve ön tekerlekler KALDIRIMA DOĞRU (sağa) çevrilir. Araç öne kayarsa lastik kaldırıma dayanır.\n• Yerleşim Dışında Gece Park: Araç mümkünse taşıt yolu dışına (banket dışına) alınır; zorunlu olarak yol kenarında bırakılırsa park lambaları yakılır ve gerekli hâlde reflektör konur.",
+          "Eğimli yollarda park ederken el freninin boşalması ihtimaline karşı tekerlek yönü ve vites seçimi hayati önem taşır:\n\n• Yokuş YUKARI Park: Motor durdurulur, el freni çekilir ve vites 1. VİTESE (otomatikte P) alınır. Kaldırım varsa ön tekerlekler YOLA DOĞRU (sola) çevrilir; araç geriye kayarsa ön lastik kaldırıma yaslanıp aracı durdurur. Kaldırım yoksa tekerlekler SAĞA çevrilir.\n• Yokuş AŞAĞI Park: Motor durdurulur, el freni çekilir, vites GERİ VİTESE (R) alınır ve ön tekerlekler KALDIRIMA DOĞRU (sağa) çevrilir. Araç öne kayarsa lastik kaldırıma dayanır.\n• Yerleşim Dışında Gece Park: Araç mümkünse taşıt yolu dışına (banket dışına) alınır; zorunlu olarak yol kenarında bırakılırsa park lambaları yakılır ve gerekli hâlde reflektör konur.",
         gorsel: "park-egim",
         egitmenNotu:
           "Kaldırımsız bir yokuşta park ediyorsan tekerlekleri her iki durumda da yolun dışına (sağa) çevir ki kayarsa trafiğin içine girmesin!",
@@ -382,8 +383,8 @@ export const TRAFIK_KONULARI: Konu[] = [
       "Duraklama en fazla 5 dakikadır; aşarsa park sayılır.",
       "Duraklamanın yasak olduğu her yerde park da yasaktır.",
       "Kavşak/yangın musluğu/giriş-çıkışa 5 m, durak levhasına 15 m, yerleşim dışı kavşağa 100 m yaklaşma.",
-      "Yokuş yukarı park: tekerlekler YOLA (sola) + 1. vites; yokuş aşağı: tekerlekler KALDIRIMA (sağa) + geri vites.",
-      "Arıza reflektörü yerleşim içinde 30 m, yerleşim dışında 150 m mesafeden görünecek şekilde konur.",
+      "Yokuş yukarı park: 1. vites (kaldırım varsa tekerlek yola, yoksa sağa); yokuş aşağı: geri vites + tekerlek sağa (kaldırıma).",
+      "Arıza reflektörü 150 m'den görülecek şekilde konur; viraj ve tepe üstünde araçtan en az 30 m uzağa yerleştirilir.",
     ],
   },
   {
@@ -446,7 +447,7 @@ export const TRAFIK_KONULARI: Konu[] = [
       {
         baslik: "Sinyal, Dörtlü Flaşör ve Korna Kullanımı",
         metin:
-          "• Sinyal (Dönüş Işıkları): Sağa/sola dönüş, şerit değiştirme, sollama ve park manevralarından önce sinyal verilmesi zorunludur. Sinyal yerleşim yeri içinde en az 30 metre, yerleşim yeri dışında en az 150 metre önce verilmeli ve manevra bitince hemen kapatılmalıdır.\n• Dörtlü İkaz Flaşörleri: Yalnızca arıza, kaza, çekilme veya ani trafik duruşu gibi tehlike durumlarında diğer sürücüleri uyarmak için kullanılır. Park yasağı olan yerde 'hemen döneceğim' bahanesiyle dörtlü yakıp beklemek veya normal seyirde dörtlü yakmak yanlıştır.\n• Sesli Uyarı (Korna): Yalnızca yakın bir tehlikeyi önlemek için kısa süreli kullanılır. Yerleşim içi gereksiz korna, okul/hastane çevresi korna ve gece korna kullanımı yasaktır.",
+          "• Sinyal (Dönüş Işıkları): Sağa/sola dönüş, şerit değiştirme, sollama ve park manevralarından önce sinyal verilmesi zorunludur. Sinyal önceden, uygun bir mesafede verilmeli; manevra boyunca sürmeli ve biter bitmez kapatılmalıdır. (Kavşağa yerleşim yerinde 30, dışında 150 metre kala şerit değiştirmek yasaktır; sinyali bu yüzden daha önce ver.)\n• Dörtlü İkaz Flaşörleri: Yalnızca arıza, kaza, çekilme veya ani trafik duruşu gibi tehlike durumlarında diğer sürücüleri uyarmak için kullanılır. Park yasağı olan yerde 'hemen döneceğim' bahanesiyle dörtlü yakıp beklemek veya normal seyirde dörtlü yakmak yanlıştır.\n• Sesli Uyarı (Korna): Yalnızca yakın bir tehlikeyi önlemek için kısa süreli kullanılır. Yerleşim içi gereksiz korna, okul/hastane çevresi korna ve gece korna kullanımı yasaktır.",
         egitmenNotu:
           "Sinyal vermek sana geçiş önceliği kazandırmaz! Sinyal sadece niyetini bildirir; aynanı kontrol edip yolun boş olduğundan emin olduktan sonra manevraya başla.",
       },
@@ -455,7 +456,7 @@ export const TRAFIK_KONULARI: Konu[] = [
       "Kısa far 25 m (yeşil simge), uzun far 100 m (mavi simge) ileriyi aydınlatır.",
       "Karşıdan araç gelirken ve öndeki aracı takip ederken mutlaka kısa far kullanılır.",
       "Sis farı yalnızca sis, kar ve şiddetli yağmurda yakılır; açık havada yasaktır.",
-      "Sinyal yerleşim içinde 30 m, yerleşim dışında 150 m önce verilir.",
+      "Sinyal önceden verilir, manevra bitince kapatılır; kavşağa 30 m (yerleşim dışı 150 m) kala şerit değiştirilmez.",
       "Dörtlü flaşör arıza/kaza uyarısıdır; korna yalnızca tehlike anında kısa çalınır.",
     ],
   },
@@ -484,7 +485,7 @@ export const TRAFIK_KONULARI: Konu[] = [
       {
         baslik: "Emniyet Kemeri, Hava Yastığı, Çocuk Koltuğu ve Kask",
         metin:
-          "• Emniyet Kemeri: Kaza anında araçtan fırlamayı ve direksiyon/ön cama çarpmayı engelleyen en etkili pasif güvenlik donanımıdır. Şehir içi ve şehir dışı fark etmeksizin ÖN VE ARKA TÜM KOLTUKLARDA takılması zorunludur.\n• Baş Desteği (Kafalık): Arkadan çarpmalarda boynun geriye savrulmasını (kamçı/whiplash yaralanması) önler; üst hizası başın tepesi/kulak üst hizasına ayarlanmalıdır.\n• Hava Yastığı (Airbag): Yalnızca emniyet kemeri takılıyken tam koruma sağlar. Kemersiz yolcularda açılan hava yastığı ciddi yüz/göğüs yaralanmasına neden olabilir.\n• Çocuk Koruyucu Sistemleri (Oto Koltuğu): Boyu 135 cm'den kısa ve ağırlığı 36 kg'ın altındaki çocuklar arka koltukta boy/kilosuna uygun çocuk bağlama sisteminde taşınmalıdır. Bebek puseti ön yolcu koltuğuna ters bağlanacaksa ÖN HAVA YASTIĞI MUTLAKA DEVRE DIŞI bırakılmalıdır.\n• Kask ve Koruma Gözlüğü: Motosiklet ve mopedlerde hem sürücü hem de arkasındaki yolcu için standartlara uygun koruma başlığı (kask) ve gözlüğü zorunludur.",
+          "• Emniyet Kemeri: Kaza anında araçtan fırlamayı ve direksiyon/ön cama çarpmayı engelleyen en etkili pasif güvenlik donanımıdır. Şehir içi ve şehir dışı fark etmeksizin ÖN VE ARKA TÜM KOLTUKLARDA takılması zorunludur.\n• Baş Desteği (Kafalık): Arkadan çarpmalarda boynun geriye savrulmasını (kamçı/whiplash yaralanması) önler; üst hizası başın tepesi/kulak üst hizasına ayarlanmalıdır.\n• Hava Yastığı (Airbag): Yalnızca emniyet kemeri takılıyken tam koruma sağlar. Kemersiz yolcularda açılan hava yastığı ciddi yüz/göğüs yaralanmasına neden olabilir.\n• Çocuk Koruyucu Sistemleri (Oto Koltuğu): Boyu 150 cm'den kısa ve ağırlığı 36 kg'ın altındaki çocuklar boy/kilosuna uygun çocuk bağlama sisteminde taşınmalıdır. (Boyu 135 cm'den uzun çocuk arka koltukta emniyet kemeri kullanabilir.) Bebek puseti ön yolcu koltuğuna ters bağlanacaksa ÖN HAVA YASTIĞI MUTLAKA DEVRE DIŞI bırakılmalıdır.\n• Kask ve Koruma Gözlüğü: Motosiklet ve mopedlerde hem sürücü hem de arkasındaki yolcu için standartlara uygun koruma başlığı (kask) zorunludur; sürücü ayrıca koruma gözlüğü (ya da camlı kask) kullanır. Motosiklette koruyucu eldiven de zorunludur (Kasım 2025'te eklendi).",
         gorsel: "emniyet-kemeri",
         sinavTuzagi:
           "Ön koltukta hava yastığı aktifken ters bebek koltuğu bağlamak ölümcül tehlike yaratır! Ayrıca emniyet kemeri arka koltuklarda da yasal olarak zorunludur.",
@@ -494,7 +495,7 @@ export const TRAFIK_KONULARI: Konu[] = [
       "Dengeli hız, doğru vites, temiz hava filtresi ve doğru lastik basıncı yakıt ve emisyonu azaltır.",
       "Emniyet kemeri şehir içinde de ön ve arka tüm koltuklarda zorunludur.",
       "Hava yastığı yalnızca emniyet kemeri takılıyken tam koruma sağlar.",
-      "135 cm ve 36 kg altı çocuklar arka koltukta çocuk bağlama sisteminde taşınır.",
+      "150 cm'den kısa ve 36 kg altı çocuklar çocuk bağlama sisteminde taşınır.",
       "Motosiklet ve mopedlerde sürücü ve yolcu için kask takmak zorunludur.",
     ],
   },
@@ -536,23 +537,23 @@ export const TRAFIK_KONULARI: Konu[] = [
       {
         baslik: "Aday Sürücülük (Stajyer), Ceza Puanı ve Alkol Yaptırımları",
         metin:
-          "• Aday Sürücülük (2 Yıl): İlk kez sürücü belgesi alanlar 2 yıl boyunca aday sürücü sayılır. Bu 2 yılda; 75 CEZA PUANINI dolduran, 0.20 promil üzerinde alkollü araç kullanan, 3 kez kırmızı ışık / hız sınırı / emniyet kemeri / yaya önceliği ihlali yapan veya ölümle sonuçlanan kazada asli kusurlu olan aday sürücünün belgesi İPTAL EDİLİR (tekrar sürücü kursuna kayıt ve sınav gerekir).\n\n• Normal Sürücüde 100 Ceza Puanı: 1 yıl içinde 100 ceza puanını dolduran sürücünün belgesi 1. kez 2 ay geri alınır ve trafik adabı eğitimi zorunludur. Aynı yıl içinde 2. kez 100 puan dolarsa 4 ay geri alınır ve psikoteknik + psikiyatri muayenesi gerekir. Aynı yıl 3. kez dolarsa belge süresiz iptal edilir.\n\n• Alkol ve Uyuşturucu Yaptırımları: Hususi otomobilde sınır 0.50 promil; ticari araçlarda ve aday sürücülerde 0.20 promildir. 5 yıl içinde alkollü araç kullanmada: 1. kez 6 AY, 2. kez 2 YIL, 3. ve üzeri kez 5 YIL belgeye el konur. Alkol/uyuşturucu testini reddetmenin cezası 2 YIL belge geri almadır. Uyuşturucu/uyarıcı madde etkisinde araç kullanmada belge 5 YIL geri alınır. 1.00 promil üzerinde alkol tespitinde ayrıca adli (ceza davası) işlem uygulanır.",
+          "• Aday Sürücülük (2 Yıl): İlk kez sürücü belgesi alanlar 2 yıl boyunca aday sürücü sayılır. Bu 2 yılda; belgenin geçici geri alınmasını gerektiren BİR ihlal yapan, 75 CEZA PUANINI aşan, 0.20 promil üzerinde alkollü araç kullanan veya emniyet kemeri/kask ya da yayaya yol verme kurallarından birini 3 KEZ ihlal eden aday sürücünün belgesi İPTAL EDİLİR (tekrar sürücü kursu ve sınav gerekir). Bu kurallar Temmuz 2026'da değişti; eski kaynaklarda '3 kez kırmızı ışık veya hız ihlali' yazar.\n\n• Normal Sürücüde 100 Ceza Puanı: 1 yıl içinde 100 ceza puanını dolduran sürücünün belgesi 1. kez 2 ay geri alınır ve trafik adabı eğitimi zorunludur. Aynı yıl içinde 2. kez 100 puan dolarsa 4 ay geri alınır ve psikoteknik + psikiyatri muayenesi gerekir. Aynı yıl 3. kez dolarsa belge süresiz iptal edilir.\n\n• Alkol ve Uyuşturucu Yaptırımları: Hususi otomobilde sınır 0.50 promil; diğer bütün araçlarda (motosiklet, kamyonet, traktör, taksi…) ve aday sürücülerde 0.20 promildir. 5 yıl içinde alkollü araç kullanmada: 1. kez 6 AY, 2. kez 2 YIL, 3. ve üzeri kez 5 YIL belgeye el konur. Şubat 2026'dan beri alkol/uyuşturucu ölçümünü reddeden sürücünün belgesi 5 YIL geri alınır (önceden 2 yıldı). Uyuşturucu/uyarıcı madde etkisinde araç kullananın belgesi İPTAL edilir; en az 5 yıl sonra kurs ve sınavla yeniden alınabilir. 1.00 promil üzerinde alkol tespitinde ayrıca adli (ceza davası) işlem uygulanır.",
         sinavTuzagi:
           "Aday sürücüde sınırlar çok keskindir: Süre 2 YIL, ceza puanı 75 PUAN, alkol sınırı 0.20 PROMİL! Normal sürücüde 100 puan ve 0.50 promil ile sakın karıştırma.",
       },
       {
         baslik: "Trafik Kazalarında Asli Kusur Sayılan Hâller",
         metin:
-          "KTK'ya göre aşağıdaki ihlaller bir kazaya sebep olduğunda sürücü doğrudan ASLİ KUSURLU sayılır:\n1. Kırmızı ışıkta veya trafik polisinin dur işaretinde geçmek\n2. Taşıt giremez / tek yönlü yola ters yönden girmek\n3. Arkadan çarpmak (takip mesafesine uymamak)\n4. Geçme yasağı olan yerlerde öndeki aracı sollamak\n5. Kavşaklarda geçiş önceliğine uymamak ve dönüş kurallarını ihlal etmek\n6. Şerit izleme ve değiştirme kurallarına uymamak\n7. Kurallara uygun park etmiş araçlara çarpmak.",
+          "KTK 84. maddede sayılan hâllerde sürücü ASLİ KUSURLU sayılır. Başlıcaları:\n1. Kırmızı ışıkta veya trafik polisinin dur işaretinde geçmek\n2. Taşıt giremez / tek yönlü yola ters yönden girmek\n3. Arkadan çarpmak (takip mesafesine uymamak)\n4. Geçme yasağı olan yerlerde öndeki aracı sollamak\n5. Kavşaklarda geçiş önceliğine uymamak ve dönüş kurallarını ihlal etmek\n6. Şerit izleme ve değiştirme kurallarına uymamak\n7. Dar yolda geçiş önceliğine uymamak\n8. Yerleşim yeri dışında zorunlu hâller dışında taşıt yolunda park etmek veya duraklamak\n9. Kurallara uygun park etmiş araçlara çarpmak.",
       },
     ],
     anahtarNoktalar: [
       "Zorunlu trafik sigortası 3. şahıs zararını karşılar; kasko isteğe bağlıdır.",
       "Otomobil muayenesi ilk 3 yıl + 2 yılda bir; ticari araçlar her yıl muayeneye girer.",
       "B sınıfı ehliyet 10 yıl, C ve D sınıfları 5 yıl geçerlidir.",
-      "Aday sürücülük 2 yıldır: 75 puan veya 0.20 promil üstünde belge iptal edilir.",
+      "Aday sürücülük 2 yıldır: 75 puan aşılırsa, 0.20 promil geçilirse veya belge geri alma gerektiren tek ihlalde belge iptal edilir.",
       "1 yılda 100 ceza puanı: 1. kez 2 ay, 2. kez 4 ay (+psikoteknik), 3. kez iptal.",
-      "Alkol (5 yılda): 1. kez 6 ay, 2. kez 2 yıl, 3. kez 5 yıl; testi reddetme 2 yıl el koymadır.",
+      "Alkol (5 yılda): 1. kez 6 ay, 2. kez 2 yıl, 3. kez 5 yıl. Ölçümü reddetme 5 yıl geri alma, uyuşturucu ise iptaldir.",
     ],
   },
 ];
