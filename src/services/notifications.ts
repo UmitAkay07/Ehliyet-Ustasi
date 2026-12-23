@@ -1,7 +1,9 @@
-import { Platform } from "react-native";
+import { Linking, Platform } from "react-native";
 import * as Notifications from "expo-notifications";
 import { sinavGunKalan } from "@/utils/gununSorusu";
 import { gunSaati, planBildirimleri } from "@/utils/bildirimPlani";
+import { bildirimKimligi } from "@/utils/bildirimRotasi";
+import type { BildirimHedefi } from "@/utils/bildirimRotasi";
 import { gunPlanlari } from "./planGunleri";
 
 const SINAV_BILDIRIM_SAAT = 13;
@@ -60,6 +62,31 @@ export async function bildirimIzniVarMi(): Promise<boolean> {
   return mevcut.status === "granted";
 }
 
+export type BildirimIzinDurumu = "acik" | "sorulabilir" | "ayarlardan";
+
+/** "ayarlardan": kullanıcı daha önce reddetti, sistem bir daha sormaz; izin yalnızca telefonun ayarlarından açılır */
+export async function bildirimIzinDurumu(): Promise<BildirimIzinDurumu> {
+  if (Platform.OS === "web") return "ayarlardan";
+  const { status, canAskAgain } = await Notifications.getPermissionsAsync();
+  if (status === "granted") return "acik";
+  return canAskAgain ? "sorulabilir" : "ayarlardan";
+}
+
+/** Telefonun ayarlarında bu uygulamanın bildirim sayfası (açılamazsa uygulama bilgisi sayfası) */
+export async function bildirimAyarlariniAc(): Promise<void> {
+  if (Platform.OS === "android") {
+    try {
+      await Linking.sendIntent("android.settings.APP_NOTIFICATION_SETTINGS", [
+        { key: "android.provider.extra.APP_PACKAGE", value: "com.ehliyetustasi.app" },
+      ]);
+      return;
+    } catch (e) {
+      console.warn("[bildirim] ayar sayfası açılamadı:", String(e));
+    }
+  }
+  await Linking.openSettings();
+}
+
 /** Sistem bildirim izni diyaloğunu açar (yalnızca kullanıcı eylemi sonrası çağır). */
 export async function bildirimIzniIste(): Promise<boolean> {
   if (Platform.OS === "web") return false;
@@ -94,6 +121,7 @@ interface BildirimIstegi {
   govde: string;
   kanal: "gunluk-motivasyon" | "sinav-geri-sayim";
   ses: boolean;
+  hedef: BildirimHedefi;
 }
 
 /** Aynı gün hep aynı mesaj (içerik değişmedikçe yeniden kurulum atlanabilsin), günden güne farklı */
@@ -126,6 +154,8 @@ function istekleriHazirla(sinavTarihi: string | null, simdi: number): BildirimIs
           govde: kalanMesaj(toplamKalan - i),
           kanal: "sinav-geri-sayim",
           ses: false,
+          // Sınav günü ana sayfa, öncesinde sınav provası
+          hedef: toplamKalan - i > 0 ? "prova" : "ana",
         });
       }
     }
@@ -182,8 +212,10 @@ export async function tumBildirimleriKur(
   const eskiler = await Notifications.getAllScheduledNotificationsAsync();
   sonKurulanImza = null;
 
+  const kurulumAni = Date.now();
   for (const istek of istekler) {
     await Notifications.scheduleNotificationAsync({
+      identifier: bildirimKimligi(istek.hedef, istek.zaman, kurulumAni),
       content: {
         title: istek.baslik,
         body: istek.govde,

@@ -29,8 +29,9 @@ test("sabah: tekrar varsa tekrar, yoksa soru hedefi ve motivasyon", () => {
   assert.deepEqual(sabahIcerigi(gun({ tekrar: 7 }), "m"), {
     baslik: "Bugün 7 tekrarın var",
     govde: "Unutmadan pekiştir, sonra 20 soruluk günlük hedefine geç.",
+    hedef: "tekrar",
   });
-  assert.deepEqual(sabahIcerigi(gun({ soruHedefi: 25 }), "m"), { baslik: "Bugünkü hedefin: 25 soru", govde: "m" });
+  assert.deepEqual(sabahIcerigi(gun({ soruHedefi: 25 }), "m"), { baslik: "Bugünkü hedefin: 25 soru", govde: "m", hedef: "testler" });
 });
 
 test("sabah: tekrar sayısı plan kartındaki gibi sınırlı", () => {
@@ -48,10 +49,12 @@ test("akşam: yalnızca hedef tamamlanmadıysa", () => {
   assert.deepEqual(aksamIcerigi(gun({ cozulen: 12 })), {
     baslik: "Hedefine 8 soru kaldı",
     govde: "Günü tamamlamak için birkaç dakika yeter.",
+    hedef: "testler",
   });
   assert.deepEqual(aksamIcerigi(gun({ tekrar: 4 })), {
     baslik: "Bugünkü 20 soru seni bekliyor",
     govde: "Sırada 4 tekrar da var. Birkaç dakika yeter.",
+    hedef: "testler",
   });
 });
 

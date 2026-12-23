@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -13,6 +13,7 @@ import { useAppStore } from "@/store/useAppStore";
 import { konuBul, konularByDers } from "@/data/konular";
 import { dersBul } from "@/data/dersler";
 import { sorularByKonu } from "@/data/sorular";
+import { kalanOkumaMs } from "@/utils/konuOkuma";
 import type { KonuTablo } from "@/types";
 
 function KonuTabloKarti({ tablo, vurgu }: { tablo: KonuTablo; vurgu: string }) {
@@ -113,13 +114,26 @@ export default function KonuDetayScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const konu = konuBul(id);
   const konuOkundu = useAppStore((s) => s.konuOkundu);
+  const okunmus = useAppStore((s) => Boolean(konu && s.okunanKonular[konu.id]));
   const [sesli, setSesli] = useState(false);
+  const [sonaGelinenKonu, setSonaGelinenKonu] = useState<string | null>(null);
+  const acilisZamani = useRef(Date.now());
 
   useEffect(() => {
-    if (konu) konuOkundu(konu.id);
+    acilisZamani.current = Date.now();
     Speech.stop();
     setSesli(false);
   }, [konu?.id]);
+
+  // Açılır açılmaz değil, sonuna kadar inilip okumaya yetecek süre geçince "okundu" sayılır
+  useEffect(() => {
+    if (!konu || sonaGelinenKonu !== konu.id) return;
+    const t = setTimeout(
+      () => konuOkundu(konu.id),
+      kalanOkumaMs(konu.okumaSuresiDk, Date.now() - acilisZamani.current)
+    );
+    return () => clearTimeout(t);
+  }, [konu, sonaGelinenKonu, konuOkundu]);
 
   useEffect(() => {
     seslendirmeHazirla();
@@ -182,7 +196,10 @@ export default function KonuDetayScreen() {
     try {
       seslendir(sesMetni, {
         rate: 0.92,
-        onDone: () => setSesli(false),
+        onDone: () => {
+          setSesli(false);
+          konuOkundu(konu.id); // sonuna kadar dinlemek de okumaktır
+        },
         onStopped: () => setSesli(false),
         onError: () => setSesli(false),
       });
@@ -194,6 +211,7 @@ export default function KonuDetayScreen() {
 
   return (
     <Screen
+      onSonaGelindi={() => setSonaGelinenKonu(konu.id)}
       footer={
         soruSayisi > 0 ? (
           <View
@@ -216,7 +234,7 @@ export default function KonuDetayScreen() {
     >
       <ScreenHeader
         title={ders.kisaAd}
-        subtitle={`Konu ${konuSirasi + 1}/${ayniDersKonular.length} · ${konu.okumaSuresiDk} dk`}
+        subtitle={`Konu ${konuSirasi + 1}/${ayniDersKonular.length} · ${konu.okumaSuresiDk} dk${okunmus ? " · Okundu" : ""}`}
         right={
           <Button
             label={sesli ? "Durdur" : "Dinle"}

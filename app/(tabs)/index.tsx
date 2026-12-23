@@ -206,7 +206,7 @@ export default function HomeScreen() {
         <View style={{ flexDirection: "row", gap: spacing.md }}>
           <HizliKutu
             ikon="clipboard-outline"
-            baslik="Prova Sınavı"
+            baslik="Sınav Provası"
             altBaslik="50 soru"
             bg={colors.primary}
             fg={colors.onPrimary}

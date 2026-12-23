@@ -52,3 +52,4 @@ export function useTheme(): Theme {
 
 export * from "./colors";
 export * from "./tokens";
+export { useEkranDuzeni } from "./useEkranDuzeni";

@@ -15,6 +15,12 @@ interface ScreenProps {
   kaydirmaIpucu?: boolean;
   /** Değişince sayfa başa döner (yeni soru uzun bir sorunun ortasından başlamasın); yalnızca kaydirmaIpucu ile */
   basaSarAnahtari?: string | number;
+  /** Sayfanın sonuna inilince (ya da sayfa zaten sığıyorsa) çağrılır; birden çok kez çağrılabilir */
+  onSonaGelindi?: () => void;
+  /** Ortalanan içeriğin en fazla genişliği */
+  maxGenislik?: number;
+  /** Kısa içerik de ekran boyunu doldursun (tablette dikey ortalama için) */
+  ekraniDoldur?: boolean;
 }
 
 export function Screen({
@@ -26,10 +32,13 @@ export function Screen({
   footer,
   kaydirmaIpucu = false,
   basaSarAnahtari,
+  onSonaGelindi,
+  maxGenislik = ICERIK_MAX_GENISLIK,
+  ekraniDoldur = false,
 }: ScreenProps) {
   const { colors, spacing } = useTheme();
   const insets = useSafeAreaInsets();
-  const ipucuKancasi = useKaydirIpucu();
+  const ipucuKancasi = useKaydirIpucu(onSonaGelindi);
 
   useEffect(() => {
     if (basaSarAnahtari !== undefined) ipucuKancasi.ref.current?.scrollTo({ y: 0, animated: false });
@@ -53,15 +62,15 @@ export function Screen({
   return (
     <SafeAreaView
       edges={edges}
-      style={{ flex: 1, width: "100%", maxWidth: ICERIK_MAX_GENISLIK, alignSelf: "center", backgroundColor: colors.background }}
+      style={{ flex: 1, width: "100%", maxWidth: maxGenislik, alignSelf: "center", backgroundColor: colors.background }}
     >
       {scroll ? (
         <View style={{ flex: 1 }}>
           <ScrollView
             ref={kaydirmaIpucu ? ipucuKancasi.ref : undefined}
-            {...(kaydirmaIpucu ? ipucuKancasi.scrollProps : {})}
+            {...(kaydirmaIpucu || onSonaGelindi ? ipucuKancasi.scrollProps : {})}
             showsVerticalScrollIndicator={false}
-            contentContainerStyle={{ paddingBottom: spacing.xxxl }}
+            contentContainerStyle={{ paddingBottom: spacing.xxxl, flexGrow: ekraniDoldur ? 1 : undefined }}
             keyboardShouldPersistTaps="handled"
           >
             {inner}

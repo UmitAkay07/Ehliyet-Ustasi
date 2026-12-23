@@ -7,7 +7,7 @@ import { Screen, ScreenHeader, Button, ProgressBar, ConfirmDialog, useKaydirIpuc
 import type { DialogButton } from "@/components/ui";
 import { SoruBileseni } from "@/components/SoruBileseni";
 import { ProvaOzeti } from "@/components/ProvaOzeti";
-import { useTheme, ICERIK_MAX_GENISLIK } from "@/theme";
+import { useTheme, useEkranDuzeni } from "@/theme";
 import { useAppStore } from "@/store/useAppStore";
 import { provaSorulariUret, soruBul } from "@/data/sorular";
 import { provaDetayKaydet } from "@/utils/provaSonuc";
@@ -28,6 +28,7 @@ export default function ProvaScreen() {
   const { colors, fontSize, fontFamily, spacing, radius } = useTheme();
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const { tablet, soruGenisligi } = useEkranDuzeni();
   const kaydirIpucu = useKaydirIpucu();
   const cevaplariIsle = useAppStore((s) => s.cevaplariIsle);
   const provaKaydet = useAppStore((s) => s.provaKaydet);
@@ -191,7 +192,7 @@ export default function ProvaScreen() {
       <Screen contentStyle={{ gap: spacing.xxl }}>
         <ScreenHeader title="Sınav Provası" />
         <Text style={{ color: colors.text, fontSize: 26, fontFamily: fontFamily.extrabold, letterSpacing: -0.5 }}>
-          Gerçek Sınav Provası
+          Sınava hazır mısın?
         </Text>
         <View style={{ borderTopWidth: 1, borderTopColor: colors.border }}>
           {[
@@ -245,7 +246,7 @@ export default function ProvaScreen() {
   const azaldi = kalan <= 5 * 60;
 
   return (
-    <SafeAreaView edges={["top"]} style={{ flex: 1, width: "100%", maxWidth: ICERIK_MAX_GENISLIK, alignSelf: "center", backgroundColor: colors.background }}>
+    <SafeAreaView edges={["top"]} style={{ flex: 1, width: "100%", maxWidth: soruGenisligi, alignSelf: "center", backgroundColor: colors.background }}>
       {/* iOS kenar kaydırması sınavı sormadan kapatmasın */}
       <Stack.Screen options={{ gestureEnabled: false }} />
       {/* Üst bar: süre + ilerleme */}
@@ -347,7 +348,7 @@ export default function ProvaScreen() {
         <ScrollView
           ref={kaydirIpucu.ref}
           {...kaydirIpucu.scrollProps}
-          contentContainerStyle={{ padding: spacing.lg, paddingBottom: 32 }}
+          contentContainerStyle={{ padding: spacing.lg, paddingBottom: 32, flexGrow: tablet ? 1 : undefined, justifyContent: "center" }}
           showsVerticalScrollIndicator={false}
         >
           <SoruBileseni
@@ -359,6 +360,7 @@ export default function ProvaScreen() {
             siraNo={index + 1}
             toplam={sorular.length}
             tohum={tohum}
+            tamEkran
           />
         </ScrollView>
         {kaydirIpucu.ipucu}

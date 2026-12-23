@@ -1,6 +1,6 @@
-import React, { useState } from "react";
-import { Pressable, ScrollView, Text, View, Modal, Linking } from "react-native";
-import { useRouter } from "expo-router";
+import React, { useCallback, useState } from "react";
+import { AppState, Pressable, ScrollView, Text, View, Modal, Linking } from "react-native";
+import { useFocusEffect, useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Calendar, LocaleConfig } from "react-native-calendars";
@@ -10,7 +10,8 @@ import { useOyun } from "@/store/useOyun";
 import { YOL_HARITASI_ONAYLI, yolIlerlemesi } from "@/data/yolHaritasi";
 import { genelIlerleme } from "@/utils/progress";
 import { tarihGoster } from "@/utils/gununSorusu";
-import { bildirimIzniVarMi, tumBildirimleriKur } from "@/services/notifications";
+import { bildirimAyarlariniAc, bildirimIzinDurumu, tumBildirimleriKur } from "@/services/notifications";
+import type { BildirimIzinDurumu } from "@/services/notifications";
 import { Card, ConfirmDialog } from "@/components/ui";
 import { magazayiAc } from "@/components/PuanIstegi";
 import type { DialogButton } from "@/components/ui";
@@ -180,14 +181,62 @@ export default function ProfilScreen() {
     });
   };
 
+  const [bildirimIzni, setBildirimIzni] = useState<BildirimIzinDurumu | null>(null);
+  const izniYenile = useCallback(async () => {
+    try {
+      setBildirimIzni(await bildirimIzinDurumu());
+    } catch (e) {
+      console.warn("[bildirim] izin okunamadı:", String(e));
+    }
+  }, []);
+
+  // Telefonun ayarlarından dönünce de "Açık/Kapalı" yazısı güncellensin
+  useFocusEffect(
+    useCallback(() => {
+      izniYenile();
+      const abone = AppState.addEventListener("change", (durum) => {
+        if (durum === "active") izniYenile();
+      });
+      return () => abone.remove();
+    }, [izniYenile])
+  );
+
+  const ayarlariOner = () =>
+    setDialog({
+      title: "Bildirimler kapalı",
+      message: "Hatırlatma gönderebilmemiz için telefonunun ayarlarından Ehliyet Ustası bildirimlerini açman gerekiyor.",
+      buttons: [
+        { text: "Şimdi değil", style: "cancel" },
+        { text: "Ayarları aç", onPress: () => { bildirimAyarlariniAc().catch(() => {}); } },
+      ],
+    });
+
+  const bildirimSatiri = async () => {
+    const izin = await bildirimIzinDurumu();
+    if (izin === "acik") {
+      await bildirimAyarlariniAc();
+      return;
+    }
+    if (izin === "ayarlardan") {
+      ayarlariOner();
+      return;
+    }
+    await tumBildirimleriKur(settings.sinavTarihi, { izinIste: true });
+    await izniYenile();
+  };
+
   const setTarih = async (day: { dateString: string }) => {
     const iso = new Date(day.dateString).toISOString();
     setSinavTarihi(iso);
     setTarihSeciciAcik(false);
 
     // Bildirim iznini yalnızca sınav tarihi seçilince (bağlamlı) iste — Apple 5.1.1
-    const izinVar = await bildirimIzniVarMi();
-    if (izinVar) {
+    const izin = await bildirimIzinDurumu();
+    if (izin === "ayarlardan") {
+      ayarlariOner();
+      return;
+    }
+    if (izin === "acik") {
       tumBildirimleriKur(iso, { izinIste: false }).catch((e) => console.warn("[bildirim] kurulamadı:", String(e)));
       return;
     }
@@ -199,7 +248,9 @@ export default function ProfilScreen() {
         {
           text: "İzin ver",
           onPress: () => {
-            tumBildirimleriKur(iso, { izinIste: true }).catch((e) => console.warn("[bildirim] kurulamadı:", String(e)));
+            tumBildirimleriKur(iso, { izinIste: true })
+              .then(izniYenile)
+              .catch((e) => console.warn("[bildirim] kurulamadı:", String(e)));
           },
         },
       ],
@@ -346,6 +397,14 @@ export default function ProfilScreen() {
             deger={temaMetin}
             onPress={toggleTema}
             ok={false}
+          />
+          <AyarSatiri
+            ikon="notifications"
+            ikonBg={colors.primarySoft}
+            ikonRenk={colors.primary}
+            baslik="Bildirimler"
+            deger={bildirimIzni === null ? undefined : bildirimIzni === "acik" ? "Açık" : "Kapalı"}
+            onPress={() => { bildirimSatiri().catch((e) => console.warn("[bildirim] ayar açılamadı:", String(e))); }}
           />
           <AyarSatiri
             ikon="mail"

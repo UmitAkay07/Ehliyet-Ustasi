@@ -156,7 +156,7 @@ export function gunlukPlanUret(g: PlanGirdisi): GunlukPlan {
     gorevler.push({
       id: "prova",
       tip: "prova",
-      baslik: g.bugunProva ? "Prova sınavı çözüldü" : "Prova sınavı çöz",
+      baslik: g.bugunProva ? "Sınav provası çözüldü" : "Sınav provası çöz",
       aciklama: "50 soru, 45 dakika",
       hedef: 1,
       yapilan: g.bugunProva ? 1 : 0,

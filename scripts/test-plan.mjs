@@ -128,7 +128,7 @@ test("prova: tarih yoksa haftalık; bugün çözüldüyse tamam olarak görünü
 
   const cozuldu = gunlukPlanUret(temel({ kalanGun: 30, bugunProva: true }));
   assert.equal(gorev(cozuldu, "prova").tamam, true);
-  assert.equal(gorev(cozuldu, "prova").baslik, "Prova sınavı çözüldü");
+  assert.equal(gorev(cozuldu, "prova").baslik, "Sınav provası çözüldü");
 });
 
 test("sınav tarihi geçmişse (negatif) tarihsiz gibi davranır", () => {

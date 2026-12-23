@@ -2,7 +2,7 @@ import React, { useRef, useState } from "react";
 import { Text, View } from "react-native";
 import { Screen, ScreenHeader, Button } from "@/components/ui";
 import { SoruBileseni } from "@/components/SoruBileseni";
-import { useTheme } from "@/theme";
+import { useTheme, useEkranDuzeni } from "@/theme";
 import { useAppStore, bugunAnahtar } from "@/store/useAppStore";
 import { gununSorusunuAl } from "@/utils/gununSorusu";
 import { soruBul } from "@/data/sorular";
@@ -10,6 +10,7 @@ import { usePuanIstegiTetikle } from "@/store/usePuanIstegi";
 
 export default function GununSorusuScreen() {
   const { colors, fontSize, fontFamily, spacing } = useTheme();
+  const { tablet, soruGenisligi } = useEkranDuzeni();
   // Gün, ekran açılırken sabitlenir: gece yarısını geçince cevap yanlış güne yazılmasın
   const [gun] = useState(() => bugunAnahtar());
   const [ilk] = useState(() => {
@@ -46,41 +47,44 @@ export default function GununSorusuScreen() {
   };
 
   return (
-    <Screen kaydirmaIpucu>
+    <Screen kaydirmaIpucu maxGenislik={soruGenisligi} ekraniDoldur={tablet}>
       <ScreenHeader title="Günün Sorusu" subtitle="Her gün bir yeni soru" />
 
       <Text style={{ fontFamily: fontFamily.regular, color: colors.textMuted, fontSize: fontSize.sm, lineHeight: 20 }}>
         Aynı gün içinde soru değişmez. Cevabın ilerlemene ve hata defterine işlenir.
       </Text>
 
-      <SoruBileseni
-        soru={soru}
-        secilenIndex={secilen}
-        cevaplandi={cevaplandi}
-        geriBildirimGoster={cevaplandi}
-        onSecim={(i) => {
-          if (!cevaplandi) setSecilen(i);
-        }}
-      />
+      <View style={{ gap: spacing.lg, flexGrow: tablet ? 1 : undefined, justifyContent: "center" }}>
+        <SoruBileseni
+          tamEkran
+          soru={soru}
+          secilenIndex={secilen}
+          cevaplandi={cevaplandi}
+          geriBildirimGoster={cevaplandi}
+          onSecim={(i) => {
+            if (!cevaplandi) setSecilen(i);
+          }}
+        />
 
-      {!cevaplandi ? (
-        <Button label="Cevabı Kontrol Et" onPress={cevapla} disabled={secilen == null} icon="checkmark-circle" />
-      ) : (
-        <View style={{ gap: spacing.sm, paddingTop: spacing.lg, borderTopWidth: 1, borderTopColor: colors.border }}>
-          <Text
-            style={{
-              color: dogruMu === null ? colors.text : dogruMu ? colors.success : colors.danger,
-              fontSize: fontSize.lg,
-              fontFamily: fontFamily.extrabold,
-            }}
-          >
-            {dogruMu === null ? "Bugünün sorusunu cevapladın" : dogruMu ? "Doğru!" : "Yanlış"}
-          </Text>
-          <Text style={{ fontFamily: fontFamily.regular, color: colors.textFaint, fontSize: fontSize.xs }}>
-            Yarın yeni bir günün sorusu seni bekliyor.
-          </Text>
-        </View>
-      )}
+        {!cevaplandi ? (
+          <Button label="Cevabı Kontrol Et" onPress={cevapla} disabled={secilen == null} icon="checkmark-circle" />
+        ) : (
+          <View style={{ gap: spacing.sm, paddingTop: spacing.lg, borderTopWidth: 1, borderTopColor: colors.border }}>
+            <Text
+              style={{
+                color: dogruMu === null ? colors.text : dogruMu ? colors.success : colors.danger,
+                fontSize: fontSize.lg,
+                fontFamily: fontFamily.extrabold,
+              }}
+            >
+              {dogruMu === null ? "Bugünün sorusunu cevapladın" : dogruMu ? "Doğru!" : "Yanlış"}
+            </Text>
+            <Text style={{ fontFamily: fontFamily.regular, color: colors.textFaint, fontSize: fontSize.xs }}>
+              Yarın yeni bir günün sorusu seni bekliyor.
+            </Text>
+          </View>
+        )}
+      </View>
     </Screen>
   );
 }

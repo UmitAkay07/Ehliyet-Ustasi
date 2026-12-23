@@ -4,12 +4,14 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import * as SystemUI from "expo-system-ui";
-import { Stack, useRouter, useSegments } from "expo-router";
+import { Stack, usePathname, useRouter, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { ThemeProvider, useTheme } from "@/theme";
 import { useAppStore } from "@/store/useAppStore";
 import { useHydration } from "@/store/useHydration";
+import * as Notifications from "expo-notifications";
 import { tumBildirimleriKur } from "@/services/notifications";
+import { bildirimRotasi, rotaAcilmali } from "@/utils/bildirimRotasi";
 import { widgetiGuncelle } from "@/widget/widgetiGuncelle";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { AcilisPerdesi, BrandBootScreen } from "@/components/BrandBootScreen";
@@ -41,6 +43,8 @@ function RootNavigator() {
   const sinavTarihi = useAppStore((s) => s.settings.sinavTarihi);
   const router = useRouter();
   const segments = useSegments();
+  const acikYol = usePathname();
+  const dokunulanBildirim = Notifications.useLastNotificationResponse();
   const mountTime = useRef(Date.now());
   const [hazir, setHazir] = useState(false);
   const [perdeAcik, setPerdeAcik] = useState(true);
@@ -83,6 +87,20 @@ function RootNavigator() {
     if (!hazir || !onboardingTamam) return;
     tumBildirimleriKur(sinavTarihi, { izinIste: false }).catch((e) => console.warn("[bildirim] kurulamadı:", String(e)));
   }, [hazir, onboardingTamam, sinavTarihi]);
+
+  // Bildirime dokununca anlattığı ekran açılır (uygulama kapalıyken dokunulduysa açılış bitince)
+  useEffect(() => {
+    if (!hazir || !onboardingTamam || !dokunulanBildirim) return;
+    const rota = bildirimRotasi(dokunulanBildirim.notification.request.identifier);
+    // Temizlenmezse aynı dokunuş sonraki çizimde ya da açılışta yeniden işlenir
+    Notifications.clearLastNotificationResponse();
+    if (!rota || !rotaAcilmali(rota, acikYol)) return;
+    if (!rota.startsWith("/(tabs)")) router.push(rota);
+    // dismissTo sekmelerin üstündeki sayfaları kapatır; üstte sayfa yoksa hiçbir şey yapmaz, o zaman navigate gerekir.
+    // Karar useSegments'e bağlanmaz: soğuk açılışta ilk çizimde boş gelir.
+    else if (router.canDismiss()) router.dismissTo(rota);
+    else router.navigate(rota);
+  }, [hazir, onboardingTamam, dokunulanBildirim, acikYol, router]);
 
   // Uygulama arka plana giderken widget'ı ve plan bildirimlerini güncel veriyle yenile (hata verirse uygulamayı etkilemez)
   useEffect(() => {

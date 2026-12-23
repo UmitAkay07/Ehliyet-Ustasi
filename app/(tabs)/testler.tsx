@@ -3,7 +3,7 @@ import { Pressable, Text, View, ScrollView, useWindowDimensions } from "react-na
 import { useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useTheme, ICERIK_MAX_GENISLIK } from "@/theme";
+import { useTheme, useEkranDuzeni, ICERIK_MAX_GENISLIK } from "@/theme";
 import { useAppStore } from "@/store/useAppStore";
 import { DERSLER } from "@/data/dersler";
 import { animasyonluSorular, sorularByDers, zorSorular } from "@/data/sorular";
@@ -16,6 +16,8 @@ const ALT_YAZI_ICIN_MIN_SATIR = 48;
 const SATIR_MIN = 40;
 const SATIR_MIN_KISA = 36;
 const SATIR_MAX = 64;
+/** Tablette satırlar uzar ki ekranın altı boş kalmasın */
+const SATIR_MAX_TABLET = 116;
 
 function TestSatiri({
   ikon,
@@ -39,6 +41,7 @@ function TestSatiri({
   onYukseklik?: (h: number) => void;
 }) {
   const { colors, fontSize, fontFamily, spacing } = useTheme();
+  const { tablet } = useEkranDuzeni();
   return (
     <Pressable
       onPress={onPress}
@@ -48,7 +51,7 @@ function TestSatiri({
       style={({ pressed }) => ({
         flex: 1,
         minHeight: kisa ? SATIR_MIN_KISA : SATIR_MIN,
-        maxHeight: SATIR_MAX,
+        maxHeight: tablet ? SATIR_MAX_TABLET : SATIR_MAX,
         flexDirection: "row",
         alignItems: "center",
         gap: spacing.md,
@@ -58,18 +61,18 @@ function TestSatiri({
         opacity: pressed ? 0.65 : 1,
       })}
     >
-      <Ionicons name={ikon} size={kisa ? 19 : 21} color={ikonRenk} />
+      <Ionicons name={ikon} size={tablet ? 28 : kisa ? 19 : 21} color={ikonRenk} />
       <View style={{ flex: 1 }}>
         <Text
           numberOfLines={1}
-          style={{ color: colors.text, fontSize: kisa ? fontSize.sm : fontSize.md - 0.5, fontFamily: fontFamily.extrabold }}
+          style={{ color: colors.text, fontSize: tablet ? fontSize.lg + 1 : kisa ? fontSize.sm : fontSize.md - 0.5, fontFamily: fontFamily.extrabold }}
         >
           {baslik}
         </Text>
         {altYaziGoster && (
           <Text
             numberOfLines={1}
-            style={{ color: colors.textFaint, fontSize: 11.5, fontFamily: fontFamily.semibold, marginTop: 1 }}
+            style={{ color: colors.textFaint, fontSize: tablet ? fontSize.sm + 1 : 11.5, fontFamily: fontFamily.semibold, marginTop: 1 }}
           >
             {altYazi}
           </Text>
@@ -81,7 +84,7 @@ function TestSatiri({
 }
 
 /**
- * Testler sekmesi. Üstteki Gerçek Sınav Provası kartı kompakt yatay düzende,
+ * Testler sekmesi. Üstteki Sınav Provası kartı kompakt yatay düzende,
  * alttaki 7 satır ise kalan ekran yüksekliğini eşit paylaşacak şekilde tasarlanmıştır;
  * böylece tüm telefon boyutlarında kaydırmadan tek bakışta sığar.
  */
@@ -138,11 +141,11 @@ export default function TestlerScreen() {
           )}
         </View>
 
-        {/* Kompakt Hero: Gerçek Sınav Provası — tek bakışta sığan modern kart */}
+        {/* Kompakt Hero: Sınav Provası — tek bakışta sığan modern kart */}
         <Pressable
           onPress={() => router.push("/prova")}
           accessibilityRole="button"
-          accessibilityLabel="Gerçek Sınav Provası, 50 soru, 45 dakika. Başla"
+          accessibilityLabel="Sınav Provası, 50 soru, 45 dakika. Başla"
           style={({ pressed }) => ({
             backgroundColor: colors.primary,
             borderRadius: 18,
@@ -191,7 +194,7 @@ export default function TestlerScreen() {
                   letterSpacing: -0.3,
                 }}
               >
-                Gerçek Sınav Provası
+                Sınav Provası
               </Text>
               {!cokKisa && (
                 <Text

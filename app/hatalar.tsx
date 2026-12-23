@@ -9,6 +9,7 @@ import { useTheme } from "@/theme";
 import { useAppStore } from "@/store/useAppStore";
 import { useTekrarDurumu } from "@/store/useTekrarDurumu";
 import { soruBul } from "@/data/sorular";
+import { hataTestiSec } from "@/utils/hataTesti";
 import type { Soru } from "@/types";
 
 function Ayirici() {
@@ -20,6 +21,7 @@ export default function HatalarScreen() {
   const { colors, fontSize, fontFamily, spacing, radius } = useTheme();
   const router = useRouter();
   const hatalar = useAppStore((s) => s.hatalar);
+  const cozulenSorular = useAppStore((s) => s.cozulenSorular);
   const hataSil = useAppStore((s) => s.hataSil);
   const tekrarBekleyen = useTekrarDurumu().simdiIds.length;
 
@@ -71,6 +73,12 @@ export default function HatalarScreen() {
     );
   }
 
+  const testSorulari = hataTestiSec(
+    hataSorulari,
+    (soru) => cozulenSorular[soru.id]?.tarih ?? hatalar[soru.id]?.eklenme ?? 0
+  );
+  const sonrayaKalan = hataSorulari.length - testSorulari.length;
+
   // Hata defteri yüzlerce soruya çıkabilir: kartlar ekrana yaklaştıkça çizilir
   return (
     <Screen
@@ -86,11 +94,16 @@ export default function HatalarScreen() {
             borderTopColor: colors.border,
           }}
         >
+          {sonrayaKalan > 0 ? (
+            <Text style={{ color: colors.textMuted, fontSize: fontSize.xs, fontFamily: fontFamily.semibold, textAlign: "center", marginBottom: spacing.sm }}>
+              Önce en eski {testSorulari.length} soru gelir, kalan {sonrayaKalan} soru sonraki testlerde.
+            </Text>
+          ) : null}
           <Button
-            label={`${hataSorulari.length} Yanlışı Tekrar Çöz`}
+            label={`${testSorulari.length} Yanlışı Tekrar Çöz`}
             icon="refresh"
             onPress={() => {
-              setCozmeSnapshot([...hataSorulari]);
+              setCozmeSnapshot(testSorulari);
               setMod("coz");
             }}
           />

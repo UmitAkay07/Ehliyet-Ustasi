@@ -1,7 +1,7 @@
 import React, { useMemo, useRef } from "react";
 import { Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { useTheme } from "@/theme";
+import { useTheme, useEkranDuzeni } from "@/theme";
 import type { Soru } from "@/types";
 import { TRAFIK_ISARETLERI } from "@/data/isaretler";
 import { IsaretGorseli } from "@/components/IsaretGorseli";
@@ -24,6 +24,8 @@ interface SoruBileseniProps {
   sahneOtomatik?: boolean;
   /** Şık sırası tohumu; verilmezse her açılışta yenisi üretilir (prova, sonuç ekranında aynı sırayı göstermek için verir) */
   tohum?: number;
+  /** Soru ekranı: tablette yazı ve levha büyür, geniş ekranda soru solda şıklar sağda durur (listelerde kapalı) */
+  tamEkran?: boolean;
 }
 
 const SIKLAR = ["A", "B", "C", "D", "E"];
@@ -38,8 +40,12 @@ export function SoruBileseni({
   toplam,
   sahneOtomatik = true,
   tohum,
+  tamEkran = false,
 }: SoruBileseniProps) {
   const { colors, fontSize, fontWeight, fontFamily, spacing, radius } = useTheme();
+  const duzen = useEkranDuzeni();
+  const buyuk = tamEkran && duzen.tablet;
+  const ikiSutun = tamEkran && duzen.ikiSutun;
   const gorselIsaret = soru.gorselIsaretId
     ? TRAFIK_ISARETLERI.find((i) => i.id === soru.gorselIsaretId)
     : undefined;
@@ -58,128 +64,126 @@ export function SoruBileseni({
     [soru.id, soru.secenekler, kullanilanTohum]
   );
 
-  return (
-    <View style={{ gap: spacing.lg }}>
-      {siraNo != null && toplam != null && (
-        <Text style={{ color: colors.textMuted, fontSize: fontSize.sm, fontFamily: fontFamily.semibold }}>
-          Soru {siraNo} / {toplam}
-        </Text>
+  const soruKarti = (
+    <View
+      style={{
+        backgroundColor: colors.surface,
+        borderRadius: radius.lg,
+        borderWidth: 1,
+        borderColor: colors.border,
+        padding: spacing.lg,
+        gap: spacing.md,
+      }}
+    >
+      {gorselIsaret && (
+        <View
+          style={{
+            alignItems: "center",
+            justifyContent: "center",
+            backgroundColor: colors.surfaceAlt,
+            borderRadius: radius.md,
+            paddingVertical: spacing.lg,
+            gap: spacing.sm,
+          }}
+        >
+          <IsaretGorseli isaretId={gorselIsaret.id} boyut={buyuk ? 168 : 88} />
+          <Text style={{ fontFamily: fontFamily.regular, color: colors.textFaint, fontSize: fontSize.xs }}>Trafik işareti</Text>
+        </View>
       )}
 
-      <View
-        style={{
-          backgroundColor: colors.surface,
-          borderRadius: radius.lg,
-          borderWidth: 1,
-          borderColor: colors.border,
-          padding: spacing.lg,
-          gap: spacing.md,
-        }}
-      >
-        {gorselIsaret && (
-          <View
+      {sahne ? <SenaryoSahnesi key={soru.id} sahne={sahne} otomatikOynat={sahneOtomatik} /> : null}
+
+      <Text style={{ color: colors.text, fontSize: buyuk ? fontSize.xl + 1 : fontSize.lg, fontFamily: fontFamily.semibold, lineHeight: buyuk ? 32 : 26 }}>
+        {soru.metin}
+      </Text>
+    </View>
+  );
+
+  const siklar = (
+    <View style={{ gap: spacing.md }}>
+      {sira.map((ozgunIndex, i) => {
+        const secenek = soru.secenekler[ozgunIndex];
+        const secili = secilenIndex === ozgunIndex;
+        const dogruSik = ozgunIndex === soru.dogruIndex;
+
+        let arkaPlan = colors.surface;
+        let kenar = colors.border;
+        let metinRengi = colors.text;
+        let ikon: { ad: any; renk: string } | null = null;
+
+        if (cevaplandi && geriBildirimGoster) {
+          if (dogruSik) {
+            arkaPlan = colors.successSoft;
+            kenar = colors.success;
+            metinRengi = colors.text;
+            ikon = { ad: "checkmark-circle", renk: colors.success };
+          } else if (secili && !dogruSik) {
+            arkaPlan = colors.dangerSoft;
+            kenar = colors.danger;
+            ikon = { ad: "close-circle", renk: colors.danger };
+          }
+        } else if (secili) {
+          arkaPlan = colors.primarySoft;
+          kenar = colors.primary;
+        }
+
+        return (
+          <Pressable
+            key={ozgunIndex}
+            disabled={cevaplandi && geriBildirimGoster}
+            onPress={() => onSecim(ozgunIndex)}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: secili, disabled: cevaplandi && geriBildirimGoster }}
+            accessibilityLabel={`${SIKLAR[i]} şıkkı: ${secenek}${
+              cevaplandi && geriBildirimGoster
+                ? dogruSik
+                  ? secili ? ". Senin cevabın, doğru" : ". Doğru cevap"
+                  : secili ? ". Senin cevabın, yanlış" : ""
+                : ""
+            }`}
             style={{
+              flexDirection: "row",
               alignItems: "center",
-              justifyContent: "center",
-              backgroundColor: colors.surfaceAlt,
+              gap: spacing.md,
+              backgroundColor: arkaPlan,
+              borderColor: kenar,
+              borderWidth: 1.5,
               borderRadius: radius.md,
-              paddingVertical: spacing.lg,
-              gap: spacing.sm,
+              padding: buyuk ? spacing.lg + 2 : spacing.md,
             }}
           >
-            <IsaretGorseli isaretId={gorselIsaret.id} boyut={88} />
-            <Text style={{ fontFamily: fontFamily.regular, color: colors.textFaint, fontSize: fontSize.xs }}>Trafik işareti</Text>
-          </View>
-        )}
-
-        {sahne ? <SenaryoSahnesi key={soru.id} sahne={sahne} otomatikOynat={sahneOtomatik} /> : null}
-
-        <Text style={{ color: colors.text, fontSize: fontSize.lg, fontFamily: fontFamily.semibold, lineHeight: 26 }}>
-          {soru.metin}
-        </Text>
-      </View>
-
-      <View style={{ gap: spacing.md }}>
-        {sira.map((ozgunIndex, i) => {
-          const secenek = soru.secenekler[ozgunIndex];
-          const secili = secilenIndex === ozgunIndex;
-          const dogruSik = ozgunIndex === soru.dogruIndex;
-
-          let arkaPlan = colors.surface;
-          let kenar = colors.border;
-          let metinRengi = colors.text;
-          let ikon: { ad: any; renk: string } | null = null;
-
-          if (cevaplandi && geriBildirimGoster) {
-            if (dogruSik) {
-              arkaPlan = colors.successSoft;
-              kenar = colors.success;
-              metinRengi = colors.text;
-              ikon = { ad: "checkmark-circle", renk: colors.success };
-            } else if (secili && !dogruSik) {
-              arkaPlan = colors.dangerSoft;
-              kenar = colors.danger;
-              ikon = { ad: "close-circle", renk: colors.danger };
-            }
-          } else if (secili) {
-            arkaPlan = colors.primarySoft;
-            kenar = colors.primary;
-          }
-
-          return (
-            <Pressable
-              key={ozgunIndex}
-              disabled={cevaplandi && geriBildirimGoster}
-              onPress={() => onSecim(ozgunIndex)}
-              accessibilityRole="radio"
-              accessibilityState={{ checked: secili, disabled: cevaplandi && geriBildirimGoster }}
-              accessibilityLabel={`${SIKLAR[i]} şıkkı: ${secenek}${
-                cevaplandi && geriBildirimGoster
-                  ? dogruSik
-                    ? secili ? ". Senin cevabın, doğru" : ". Doğru cevap"
-                    : secili ? ". Senin cevabın, yanlış" : ""
-                  : ""
-              }`}
+            <View
               style={{
-                flexDirection: "row",
+                width: 30,
+                height: 30,
+                borderRadius: 15,
+                backgroundColor: secili ? colors.primary : colors.surfaceAlt,
                 alignItems: "center",
-                gap: spacing.md,
-                backgroundColor: arkaPlan,
-                borderColor: kenar,
-                borderWidth: 1.5,
-                borderRadius: radius.md,
-                padding: spacing.md,
+                justifyContent: "center",
               }}
             >
-              <View
+              <Text
                 style={{
-                  width: 30,
-                  height: 30,
-                  borderRadius: 15,
-                  backgroundColor: secili ? colors.primary : colors.surfaceAlt,
-                  alignItems: "center",
-                  justifyContent: "center",
+                  color: secili ? colors.onPrimary : colors.textMuted,
+                  fontFamily: fontFamily.bold,
+                  fontSize: fontSize.sm,
                 }}
               >
-                <Text
-                  style={{
-                    color: secili ? colors.onPrimary : colors.textMuted,
-                    fontFamily: fontFamily.bold,
-                    fontSize: fontSize.sm,
-                  }}
-                >
-                  {SIKLAR[i]}
-                </Text>
-              </View>
-              <Text style={{ fontFamily: fontFamily.regular, color: metinRengi, fontSize: fontSize.md, flex: 1, lineHeight: 22 }}>
-                {secenek}
+                {SIKLAR[i]}
               </Text>
-              {ikon && <Ionicons name={ikon.ad} size={22} color={ikon.renk} />}
-            </Pressable>
-          );
-        })}
-      </View>
+            </View>
+            <Text style={{ fontFamily: fontFamily.regular, color: metinRengi, fontSize: buyuk ? fontSize.lg + 1 : fontSize.md, flex: 1, lineHeight: buyuk ? 26 : 22 }}>
+              {secenek}
+            </Text>
+            {ikon && <Ionicons name={ikon.ad} size={22} color={ikon.renk} />}
+          </Pressable>
+        );
+      })}
+    </View>
+  );
 
+  const geriBildirim = (
+    <>
       {cevaplandi && geriBildirimGoster && (
         <View
           style={{
@@ -197,7 +201,7 @@ export function SoruBileseni({
             <Text style={{ color: colors.text, fontFamily: fontFamily.bold, marginBottom: 4 }}>
               Açıklama
             </Text>
-            <Text style={{ fontFamily: fontFamily.regular, color: colors.text, fontSize: fontSize.sm, lineHeight: 21 }}>
+            <Text style={{ fontFamily: fontFamily.regular, color: colors.text, fontSize: buyuk ? fontSize.md + 1 : fontSize.sm, lineHeight: buyuk ? 25 : 21 }}>
               {soru.aciklama}
             </Text>
             {soru.dersId === "ilkyardim" ? (
@@ -226,7 +230,7 @@ export function SoruBileseni({
             <Text style={{ color: colors.text, fontFamily: fontFamily.bold, marginBottom: 4 }}>
               Seçtiğin şık neden yanlış?
             </Text>
-            <Text style={{ fontFamily: fontFamily.regular, color: colors.text, fontSize: fontSize.sm, lineHeight: 21 }}>{yanlisNedeni}</Text>
+            <Text style={{ fontFamily: fontFamily.regular, color: colors.text, fontSize: buyuk ? fontSize.md + 1 : fontSize.sm, lineHeight: buyuk ? 25 : 21 }}>{yanlisNedeni}</Text>
           </View>
         </View>
       ) : null}
@@ -246,10 +250,36 @@ export function SoruBileseni({
           <Ionicons name="key" size={20} color={colors.warning} style={{ marginTop: 2 }} />
           <View style={{ flex: 1 }}>
             <Text style={{ color: colors.text, fontFamily: fontFamily.bold, marginBottom: 4 }}>Akılda kalsın</Text>
-            <Text style={{ fontFamily: fontFamily.regular, color: colors.text, fontSize: fontSize.sm, lineHeight: 21 }}>{tuzak.ipucu}</Text>
+            <Text style={{ fontFamily: fontFamily.regular, color: colors.text, fontSize: buyuk ? fontSize.md + 1 : fontSize.sm, lineHeight: buyuk ? 25 : 21 }}>{tuzak.ipucu}</Text>
           </View>
         </View>
       ) : null}
+    </>
+  );
+
+  return (
+    <View style={{ gap: spacing.lg }}>
+      {siraNo != null && toplam != null && (
+        <Text style={{ color: colors.textMuted, fontSize: fontSize.sm, fontFamily: fontFamily.semibold }}>
+          Soru {siraNo} / {toplam}
+        </Text>
+      )}
+
+      {ikiSutun ? (
+        <View style={{ flexDirection: "row", alignItems: "flex-start", gap: spacing.xl }}>
+          <View style={{ flex: 1, gap: spacing.lg }}>
+            {soruKarti}
+            {geriBildirim}
+          </View>
+          <View style={{ flex: 1 }}>{siklar}</View>
+        </View>
+      ) : (
+        <>
+          {soruKarti}
+          {siklar}
+          {geriBildirim}
+        </>
+      )}
     </View>
   );
 }

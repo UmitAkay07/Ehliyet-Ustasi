@@ -156,7 +156,7 @@ export function rozetleriHesapla(g: OyunGirdisi): Rozet[] {
     rozet("seri-3", "3 Gün Seri", "3 gün art arda çalış", "flame", g.enUzunSeri, 3),
     rozet("seri-7", "Haftalık Seri", "7 gün art arda çalış", "flame", g.enUzunSeri, 7),
     rozet("seri-30", "Aylık Seri", "30 gün art arda çalış", "flame", g.enUzunSeri, 30),
-    rozet("ilk-prova", "İlk Prova", "İlk prova sınavını bitir", "clipboard", g.provaSayisi, 1),
+    rozet("ilk-prova", "İlk Prova", "İlk sınav provanı bitir", "clipboard", g.provaSayisi, 1),
     rozet("prova-gecti", "Geçtin!", "Provada 70 puan ve üzeri al", "ribbon", g.gecilenProva, 1),
     rozet("prova-90", "90 Üstü", "Provada 90 puan ve üzeri al", "medal", g.enYuksekProva, 90),
     rozet("prova-100", "Kusursuz", "Provadan 100 puan al", "star", g.enYuksekProva, 100),

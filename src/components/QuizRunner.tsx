@@ -4,7 +4,7 @@ import { useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Screen, ScreenHeader, Button, ProgressBar, ProgressRing } from "@/components/ui";
 import { SoruBileseni } from "@/components/SoruBileseni";
-import { useTheme } from "@/theme";
+import { useTheme, useEkranDuzeni } from "@/theme";
 import { useAppStore } from "@/store/useAppStore";
 import { usePuanIstegiTetikle } from "@/store/usePuanIstegi";
 import type { Soru } from "@/types";
@@ -19,6 +19,7 @@ interface QuizRunnerProps {
 
 export function QuizRunner({ sorular, baslik, altBaslik, yenidenBaslatilabilir = true }: QuizRunnerProps) {
   const { colors, fontSize, fontFamily, spacing, radius } = useTheme();
+  const { tablet, soruGenisligi } = useEkranDuzeni();
   const router = useRouter();
   const soruCevapla = useAppStore((s) => s.soruCevapla);
   const favoriler = useAppStore((s) => s.favoriler);
@@ -109,6 +110,8 @@ export function QuizRunner({ sorular, baslik, altBaslik, yenidenBaslatilabilir =
   return (
     <Screen
       kaydirmaIpucu
+      maxGenislik={soruGenisligi}
+      ekraniDoldur={tablet}
       basaSarAnahtari={index}
       footer={
         <View
@@ -142,32 +145,36 @@ export function QuizRunner({ sorular, baslik, altBaslik, yenidenBaslatilabilir =
         <ProgressBar progress={(index + (cevaplandi ? 1 : 0)) / sorular.length} height={6} />
       </View>
 
-      <Pressable
-        onPress={() => favoriDegistir(soru.id)}
-        hitSlop={8}
-        accessibilityRole="button"
-        accessibilityLabel={favoriler?.[soru.id] ? "Favorilerden çıkar" : "Favorilere ekle"}
-        style={{ flexDirection: "row", alignItems: "center", alignSelf: "flex-end", gap: 6 }}
-      >
-        <Ionicons
-          name={favoriler?.[soru.id] ? "star" : "star-outline"}
-          size={20}
-          color={favoriler?.[soru.id] ? colors.warning : colors.textMuted}
-        />
-        <Text style={{ color: favoriler?.[soru.id] ? colors.warning : colors.textMuted, fontSize: fontSize.xs, fontFamily: fontFamily.bold }}>
-          {favoriler?.[soru.id] ? "Favori" : "Favorile"}
-        </Text>
-      </Pressable>
+      {/* Tablette soru, başlık ile alt düğme arasında ortalanır; altta büyük boşluk kalmaz */}
+      <View style={{ gap: spacing.lg, flexGrow: tablet ? 1 : undefined, justifyContent: "center" }}>
+        <Pressable
+          onPress={() => favoriDegistir(soru.id)}
+          hitSlop={8}
+          accessibilityRole="button"
+          accessibilityLabel={favoriler?.[soru.id] ? "Favorilerden çıkar" : "Favorilere ekle"}
+          style={{ flexDirection: "row", alignItems: "center", alignSelf: "flex-end", gap: 6 }}
+        >
+          <Ionicons
+            name={favoriler?.[soru.id] ? "star" : "star-outline"}
+            size={20}
+            color={favoriler?.[soru.id] ? colors.warning : colors.textMuted}
+          />
+          <Text style={{ color: favoriler?.[soru.id] ? colors.warning : colors.textMuted, fontSize: fontSize.xs, fontFamily: fontFamily.bold }}>
+            {favoriler?.[soru.id] ? "Favori" : "Favorile"}
+          </Text>
+        </Pressable>
 
-      <SoruBileseni
-        soru={soru}
-        secilenIndex={secilen}
-        cevaplandi={cevaplandi}
-        geriBildirimGoster
-        onSecim={secim}
-        siraNo={index + 1}
-        toplam={sorular.length}
-      />
+        <SoruBileseni
+          soru={soru}
+          secilenIndex={secilen}
+          cevaplandi={cevaplandi}
+          geriBildirimGoster
+          onSecim={secim}
+          siraNo={index + 1}
+          toplam={sorular.length}
+          tamEkran
+        />
+      </View>
     </Screen>
   );
 }

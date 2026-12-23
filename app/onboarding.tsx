@@ -16,7 +16,7 @@ const OZELLIKLER: { ikon: IconName; baslik: string; altBaslik: string }[] = [
   { ikon: "book-outline", baslik: "32 Konu", altBaslik: "Çizgi film + animasyon" },
   { ikon: "help-circle-outline", baslik: `${TOPLAM_SORU} Soru`, altBaslik: "e-Sınav tarzında" },
   { ikon: "car-sport-outline", baslik: "8 Ders", altBaslik: "İnteraktif direksiyon" },
-  { ikon: "checkmark-done-outline", baslik: "Prova Sınavı", altBaslik: "Animasyonlu + görselli" },
+  { ikon: "checkmark-done-outline", baslik: "Sınav Provası", altBaslik: "Animasyonlu + görselli" },
 ];
 
 export default function OnboardingScreen() {
@@ -68,7 +68,7 @@ export default function OnboardingScreen() {
               maxWidth: 300,
             }}
           >
-            {TOPLAM_SORU} soruluk kapsamlı soru havuzu, animasyonlu e-Sınav tarzı prova sınavları ve
+            {TOPLAM_SORU} soruluk kapsamlı soru havuzu, animasyonlu e-Sınav tarzı sınav provaları ve
             interaktif direksiyon dersleriyle sınava tam hazırlan.
           </Text>
         </View>

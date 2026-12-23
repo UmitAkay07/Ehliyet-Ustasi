@@ -6,6 +6,8 @@
  * İçerik kurulduğu andaki veriye göre yazılır; uygulama açılınca ve arka plana geçince yeniden kurulur.
  */
 
+import type { BildirimHedefi } from "./bildirimRotasi";
+
 export const SABAH_SAATI = 10;
 export const AKSAM_SAATI = 20;
 /** Ana sayfadaki plan kartıyla aynı sınır (gunlukPlan.ts → TEKRAR_GUNLUK_HEDEF) */
@@ -29,6 +31,8 @@ export interface GunPlani {
 export interface BildirimIcerigi {
   baslik: string;
   govde: string;
+  /** Dokununca açılacak ekran */
+  hedef: BildirimHedefi;
 }
 
 export interface PlanBildirimi extends BildirimIcerigi {
@@ -55,9 +59,10 @@ export function sabahIcerigi(g: GunPlani, motivasyon: string): BildirimIcerigi |
     return {
       baslik: `Bugün ${tekrar} tekrarın var`,
       govde: `Unutmadan pekiştir, sonra ${g.soruHedefi} soruluk günlük hedefine geç.`,
+      hedef: "tekrar",
     };
   }
-  return { baslik: `Bugünkü hedefin: ${g.soruHedefi} soru`, govde: motivasyon };
+  return { baslik: `Bugünkü hedefin: ${g.soruHedefi} soru`, govde: motivasyon, hedef: "testler" };
 }
 
 export function aksamIcerigi(g: GunPlani): BildirimIcerigi | null {
@@ -68,6 +73,7 @@ export function aksamIcerigi(g: GunPlani): BildirimIcerigi | null {
   return {
     baslik: g.cozulen > 0 ? `Hedefine ${kalan} soru kaldı` : `Bugünkü ${g.soruHedefi} soru seni bekliyor`,
     govde: tekrar > 0 ? `Sırada ${tekrar} tekrar da var. Birkaç dakika yeter.` : "Günü tamamlamak için birkaç dakika yeter.",
+    hedef: "testler",
   };
 }
 
