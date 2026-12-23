@@ -90,6 +90,11 @@ function karistir<T>(dizi: readonly T[], rng: () => number): T[] {
   return k;
 }
 
+/** İki levha aynı soruda şık olamayacak kadar yakın mı? */
+export function ayniAnlamda(a: TrafikIsareti, b: TrafikIsareti): boolean {
+  return a.ad === b.ad || (a.grup !== undefined && a.grup === b.grup);
+}
+
 /**
  * Verilen mod için benzersiz 4 şıklı yeni bir av sorusu üretir.
  * Aynı kategorideki/renkteki öğeleri öncelikli çeldirici seçerek oyunu gerçekçi kılar.
@@ -118,13 +123,14 @@ export function avSorusuUret(
     const adayHavuz = taze.length > 0 ? taze : gostergeler;
     const hedef = adayHavuz[Math.floor(rng() * adayHavuz.length)];
 
-    // Önce aynı renkten akıllı çeldiriciler, yetmezse diğer renklerden
+    const celdiriciRenk = hedef.renk === "mavi" ? "yesil" : hedef.renk;
+    // Önce aynı renkten akıllı çeldiriciler, yetmezse diğer renklerden (mavi tek lamba: yeşil bilgi lambaları)
     const ayniRenk = karistir(
-      gostergeler.filter((g) => g.id !== hedef.id && g.renk === hedef.renk),
+      gostergeler.filter((g) => g.id !== hedef.id && g.renk === celdiriciRenk),
       rng
     );
     const digerRenk = karistir(
-      gostergeler.filter((g) => g.id !== hedef.id && g.renk !== hedef.renk),
+      gostergeler.filter((g) => g.id !== hedef.id && g.renk !== celdiriciRenk),
       rng
     );
     const celdiriciler = [...ayniRenk, ...digerRenk]
@@ -135,11 +141,11 @@ export function avSorusuUret(
     const secenekler = karistir([hedef.ad, ...celdiriciler], rng);
     const renkEtiket =
       hedef.renk === "kirmizi"
-        ? "Kırmızı İkaz · Acil"
+        ? "Kırmızı İkaz · Önemli"
         : hedef.renk === "sari"
         ? "Sarı İkaz · Uyarı"
         : hedef.renk === "mavi"
-        ? "Mavi İkaz · Uzun Far"
+        ? "Mavi İkaz · Bilgi"
         : "Yeşil İkaz · Bilgi";
 
     return {
@@ -159,20 +165,19 @@ export function avSorusuUret(
   const adayHavuz = taze.length > 0 ? taze : levhaHavuzu;
   const hedef = adayHavuz[Math.floor(rng() * adayHavuz.length)];
 
-  const ayniKat = karistir(
-    levhaHavuzu.filter((l) => l.id !== hedef.id && l.kategori === hedef.kategori && l.ad !== hedef.ad),
-    rng
-  );
-  const digerKat = karistir(
-    levhaHavuzu.filter((l) => l.id !== hedef.id && l.kategori !== hedef.kategori && l.ad !== hedef.ad),
-    rng
-  );
+  const adaylar = levhaHavuzu.filter((l) => l.id !== hedef.id);
+  const sirali = [
+    ...karistir(adaylar.filter((l) => l.kategori === hedef.kategori), rng),
+    ...karistir(adaylar.filter((l) => l.kategori !== hedef.kategori), rng),
+  ];
 
-  const celdiriciSet = new Set<string>();
-  for (const l of [...ayniKat, ...digerKat]) {
-    if (celdiriciSet.size >= 3) break;
-    if (l.ad !== hedef.ad) celdiriciSet.add(l.ad);
+  // Anlamı örtüşen levhalar (ör. "Park yeri" ile "Kapalı park yeri") birlikte şık olmaz; iki doğru cevap çıkardı
+  const secilenler: TrafikIsareti[] = [hedef];
+  for (const l of sirali) {
+    if (secilenler.length >= 4) break;
+    if (!secilenler.some((s) => ayniAnlamda(s, l))) secilenler.push(l);
   }
+  const celdiriciSet = secilenler.slice(1).map((l) => l.ad);
   const secenekler = karistir([hedef.ad, ...celdiriciSet], rng);
 
   const katAd: Record<IsaretKategori, string> = {

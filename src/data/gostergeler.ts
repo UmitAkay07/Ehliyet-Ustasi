@@ -161,7 +161,7 @@ export const GOSTERGE_LAMBALARI: GostergeLambasi[] = [
   },
   {
     id: "gs-sinyal",
-    ad: "Dönüş sinyalleri / dörtlü ikaz",
+    ad: "Dönüş sinyali",
     renk: "yesil",
     anlam: "Sağ veya sol dönüş sinyali ya da dörtlü flaşör aktiftir; manevra bitince kapatılır.",
     eylem: "Manevra bitince kapat",

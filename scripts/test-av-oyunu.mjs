@@ -12,6 +12,7 @@ import {
   avDereceHesapla,
   avLevhaHavuzu,
   avSorusuUret,
+  ayniAnlamda,
   komboCarpani,
   puanHesapla,
 } from "../src/utils/avOyunu.ts";
@@ -34,6 +35,26 @@ test("av yalnızca gerçek resmi olan levhaları sorar", () => {
     const s = avSorusuUret("levha", LEVHALAR, GOSTERGE_LAMBALARI);
     assert.ok(izinli.has(s.id), `${s.id} havuz dışında`);
     assert.equal(TRAFIK_ISARETLERI.find((l) => l.id === s.id).ad, s.secenekler[s.dogruIndex]);
+  }
+});
+
+test("av şıklarında anlamı örtüşen iki levha birlikte çıkmaz", () => {
+  const adla = new Map(LEVHALAR.map((l) => [l.ad, l]));
+  for (let i = 0; i < 20000; i++) {
+    const s = avSorusuUret("levha", LEVHALAR, GOSTERGE_LAMBALARI);
+    const siklar = s.secenekler.map((ad) => adla.get(ad));
+    for (let a = 0; a < 4; a++)
+      for (let b = a + 1; b < 4; b++)
+        assert.ok(!ayniAnlamda(siklar[a], siklar[b]), `${siklar[a].ad} / ${siklar[b].ad}`);
+  }
+});
+
+test("gösterge etiketi cevabı söylemez", () => {
+  for (let i = 0; i < 2000; i++) {
+    const s = avSorusuUret("gosterge", LEVHALAR, GOSTERGE_LAMBALARI);
+    const etiket = s.altBilgi.toLocaleLowerCase("tr");
+    for (const kelime of s.hedefAd.toLocaleLowerCase("tr").split(/[^a-zçğıöşü]+/).filter((k) => k.length > 3))
+      assert.ok(!etiket.includes(kelime), `${s.altBilgi} → ${s.hedefAd}`);
   }
 });
 

@@ -6,6 +6,7 @@ const fs = require("fs");
 const path = require("path");
 const EXAM_PRIORITY = require("./exam-priority");
 const {
+  GRUPLAR,
   LEGACY_IDS,
   SYNTHETIC_LIGHTS,
   SYNTHETIC_OTHER,
@@ -79,7 +80,7 @@ function buildCatalog(byCode) {
     if (usedIds.has(id)) continue;
     usedIds.add(id);
 
-    catalog.push({ id, ad, kategori, anlam, kgm: code, file });
+    catalog.push({ id, ad, kategori, anlam, grup: GRUPLAR[code], kgm: code, file });
     kgmMap[id] = { kgm: code, file };
   }
 
@@ -91,6 +92,7 @@ function buildCatalog(byCode) {
     ad: s.ad,
     kategori: "isikDurum",
     anlam: s.anlam,
+    grup: s.grup,
     kgm: null,
     file: null,
   }));
@@ -100,7 +102,7 @@ function buildCatalog(byCode) {
   // Engelli park (görsel yok)
   for (const s of SYNTHETIC_OTHER) {
     if (!usedIds.has(s.id)) {
-      catalog.push({ id: s.id, ad: s.ad, kategori: s.kategori, anlam: s.anlam, kgm: null, file: null });
+      catalog.push({ id: s.id, ad: s.ad, kategori: s.kategori, anlam: s.anlam, grup: s.grup, kgm: null, file: null });
       usedIds.add(s.id);
     }
   }
@@ -135,6 +137,7 @@ function writeTs(catalog) {
     lines.push(`    ad: "${esc(s.ad)}",`);
     lines.push(`    kategori: "${s.kategori}",`);
     lines.push(`    anlam: "${esc(s.anlam)}",`);
+    if (s.grup) lines.push(`    grup: "${s.grup}",`);
     lines.push(`  },`);
   }
 

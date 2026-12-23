@@ -507,13 +507,17 @@ function IsaretCizim({ id }: { id: string }): React.ReactElement | null {
           <Line x1={6} y1={12} x2={42} y2={36} stroke="#111827" strokeWidth={2.5} strokeLinecap="round" />
         </>
       );
+    // Park yeri levhası + altında engelli sürücü paneli (KGM P-3a + PL-6)
     case "is-46":
       return (
-        <BilgiKare>
-          <Circle cx={24} cy={18} r={3} fill="#FFFFFF" />
-          <Path d="M24 22 L24 28 M20 25 L28 25 M18 36 Q24 28 30 36" stroke="#FFFFFF" strokeWidth={2.2} fill="none" />
-          <Circle cx={30} cy={34} r={3.5} stroke="#FFFFFF" strokeWidth={1.8} fill="none" />
-        </BilgiKare>
+        <>
+          <Rect x={9} y={1} width={30} height={30} rx={3} fill="#1D4ED8" />
+          <Path d="M19 26 V6 H26 A6 6 0 0 1 26 18 H19" stroke="#FFFFFF" strokeWidth={4} fill="none" />
+          <Rect x={9.5} y={32.5} width={29} height={14.5} rx={2} fill="#FFFFFF" stroke="#0F172A" strokeWidth={1} />
+          <Circle cx={22.5} cy={35} r={1.4} fill="#0F172A" />
+          <Path d="M22.6 37 V41 H27 L28.6 45 M22.6 38.7 H26" stroke="#0F172A" strokeWidth={1.4} fill="none" />
+          <Path d="M20.6 39.6 A3.2 3.2 0 1 0 26 43.4" stroke="#0F172A" strokeWidth={1.3} fill="none" />
+        </>
       );
     case "is-47":
       return (

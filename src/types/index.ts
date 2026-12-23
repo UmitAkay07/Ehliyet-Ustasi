@@ -113,4 +113,6 @@ export interface TrafikIsareti {
   ad: string;
   kategori: IsaretKategori;
   anlam: string;
+  /** Anlamı örtüşen levhalar aynı grupta; biri soruluyorsa diğeri yanlış şık olarak gösterilmez */
+  grup?: string;
 }
