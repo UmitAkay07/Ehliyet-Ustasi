@@ -50,7 +50,7 @@ export const TUZAK_NOTLARI: Record<string, TuzakNotu> = {
   "sen-04": {
     ipucu: "Yaya geçidinde duran aracın yanından geçilmez; sen de durup yayaya yol ver.",
     yanlis: {
-      0: "Yaya geçidinde duran aracın yanından geçmek yasaktır; korna hak kazandırmaz.",
+      0: "Yaya hangi şeritte olursa olsun durulur; geçitte duran aracın yanından yavaşça da geçilmez.",
       2: "Hız düşürerek de olsa geçitte duran aracın yanından geçilmez; tam durulmalıdır.",
       3: "Işıksız yaya geçitlerinde de ilk geçiş hakkı kesinlikle yayanındır.",
     },
@@ -104,16 +104,16 @@ export const TUZAK_NOTLARI: Record<string, TuzakNotu> = {
   "sen-10": {
     ipucu: "Geçme yasağı olan yerde sollama yapmak kazada doğrudan asli kusurdur.",
     yanlis: {
-      0: "Geçme yasağı ihlali tali değil, asli kusur sayılan hallerdendir.",
-      1: "Kamyonun konumu yasak yerde sollama yapan sürücünün asli kusurunu kaldırmaz.",
-      3: "Sinyal vermek, yasak bölgede sollama yapmayı meşru veya hafif kusurlu kılmaz.",
+      0: "Karşıdan gelen kendi şeridindedir; asli kusur, yasak yerde geçme yapan 1 numaralı sürücünündür.",
+      1: "Kamyonun sağa yanaşmaması, yasak yerde sollama yapan sürücünün asli kusurunu kaldırmaz.",
+      3: "Sinyal vermek ya da çabuk geçmek, yasak yerde sollamayı kurala uygun hâle getirmez.",
     },
     onayli: false,
   },
   "sen-11": {
     ipucu: "Kavşaklara yerleşim içinde 5 m, yerleşim dışında 100 m içinde duraklama/park yasaktır.",
     yanlis: {
-      1: "15 metre otobüs durakları için geçerlidir; yerleşim içi kavşaklarda sınır 5 metredir.",
+      1: "15 metre, durak levhalarının yakınındaki park yasağıdır; yerleşim içi kavşaklarda sınır 5 metredir.",
       2: "Yerleşim içi kavşak bağlantılarında yasak mesafe 25 m değil, 5 metredir.",
       3: "Yerleşim içi kavşaklarda yasak mesafe 5 m, yerleşim dışında ise 100 metredir.",
     },
@@ -122,7 +122,7 @@ export const TUZAK_NOTLARI: Record<string, TuzakNotu> = {
   "sen-12": {
     ipucu: "Yeşilden sonra yanan sarı ışık kapanış uyarısıdır; güvenle durulabiliyorsa durulur.",
     yanlis: {
-      0: "Sarı ışıkta hızlanmak kırmızı ışık ve yaya geçidi ihlaline yol açar.",
+      0: "Güvenle durabilecekken hızlanmak yanlıştır; kavşağa kırmızı ışıkta girmene yol açabilir.",
       2: "Yaya geçidi üzerinde durulmaz; dur çizgisi gerisinde durulmalıdır.",
       3: "Yaya olmasa bile sarı ışıkta güvenle durulabiliyorsa durmak zorunludur.",
     },
@@ -133,7 +133,7 @@ export const TUZAK_NOTLARI: Record<string, TuzakNotu> = {
     yanlis: {
       0: "İç dikiz aynası yan arka kör noktadaki motosikleti göstermez.",
       2: "Sinyal geçiş hakkı vermez; önce kör nokta ve boşluk kontrol edilmelidir.",
-      3: "Ani fren arkadan çarpma riski doğurur; çözüm önceden ayna ve omuz kontrolüdür.",
+      3: "Aynayı içe çevirmek kör noktayı yok etmez, yalnızca yerini değiştirir; omuz üstünden bakmak gerekir.",
     },
     onayli: false,
   },
@@ -142,7 +142,7 @@ export const TUZAK_NOTLARI: Record<string, TuzakNotu> = {
     yanlis: {
       0: "Dönel kavşakta sağdan gelen değil, kavşak (ada) içindeki araç önceliklidir.",
       2: "Geçiş hakkı hıza göre değil, dönel kavşak içi önceliğine göre belirlenir.",
-      3: "Kavşak içindeki araç (1) daima yeni girecek araca (2) göre önceliklidir.",
+      3: "Girişe önce ulaşmak hak kazandırmaz; kavşak içindeki araç (1) önceliklidir.",
     },
     onayli: false,
   },
@@ -156,11 +156,11 @@ export const TUZAK_NOTLARI: Record<string, TuzakNotu> = {
     onayli: false,
   },
   "sen-16": {
-    ipucu: "Engelli park yerine izinsiz parkta ceza iki katıdır ve araç çekilebilir.",
+    ipucu: "Engelli park yerine izinsiz parkta normal park cezasının iki katı uygulanır, araç çekilebilir.",
     yanlis: {
-      0: "Süre muafiyeti yoktur; kısa süreli izinsiz park da iki kat cezaya tabidir.",
+      0: "Kısa süreli park için bir istisna yoktur; ceza yine iki kat uygulanır.",
       2: "Sürücü araçta kalsa bile engelli park alanını işgal etmek ihlaldir.",
-      3: "Yazılı uyarı değil, iki kat idari para cezası ve çekme yaptırımı uygulanır.",
+      3: "Ceza normal park cezasıyla aynı değildir, iki kat uygulanır; araç da kaldırılabilir.",
     },
     onayli: false,
   },
@@ -196,7 +196,7 @@ export const TUZAK_NOTLARI: Record<string, TuzakNotu> = {
     yanlis: {
       0: "Ön tampon hizasında şeride dönmek sollanan aracın önünü keser ve çarpışmaya yol açar.",
       2: "Sol şeritte gereksiz yere uzun süre kalmak trafiği aksatır.",
-      3: "Dönüş zamanı diğer sürücünün selektörüne değil, iç dikiz aynasındaki mesafeye göre belirlenir.",
+      3: "Dönüş zamanı diğer sürücünün selektörüne değil, aracın iç dikiz aynasında tamamen görülmesine göre belirlenir.",
     },
     onayli: false,
   },

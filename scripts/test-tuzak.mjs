@@ -1,6 +1,7 @@
 // Tuzak notları testleri.  Çalıştır: npm run test:tuzak
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { TUZAK_NOTLARI, gorunenNot } from "../src/data/tuzakNotlari.ts";
 import { onaylaMetni, sorulariOku } from "./tuzak-yardimci.mjs";
@@ -43,6 +44,40 @@ test("senaryo notları tüm yanlış şıkları kapsar", () => {
     const yanlisIndeksler = s.secenekler.map((_, i) => i).filter((i) => i !== s.dogruIndex);
     const yazilan = Object.keys(not.yanlis ?? {}).map(Number).sort();
     assert.deepEqual(yazilan, yanlisIndeksler, `${id}: eksik/fazla şık`);
+  }
+});
+
+// Notlar belirli şıklara göre yazılır. Bir sorunun şıkları değişirse not başka bir şıkkı anlatır hâle gelebilir.
+// Bu test düşerse: notu yeni şıklarla karşılaştır, gerekirse düzelt, sonra buradaki izi güncelle.
+const SIK_IZLERI = {
+  "sen-01": "47238c8b",
+  "sen-02": "3e1dd431",
+  "sen-03": "2948595e",
+  "sen-04": "d9ac8023",
+  "sen-05": "0fe3d680",
+  "sen-06": "e3825687",
+  "sen-07": "201c3522",
+  "sen-08": "8b4aa74f",
+  "sen-09": "c8403c51",
+  "sen-10": "420b6b20",
+  "sen-11": "c95fed35",
+  "sen-12": "7298b881",
+  "sen-13": "cc65d640",
+  "sen-14": "513a778d",
+  "sen-15": "eef2aa8b",
+  "sen-16": "e33fe201",
+  "sen-17": "8285b1a4",
+  "sen-18": "1529afa2",
+  "sen-19": "ed65704b",
+  "sen-20": "f7cadfeb",
+};
+
+test("notlu soruların şıkları, not kontrol edildiğinden beri değişmedi", () => {
+  assert.deepEqual(Object.keys(SIK_IZLERI).sort(), Object.keys(TUZAK_NOTLARI).sort());
+  for (const [id, iz] of Object.entries(SIK_IZLERI)) {
+    const { secenekler, dogruIndex } = sorular.get(id);
+    const simdiki = createHash("sha1").update(JSON.stringify([secenekler, dogruIndex])).digest("hex").slice(0, 8);
+    assert.equal(simdiki, iz, `${id}: şıklar değişmiş, tuzak notunu yeniden kontrol et (yeni iz: ${simdiki})`);
   }
 });
 

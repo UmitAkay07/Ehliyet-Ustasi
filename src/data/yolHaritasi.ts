@@ -45,7 +45,7 @@ export const YOL_ADIMLARI: YolAdimi[] = [
   {
     id: "teori",
     baslik: "Konuları çalış, test çöz",
-    aciklama: "Trafik, ilk yardım, motor ve trafik adabı konularını oku; testlerle ve günlük tekrarla pekiştir.",
+    aciklama: "Kurstaki teorik derslere devam et. Trafik, ilk yardım, motor ve trafik adabı konularını testlerle ve günlük tekrarla pekiştir.",
     rota: "/(tabs)/konular",
     rotaEtiketi: "Konulara git",
   },
@@ -59,12 +59,12 @@ export const YOL_ADIMLARI: YolAdimi[] = [
   {
     id: "e-sinav",
     baslik: "Yazılı e-Sınava gir",
-    aciklama: "Sınav randevusu ve geçme koşulları için güncel duyuruları (MEB, e-Devlet, kursun) takip et.",
+    aciklama: "Teorik dersleri bitirip kurs kaydın onaylanınca sınava gir. Randevu ve geçme koşulları için MEB duyurularını ve kursunu takip et.",
   },
   {
     id: "direksiyon-egitimi",
     baslik: "Direksiyon eğitimini tamamla",
-    aciklama: "Park ve manevraları uygulamadaki derslerle incele, kursta uygulamalı eğitimini tamamla.",
+    aciklama: "Yazılı sınavı geçince kursta direksiyon eğitimini tamamla. Park ve manevraları uygulamadaki derslerle incele.",
     rota: "/(tabs)/direksiyon",
     rotaEtiketi: "Direksiyon derslerine git",
   },
@@ -77,8 +77,8 @@ export const YOL_ADIMLARI: YolAdimi[] = [
   },
   {
     id: "belge",
-    baslik: "Sürücü belgeni teslim al",
-    aciklama: "Sınavları geçtikten sonra belgenin nasıl ve nereden teslim alınacağını kursundan ve resmî kaynaklardan öğren.",
+    baslik: "Sürücü belgen için başvur",
+    aciklama: "Sertifikan e-Devlet'te görünür. Sürücü belgesi için nüfus müdürlüğüne kendin başvur; güncel evrak ve teslim bilgisini resmî kaynaklardan kontrol et.",
   },
 ];
 
