@@ -55,7 +55,7 @@ function tyd(z: TydZaman, karanlik: boolean): Film {
     h,
     zemin:
       oda(W, h, 146, karanlik) + golge(190, yer + 1, 92) +
-      `<g transform="translate(44 40)"><rect x="-30" y="-15" width="76" height="44" rx="10" fill="#14181D" opacity="0.86"/>${yazi(8, 3, "30 : 2", 19, "#FFFFFF")}${yazi(8, 20, "bası : nefes", 10, "#9BD8F2")}</g>`,
+      `<g transform="translate(44 40)"><rect x="-30" y="-15" width="76" height="44" rx="10" fill="#14181D" opacity="0.86"/>${yazi(8, 7, "30 : 2", 19, "#FFFFFF")}${yazi(8, 21.4, "bası : nefes", 10, "#9BD8F2")}</g>`,
     sureMs: z.sureMs,
     katmanlar: [
       yardimci([...kurtaran.arka, ...kurtaran.govde]),

@@ -297,8 +297,6 @@ export interface KuklaKatmanlari {
 
 export function kukla(k: Kisi, poz: (t: number) => KuklaPoz, ayar: { goz?: "acik" | "kapali"; gogus?: (t: number) => number; dirsek?: 1 | -1; o?: Katman["o"] } = {}): KuklaKatmanlari {
   const dirsek = ayar.dirsek ?? 1;
-  let sonT = Number.NaN;
-  let son: ReturnType<typeof coz>;
   const coz = (t: number) => {
     const p = poz(t);
     return {
@@ -310,12 +308,12 @@ export function kukla(k: Kisi, poz: (t: number) => KuklaPoz, ayar: { goz?: "acik
       govde: (Math.atan2(p.kalca[1] - p.omuz[1], p.kalca[0] - p.omuz[0]) * 180) / Math.PI - 90,
     };
   };
+  // Film katman katman örneklenir; aynı anın pozu bütün uzuvlar için bir kez çözülür
+  const cozulen = new Map<number, ReturnType<typeof coz>>();
   const al = (t: number) => {
-    if (t !== sonT) {
-      son = coz(t);
-      sonT = t;
-    }
-    return son;
+    let c = cozulen.get(t);
+    if (!c) cozulen.set(t, (c = coz(t)));
+    return c;
   };
   type C = ReturnType<typeof coz>;
   const kemik = (svg: string, boy: number, r: number, a: (c: C) => Nokta, b: (c: C) => Nokta): Katman => ({

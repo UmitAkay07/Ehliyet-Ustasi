@@ -253,7 +253,7 @@ export const KONU_BILGILERI: Record<string, KonuBilgisi> = {
   },
   "gosterge-renkler": {
     bolumler: [{ sutun: 1, ogeler: [
-      oge("Kırmızı: acil, aracı durdur", "Yağ basıncı, hararet, şarj ve fren.", K, gosterge(["gs-yag", "gs-hararet", "gs-aku", "gs-fren"], "#FF4B40", "#FF4B40")),
+      oge("Kırmızı: hemen dur", "Acil: yağ basıncı, hararet, şarj ve fren.", K, gosterge(["gs-yag", "gs-hararet", "gs-aku", "gs-fren"], "#FF4B40", "#FF4B40")),
       oge("Sarı: uyarı, servise git", "Motor arızası, ABS, lastik basıncı ve yakıt.", S, gosterge(["gs-motor", "gs-abs", "gs-tpms", "gs-yakit"], "#FFB52E", "#FFB52E")),
       oge("Yeşil ve mavi: bilgi, sistem çalışıyor", "Sinyal, kısa far ve uzun far.", Y, yesilMavi()),
     ] }],
