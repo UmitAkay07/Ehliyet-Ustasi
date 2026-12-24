@@ -127,7 +127,7 @@ const sen05: Sahne = {
     { renk: "mavi", etiket: "2", kareler: [[0, -8, 24], [0.48, 58, 24], [1, 112, 24]] },
     { renk: "yesil", etiket: "1", kareler: [[0, 6, 36], [0.46, 36, 36], [0.78, 64, 24], [1, 94, 24]], sinyal: { taraf: "sol", zaman: [0.28, 0.78] } },
   ],
-  lejant: ["1 numaralı araç sol şeride geçmeden önce 2'nin geçmesini bekliyor"],
+  lejant: ["1 sağ şeritte, sol şeride geçmek istiyor · 2 sol şeritte ilerliyor"],
 };
 
 /** sen-06: Kontrolsüz kavşakta traktör + otomobil + motosiklet (1-2-3 geçiş sırası) */
@@ -200,10 +200,10 @@ const sen11: Sahne = {
   altEkler: [
     ...yasakAlan(25, 38.8, 16, 5.5),
     { tip: "rect", x: 74, y: 38.8, w: 20, h: 5.5, dolgu: R.uygun, opaklik: 0.25, kenar: R.uygun, kenarKalinlik: 0.45 },
-    { tip: "metin", x: 33, y: 48.2, s: "5 m yasak", boyut: 2.5, renk: R.yasak, hizala: "middle", kalin: true },
+    { tip: "metin", x: 33, y: 48.2, s: "park yasak", boyut: 2.5, renk: R.yasak, hizala: "middle", kalin: true },
   ],
   levhalar: [{ tip: "park-yasak", x: 21, y: 48 }],
-  lejant: ["Turuncu alan: kavşağa 5 m mesafe (park yasak) · Yeşil alan: uygun park cebi"],
+  lejant: ["Turuncu alan: kavşak yakını, park yasak · Yeşil alan: uygun park cebi"],
 };
 
 /** sen-12: Sarı ışık yanarken hızlanıp yaya geçidine giren sürücü */
@@ -546,7 +546,7 @@ const sen38: Sahne = {
     { renk: "yesil", etiket: "2", kareler: [[0, 48, 36], [0.28, 54, 39.6], [0.38, 59, 39.6], [1, 59, 39.6]], sinyal: { taraf: "sag", zaman: [0.05, 0.36] } },
     { renk: "beyaz", tip: "ambulans", etiket: "A", kareler: [[0, 6, 30], [0.35, 24, 30], [1, 92, 30]] },
   ],
-  lejant: ["İki şeritli yolda arkadan çakarlı ambulans (A) geliyor: 1 sola, 2 sağa yanaşıyor"],
+  lejant: ["İki şeritli yolda arkadan çakarlı ambulans (A) geliyor · 1 sol, 2 sağ şeritte"],
 };
 
 /** sen-39: Sağ şeritten en sola (kural dışı) dönüş */
