@@ -207,10 +207,15 @@ export async function tumBildirimleriKur(
   }
 
   await androidKanallariKur();
-  // Önce yeniler kurulur, eskiler sonra silinir: arka plana geçerken yarıda kesilirse kullanıcı
+  // iOS en çok 64 bildirim tutar: yeniler eskilerin üstüne kurulursa sınırı aşar, bir kısmı atılır; orada önce silinir.
+  // Android'de önce yeniler kurulur, eskiler sonra silinir: arka plana geçerken yarıda kesilirse kullanıcı
   // bildirimsiz kalmaz (en kötü ihtimalle bir sonraki kuruluma kadar bazıları çift görünür)
   const eskiler = await Notifications.getAllScheduledNotificationsAsync();
   sonKurulanImza = null;
+  const eskileriSil = async () => {
+    for (const eski of eskiler) await Notifications.cancelScheduledNotificationAsync(eski.identifier);
+  };
+  if (Platform.OS === "ios") await eskileriSil();
 
   const kurulumAni = Date.now();
   for (const istek of istekler) {
@@ -228,9 +233,7 @@ export async function tumBildirimleriKur(
       },
     });
   }
-  for (const eski of eskiler) {
-    await Notifications.cancelScheduledNotificationAsync(eski.identifier);
-  }
+  if (Platform.OS !== "ios") await eskileriSil();
   sonKurulanImza = imza;
   } finally {
     isScheduling = false;
