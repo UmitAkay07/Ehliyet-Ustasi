@@ -25,10 +25,7 @@ const R = {
 };
 
 function uyari(x: number, y: number, zaman: [number, number]): SahnePrim[] {
-  return [
-    { tip: "cokgen", noktalar: [[x, y - 3.4], [x + 3.4, y + 2.8], [x - 3.4, y + 2.8]], dolgu: R.uyari, kenar: R.beyaz, kenarKalinlik: 0.45, zaman },
-    { tip: "metin", x, y: y + 2.0, s: "!", boyut: 4.1, renk: R.beyaz, hizala: "middle", kalin: true, zaman },
-  ];
+  return [{ tip: "uyari", x, y, zaman }];
 }
 
 function yasakAlan(x: number, y: number, w: number, h: number): SahnePrim[] {
@@ -84,7 +81,7 @@ const sen01: Sahne = {
 const sen02: Sahne = {
   zemin: "duz-yol",
   araclar: [
-    { renk: "yesil", etiket: "1", kareler: [[0, 8, 34.5], [0.22, 22, 34.5], [0.38, 36, 25.5], [0.68, 62, 25.5], [0.85, 78, 34.5], [1, 92, 34.5]], sinyal: { taraf: "sol", zaman: [0.15, 0.42] } },
+    { renk: "yesil", etiket: "1", kareler: [[0, -8, 34.5], [0.1, 0, 34.5], [0.42, 31, 25.5], [0.62, 59, 25.5], [0.9, 90, 34.5], [1, 101, 34.5]], sinyal: { taraf: "sol", zaman: [0.06, 0.42] } },
     { renk: "beyaz", kareler: [[0, 34, 34.5], [1, 60, 34.5]] },
     { renk: "kirmizi", etiket: "2", kareler: [[0, 96, 25.5], [0.5, 92, 25.5], [1, 88, 25.5]] },
   ],
@@ -96,14 +93,15 @@ const sen02: Sahne = {
 const sen03: Sahne = {
   zemin: "duz-yol",
   araclar: [
-    { renk: "yesil", etiket: "1", kareler: [[0, 6, 34.5], [0.42, 34, 34.5], [0.68, 45, 40.2], [0.8, 51, 40.2], [1, 51, 40.2]], sinyal: { taraf: "sag", zaman: [0.35, 0.78] } },
+    { renk: "yesil", etiket: "1", kareler: [[0, 2, 34.5], [0.36, 24, 34.5], [0.66, 47, 41.6], [0.8, 55, 41.6], [1, 55, 41.6]], sinyal: { taraf: "sag", zaman: [0.25, 0.78] } },
   ],
   altEkler: [
-    ...yasakAlan(32, 39.2, 34, 6.2),
-    { tip: "metin", x: 49, y: 44.2, s: "OTOBÜS DURAĞI", boyut: 2.3, renk: R.beyaz, hizala: "middle", kalin: true },
+    { tip: "cep", x0: 30, x1: 78, ust: 39.5 },
+    ...yasakAlan(37, 39.4, 34, 5),
+    { tip: "metin", x: 54, y: 51.4, s: "OTOBÜS DURAĞI", boyut: 2.8, renk: R.beyaz, hizala: "middle", kalin: true },
   ],
-  levhalar: [{ tip: "duraklama-yasak", x: 30, y: 48 }],
-  ustEkler: uyari(49, 24, [0.7, 1]),
+  levhalar: [{ tip: "duraklama-yasak", x: 27, y: 50 }],
+  ustEkler: uyari(55, 12, [0.7, 1]),
   lejant: ["1 numaralı araç durak alanına yanaşıyor", "Levha: Duraklamak ve Park Etmek Yasaktır"],
 };
 
@@ -112,7 +110,7 @@ const sen04: Sahne = {
   zemin: "yaya-gecidi",
   araclar: [
     { renk: "mavi", etiket: "1", kareler: [[0, 12, 34.5], [0.38, 35, 34.5], [1, 35, 34.5]] },
-    { renk: "kirmizi", etiket: "2", kareler: [[0, 2, 34.5], [0.3, 18, 34.5], [0.6, 33, 25.5], [0.82, 39, 25.5], [1, 39, 25.5]], sinyal: { taraf: "sol", zaman: [0.25, 0.55] } },
+    { renk: "kirmizi", etiket: "2", kareler: [[0, -14, 34.5], [0.2, -1, 34.5], [0.62, 29, 25.5], [0.82, 39, 25.5], [1, 39, 25.5]], sinyal: { taraf: "sol", zaman: [0.15, 0.6] } },
   ],
   yayalar: [{ kareler: [[0, 50, 14], [0.15, 50, 14], [0.85, 50, 46], [1, 50, 46]] }],
   levhalar: [{ tip: "yaya", x: 36, y: 49 }],
@@ -125,7 +123,7 @@ const sen05: Sahne = {
   zemin: "iki-serit",
   araclar: [
     { renk: "mavi", etiket: "2", kareler: [[0, -8, 24], [0.48, 58, 24], [1, 112, 24]] },
-    { renk: "yesil", etiket: "1", kareler: [[0, 6, 36], [0.46, 36, 36], [0.78, 64, 24], [1, 94, 24]], sinyal: { taraf: "sol", zaman: [0.28, 0.78] } },
+    { renk: "yesil", etiket: "1", kareler: [[0, 0, 36], [0.38, 26, 36], [0.86, 72, 24], [1, 88, 24]], sinyal: { taraf: "sol", zaman: [0.2, 0.84] } },
   ],
   lejant: ["1 sağ şeritte, sol şeride geçmek istiyor · 2 sol şeritte ilerliyor"],
 };
@@ -146,7 +144,7 @@ const sen07: Sahne = {
   zemin: "duz-yol",
   araclar: [
     { renk: "kirmizi", tip: "kamyon", etiket: "2", kareler: [[0, 36, 34.5], [1, 94, 34.5]] },
-    { renk: "yesil", etiket: "1", kareler: [[0, 8, 34.5], [0.28, 28, 34.5], [0.44, 41, 28.5], [0.56, 47, 34.5], [1, 70, 34.5]], sinyal: { taraf: "sol", zaman: [0.22, 0.42] } },
+    { renk: "yesil", etiket: "1", kareler: [[0, 4, 34.5], [0.14, 14, 34.5], [0.42, 39, 30.2], [0.7, 57, 34.5], [1, 76, 34.5]], sinyal: { taraf: "sol", zaman: [0.08, 0.36] } },
     { renk: "mavi", etiket: "3", kareler: [[0, 106, 25.5], [1, -6, 25.5]] },
   ],
   ustEkler: uyari(66, 13, [0.3, 0.56]),
@@ -182,7 +180,7 @@ const sen10: Sahne = {
   zemin: "duz-yol",
   araclar: [
     { renk: "beyaz", tip: "kamyon", etiket: "2", kareler: [[0, 34, 34.5], [1, 92, 34.5]] },
-    { renk: "kirmizi", etiket: "1", kareler: [[0, 8, 34.5], [0.25, 25, 34.5], [0.46, 46, 25.5], [0.7, 56, 25.5], [1, 56, 25.5]] },
+    { renk: "kirmizi", etiket: "1", kareler: [[0, 2, 34.5], [0.12, 12, 34.5], [0.5, 46, 25.5], [0.7, 56, 25.5], [1, 56, 25.5]] },
     { renk: "mavi", etiket: "3", kareler: [[0, 105, 25.5], [0.7, 74, 25.5], [1, 74, 25.5]] },
   ],
   altEkler: ciftDevamliSari,
@@ -195,14 +193,15 @@ const sen10: Sahne = {
 const sen11: Sahne = {
   zemin: "kavsak",
   araclar: [
-    { renk: "yesil", etiket: "1", kareler: [[0, 6, 34.5], [0.5, 65, 34.5], [0.75, 81, 40.5], [1, 86, 40.5]], sinyal: { taraf: "sag", zaman: [0.5, 0.8] } },
+    { renk: "yesil", etiket: "1", kareler: [[0, 6, 34.5], [0.48, 60, 34.5], [0.8, 82, 41.6], [0.92, 88, 41.6], [1, 88, 41.6]], sinyal: { taraf: "sag", zaman: [0.42, 0.88] } },
   ],
   altEkler: [
-    ...yasakAlan(25, 38.8, 16, 5.5),
-    { tip: "rect", x: 74, y: 38.8, w: 20, h: 5.5, dolgu: R.uygun, opaklik: 0.25, kenar: R.uygun, kenarKalinlik: 0.45 },
-    { tip: "metin", x: 33, y: 48.2, s: "park yasak", boyut: 2.5, renk: R.yasak, hizala: "middle", kalin: true },
+    { tip: "cep", x0: 66, x1: 108, ust: 39 },
+    ...yasakAlan(23, 34.6, 14, 4),
+    { tip: "rect", x: 74, y: 38.9, w: 23, h: 5, dolgu: R.uygun, opaklik: 0.25, kenar: R.uygun, kenarKalinlik: 0.45 },
+    { tip: "metin", x: 30, y: 47.6, s: "Park yasak", boyut: 2.8, renk: R.beyaz, hizala: "middle", kalin: true },
   ],
-  levhalar: [{ tip: "park-yasak", x: 21, y: 48 }],
+  levhalar: [{ tip: "park-yasak", x: 17, y: 47 }],
   lejant: ["Turuncu alan: kavşak yakını, park yasak · Yeşil alan: uygun park cebi"],
 };
 
@@ -220,8 +219,8 @@ const sen12: Sahne = {
 const sen13: Sahne = {
   zemin: "iki-serit",
   araclar: [
-    { renk: "mavi", tip: "motosiklet", etiket: "2", kareler: [[0, 4, 24], [1, 64, 24]] },
-    { renk: "yesil", etiket: "1", kareler: [[0, 14, 36], [0.45, 42, 36], [0.7, 56, 31.8], [1, 70, 36]] },
+    { renk: "mavi", tip: "motosiklet", etiket: "2", kareler: [[0, 4, 24], [1, 70, 24]] },
+    { renk: "yesil", etiket: "1", kareler: [[0, 14, 36], [0.45, 42, 36], [0.66, 56, 33], [0.9, 71, 36], [1, 78, 36]] },
   ],
   ustEkler: [
     // Kör nokta bölgesi görselleştirmesi
@@ -253,7 +252,7 @@ const sen15: Sahne = {
   zemin: "duz-yol",
   araclar: [
     { renk: "beyaz", etiket: "2", kareler: [[0, 34, 34.5], [1, 88, 34.5]] },
-    { renk: "turuncu", etiket: "1", kareler: [[0, 8, 34.5], [0.3, 28, 34.5], [0.55, 48, 25.5], [0.75, 56, 25.5], [1, 56, 25.5]] },
+    { renk: "turuncu", etiket: "1", kareler: [[0, 2, 34.5], [0.12, 12, 34.5], [0.52, 46, 25.5], [0.75, 56, 25.5], [1, 56, 25.5]] },
     { renk: "mavi", etiket: "3", kareler: [[0, 104, 25.5], [0.75, 74, 25.5], [1, 74, 25.5]] },
   ],
   altEkler: ciftDevamliSari,
@@ -265,14 +264,15 @@ const sen15: Sahne = {
 const sen16: Sahne = {
   zemin: "duz-yol",
   araclar: [
-    { renk: "kirmizi", etiket: "1", kareler: [[0, 6, 34.5], [0.4, 32, 34.5], [0.66, 45, 41.2], [0.8, 50, 41.2], [1, 50, 41.2]], sinyal: { taraf: "sag", zaman: [0.35, 0.78] } },
+    { renk: "kirmizi", etiket: "1", kareler: [[0, 2, 34.5], [0.32, 20, 34.5], [0.64, 44, 41.6], [0.8, 52, 41.6], [1, 52, 41.6]], sinyal: { taraf: "sag", zaman: [0.22, 0.78] } },
   ],
   altEkler: [
-    { tip: "rect", x: 40, y: 39.2, w: 16, h: 6.4, dolgu: R.mavi, opaklik: 0.38, kenar: R.beyaz, kenarKalinlik: 0.45 },
-    { tip: "metin", x: 48, y: 44.3, s: "ENGELLİ", boyut: 2.2, renk: R.beyaz, hizala: "middle", kalin: true },
+    { tip: "cep", x0: 27, x1: 70, ust: 39.5 },
+    { tip: "rect", x: 45, y: 39.5, w: 14, h: 4.9, dolgu: R.mavi, opaklik: 0.55, kenar: R.beyaz, kenarKalinlik: 0.45 },
+    { tip: "metin", x: 53, y: 51.2, s: "Engelli park yeri", boyut: 2.8, renk: R.beyaz, hizala: "middle", kalin: true },
   ],
-  levhalar: [{ tip: "engelli", x: 35, y: 49 }],
-  ustEkler: uyari(48, 24, [0.72, 1]),
+  levhalar: [{ tip: "engelli", x: 33, y: 50 }],
+  ustEkler: uyari(52, 12, [0.72, 1]),
   lejant: ["1 numaralı araç (engelli kartı yok) engelli park yerine yanaşıyor"],
 };
 
@@ -302,7 +302,7 @@ const sen18: Sahne = {
   araclar: [
     { renk: "mavi", etiket: "1", kareler: [[0, 6, 33], [1, 108, 33]] },
     { renk: "beyaz", etiket: "2", kareler: [[0, 18, 22], [1, 114, 22]] },
-    { renk: "yesil", etiket: "3", kareler: [[0, 6, 52], [0.45, 32, 42.5], [0.68, 48, 42.5], [0.88, 66, 33], [1, 80, 33]], sinyal: { taraf: "sol", zaman: [0.35, 0.9] } },
+    { renk: "yesil", etiket: "3", kareler: [[0, 2, 52.6], [0.2, 15, 49.6], [0.42, 31, 43.8], [0.55, 41, 42.4], [0.64, 48, 42.4], [0.93, 76, 33], [1, 83, 33]], sinyal: { taraf: "sol", zaman: [0.35, 0.9] } },
   ],
   lejant: ["1 ve 2 otoyolda seyir halinde · 3 hızlanma şeridinden otoyola katılıyor"],
 };
@@ -330,7 +330,7 @@ const sen20: Sahne = {
   zemin: "duz-yol",
   araclar: [
     { renk: "kirmizi", etiket: "2", kareler: [[0, 30, 34.5], [1, 66, 34.5]] },
-    { renk: "yesil", etiket: "1", kareler: [[0, 8, 34.5], [0.22, 22, 34.5], [0.36, 34, 25.5], [0.64, 66, 25.5], [0.8, 82, 34.5], [1, 96, 34.5]], sinyal: { taraf: "sag", zaman: [0.6, 0.82] } },
+    { renk: "yesil", etiket: "1", kareler: [[0, -2, 34.5], [0.08, 4, 34.5], [0.36, 32, 25.5], [0.58, 60, 25.5], [0.88, 92, 34.5], [1, 102, 34.5]], sinyal: { taraf: "sag", zaman: [0.52, 0.86] } },
   ],
   lejant: ["1 numaralı araç 2'yi sollayıp sağ şeride dönecek (sağ sinyal yanıyor)"],
 };
@@ -460,7 +460,6 @@ const sen31: Sahne = {
   ],
   ustEkler: [
     ...uyari(64, 13, [0.5, 1]),
-    { tip: "cizgi", x1: 64.5, y1: 42, x2: 65.5, y2: 42, renk: R.uyari, kalinlik: 0.7, zaman: [0.55, 1] },
   ],
   lejant: ["1 ani fren yapıyor · 2 çok yakın takip ettiği için zor duruyor"],
 };
@@ -473,7 +472,7 @@ const sen32: Sahne = {
     { renk: "mavi", etiket: "2", kareler: [[0, 6, 24], [0.5, 36, 24], [1, 66, 24]] },
   ],
   altEkler: [
-    { tip: "metin", x: 50, y: 37, s: "SAĞ ŞERİT BOŞ", boyut: 2.8, renk: R.uygun, hizala: "middle", kalin: true },
+    { tip: "metin", x: 50, y: 37, s: "Sağ şerit boş", boyut: 3, renk: R.beyaz, hizala: "middle", kalin: true },
   ],
   ustEkler: uyari(52, 11, [0.4, 1]),
   lejant: ["Sağ şerit tamamen boş olmasına rağmen 1 numaralı araç sürekli sol şeritte gidiyor"],
@@ -484,7 +483,7 @@ const sen33: Sahne = {
   zemin: "kavsak",
   araclar: [
     { renk: "yesil", etiket: "1", kareler: [[0, 8, 32], [0.42, 36, 32], [1, 36, 32]], sinyal: { taraf: "sag", zaman: [0.05, 1] } },
-    { renk: "turuncu", tip: "motosiklet", etiket: "2", kareler: [[0, 12, 37.2], [0.42, 39, 37.2], [0.85, 76, 37.2], [1, 90, 37.2]] },
+    { renk: "turuncu", tip: "motosiklet", etiket: "2", rozetAltta: true, kareler: [[0, 12, 37.2], [0.42, 39, 37.2], [0.85, 76, 37.2], [1, 90, 37.2]] },
   ],
   lejant: ["1 numaralı araç sağa dönmek istiyor · 2 numaralı motosiklet sağdan düz gidiyor"],
 };
@@ -497,8 +496,8 @@ const sen34: Sahne = {
     { renk: "kirmizi", etiket: "2", kareler: [[0, 54.5, 57], [0.45, 54.5, 45.5], [1, 54.5, 45.5]] },
   ],
   altEkler: [
-    { tip: "rect", x: 42, y: 50, w: 16, h: 9, dolgu: "#475569", opaklik: 0.45, kenar: R.cizgi, kenarKalinlik: 0.35 },
-    { tip: "metin", x: 50, y: 55.8, s: "OTOPARK", boyut: 2.3, renk: R.beyaz, hizala: "middle", kalin: true },
+    { tip: "rect", x: 42, y: 50, w: 16, h: 9, dolgu: "#4B525C", kenar: R.cizgi, kenarKalinlik: 0.35 },
+    { tip: "metin", x: 46.6, y: 55.4, s: "Otopark", boyut: 2.1, renk: R.beyaz, hizala: "middle", kalin: true },
   ],
   lejant: ["1 numaralı araç karayolunda · 2 numaralı araç otopark (geçiş yolu) çıkışında"],
 };
@@ -542,8 +541,8 @@ const sen37: Sahne = {
 const sen38: Sahne = {
   zemin: "iki-serit",
   araclar: [
-    { renk: "mavi", etiket: "1", kareler: [[0, 42, 24], [0.28, 48, 20.4], [0.38, 53, 20.4], [1, 53, 20.4]], sinyal: { taraf: "sol", zaman: [0.05, 0.36] } },
-    { renk: "yesil", etiket: "2", kareler: [[0, 48, 36], [0.28, 54, 39.6], [0.38, 59, 39.6], [1, 59, 39.6]], sinyal: { taraf: "sag", zaman: [0.05, 0.36] } },
+    { renk: "mavi", etiket: "1", kareler: [[0, 26, 24], [0.05, 29, 24], [0.3, 48, 20.4], [0.38, 53, 20.4], [1, 53, 20.4]], sinyal: { taraf: "sol", zaman: [0.05, 0.36] } },
+    { renk: "yesil", etiket: "2", kareler: [[0, 32, 36], [0.05, 35, 36], [0.3, 54, 39.6], [0.38, 59, 39.6], [1, 59, 39.6]], sinyal: { taraf: "sag", zaman: [0.05, 0.36] } },
     { renk: "beyaz", tip: "ambulans", etiket: "A", kareler: [[0, 6, 30], [0.35, 24, 30], [1, 92, 30]] },
   ],
   lejant: ["İki şeritli yolda arkadan çakarlı ambulans (A) geliyor · 1 sol, 2 sağ şeritte"],
@@ -551,12 +550,12 @@ const sen38: Sahne = {
 
 /** sen-39: Sağ şeritten en sola (kural dışı) dönüş */
 const sen39: Sahne = {
-  zemin: "kavsak",
+  zemin: "kavsak-tek-yon",
   araclar: [
-    { renk: "kirmizi", etiket: "1", kareler: [[0, 8, 36.2], [0.45, 38, 36.2], [0.72, 48, 32], [1, 52, 22]], sinyal: { taraf: "sol", zaman: [0.45, 1] } },
-    { renk: "mavi", etiket: "2", kareler: [[0, 2, 31.2], [0.45, 27, 31.2], [0.65, 35, 31.2], [1, 35, 31.2]] },
+    { renk: "kirmizi", etiket: "1", kareler: [[0, 6, 34.5], [0.4, 37, 34.5], [0.64, 50, 29.5], [0.84, 54.5, 17], [1, 54.5, 6]], sinyal: { taraf: "sol", zaman: [0.35, 1] } },
+    { renk: "mavi", etiket: "2", kareler: [[0, 0, 25.5], [0.42, 26, 25.5], [0.62, 33, 25.5], [1, 33, 25.5]] },
   ],
-  ustEkler: uyari(43, 13, [0.55, 1]),
+  ustEkler: uyari(34, 13, [0.5, 1]),
   lejant: ["1 numaralı araç en sağ şeritten 2 numaralı aracın önüne kırarak sola dönüyor"],
 };
 
@@ -565,12 +564,12 @@ const sen40: Sahne = {
   zemin: "duz-yol",
   araclar: [
     { renk: "kirmizi", etiket: "1", kareler: [[0, 64, 35.8], [1, 64, 35.8]], sinyal: { taraf: "dortlu", zaman: [0, 1] } },
-    { renk: "mavi", etiket: "2", kareler: [[0, 6, 34.5], [0.4, 24, 34.5], [0.7, 44, 25.5], [1, 94, 25.5]], sinyal: { taraf: "sol", zaman: [0.35, 0.7] } },
+    { renk: "mavi", etiket: "2", kareler: [[0, -10, 34.5], [0.14, 0, 34.5], [0.6, 33, 25.5], [1, 90, 25.5]], sinyal: { taraf: "sol", zaman: [0.08, 0.6] } },
   ],
   altEkler: [
     // Reflektif üçgen (kazadan geriye konulan)
-    { tip: "cokgen", noktalar: [[38, 33.2], [40.8, 37.8], [35.2, 37.8]], dolgu: R.uyari, kenar: R.sari, kenarKalinlik: 0.55 },
-    { tip: "metin", x: 38, y: 44.5, s: "Reflektör", boyut: 2.5, renk: R.sari, hizala: "middle", kalin: true },
+    { tip: "reflektor", x: 38, y: 35.4 },
+    { tip: "metin", x: 38, y: 46.6, s: "Reflektör", boyut: 2.8, renk: R.beyaz, hizala: "middle", kalin: true },
   ],
   lejant: ["Arıza/kaza yapan 1 numaralı araç dörtlülerini yakıp geriye reflektör koymuş"],
 };

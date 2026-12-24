@@ -10,12 +10,9 @@ import {
   aciHesapla,
   aracDaireleri,
   enYakinMesafe,
-  hareketliSvg,
   konumHesapla,
-  sahneKaresi,
   sahneTamSvg,
   sinyalAcikMi,
-  svgMetni,
   zeminSvg,
 } from "../src/animations/sahne.ts";
 import { SENARYO_SAHNELERI } from "../src/data/senaryolar.ts";
@@ -93,19 +90,16 @@ test("her sahne geçerli: zaman anahtarları sıralı, 0'dan 1'e, sonlu sayılar
   }
 });
 
-test("zeminSvg, hareketliSvg ve sahneTamSvg her sahnede geçerli ve NaN/Infinity içermez", () => {
+test("zeminSvg ve sahneTamSvg her sahnede geçerli ve NaN/Infinity içermez", () => {
   for (const [id, s] of Object.entries(SENARYO_SAHNELERI)) {
     const zemin = zeminSvg(s);
     assert.ok(zemin.startsWith("<svg") && zemin.endsWith("</svg>"), `${id}: geçersiz zemin SVG`);
     assert.ok(!zemin.includes("NaN") && !zemin.includes("Infinity"), `${id}: zemin NaN`);
     for (const t of [0, 0.25, 0.5, 0.75, 1]) {
-      const har = hareketliSvg(s, t);
       const tam = sahneTamSvg(s, t);
-      assert.ok(har.startsWith("<svg") && har.endsWith("</svg>"), `${id}: geçersiz hareketli SVG`);
       assert.ok(tam.startsWith("<svg") && tam.endsWith("</svg>"), `${id}: geçersiz tam SVG`);
       assert.ok(!tam.includes("NaN") && !tam.includes("Infinity"), `${id} t=${t}: NaN`);
-      const primSvg = svgMetni(sahneKaresi(s, t));
-      assert.ok(primSvg.startsWith("<svg") && !primSvg.includes("NaN"));
+      assert.ok(!/&(?!amp;|lt;|gt;|quot;)/.test(tam), `${id}: kaçışsız & işareti`);
     }
   }
 });
@@ -144,6 +138,25 @@ test("yayalar araçların üstüne basmaz (tüm 40 sahne)", () => {
     }
   }
   assert.deepEqual(ihlaller.slice(0, 10), []);
+});
+
+// ---------------------------------------------------------------- sürüş gerçekçiliği
+
+test("şerit değiştiren araçlar yumuşak açıyla geçer, düz yolda duran araç düz durur", () => {
+  const ihlaller = [];
+  for (const [id, s] of Object.entries(SENARYO_SAHNELERI)) {
+    if (["donel-kavsak", "otoyol-katilim", "kavsak-tek-yon"].includes(s.zemin)) continue;
+    for (const a of s.araclar) {
+      const k = a.kareler;
+      if (Math.abs(k[k.length - 1][1] - k[0][1]) < 1) continue;
+      const taban = k[k.length - 1][1] > k[0][1] ? 0 : Math.PI;
+      const sapma = (t) => Math.abs(Math.atan2(Math.sin(aciHesapla(k, t) - taban), Math.cos(aciHesapla(k, t) - taban)) * (180 / Math.PI));
+      const en = Math.max(...adimlar.map(sapma));
+      if (en > 25) ihlaller.push(`${id} araç ${a.etiket}: ${en.toFixed(0)}°`);
+      if (sapma(1) > 4) ihlaller.push(`${id} araç ${a.etiket}: sonda ${sapma(1).toFixed(0)}° yamuk`);
+    }
+  }
+  assert.deepEqual(ihlaller, []);
 });
 
 // ---------------------------------------------------------------- pedagojik ve geometrik doğruluk

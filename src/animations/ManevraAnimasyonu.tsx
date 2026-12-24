@@ -8,6 +8,7 @@ import Animated, {
   runOnJS,
   useAnimatedReaction,
   useAnimatedStyle,
+  useDerivedValue,
   useSharedValue,
   withDelay,
   withRepeat,
@@ -24,6 +25,10 @@ import { DESIGN_H, DESIGN_W, MANEVRALAR } from "./keyframes";
 import { ilkGorunurKare, rotaNoktalari, surusVerisi } from "./manevraVerisi";
 import { TUVAL_H, TUVAL_W, manevraZeminSvg } from "./simGorsel";
 import { SimArac } from "./SimArac";
+import { FilmKatmani } from "./FilmSahnesi";
+import { manevraEkleri } from "./manevraEkleri";
+import { filmDerle } from "./cizim/film.ts";
+import type { Katman } from "./cizim/film.ts";
 
 /** Sinyalin bir yanıp sönme turu; sinyal rölesi sesi de bu ritimdedir (assets/sesler/sinyal.wav) */
 const SINYAL_TURU_MS = 700;
@@ -73,6 +78,12 @@ export function ManevraAnimasyonu({
   const veri = useMemo(() => surusVerisi(kareler), [kareler]);
   const zemin = useMemo(() => manevraZeminSvg(tip, rotaNoktalari(kareler, DESIGN_W, DESIGN_H)), [tip, kareler]);
 
+  const ekler = useMemo(() => {
+    const e = manevraEkleri(tip, kareler, tanim.sureMs);
+    const derle = (katmanlar: Katman[]) => filmDerle({ w: DESIGN_W, h: DESIGN_H, zemin: "", katmanlar, sureMs: tanim.sureMs }).katmanlar;
+    return { alt: derle(e.alt), ust: derle(e.ust) };
+  }, [tip, kareler, tanim.sureMs]);
+
   const [genislik, setGenislik] = useState(DESIGN_W);
   const k = genislik / DESIGN_W;
   const aracW = TUVAL_W * k;
@@ -95,6 +106,8 @@ export function ManevraAnimasyonu({
 
   const t = useSharedValue(kapak ? ilkGorunurKare(kareler, DESIGN_W, DESIGN_H) : 0);
   const yanip = useSharedValue(0);
+  /** Aynı ilerleme 0..1; eşlik eden katmanlar bununla hareket eder */
+  const faz = useDerivedValue(() => t.value / sonKare, [sonKare]);
 
   const ayar = useRef({ dongu, onBitti, onTurBitti, sesAktif: sesli && oynuyor });
   ayar.current = { dongu, onBitti, onTurBitti, sesAktif: sesli && oynuyor };
@@ -272,6 +285,11 @@ export function ManevraAnimasyonu({
       style={{ width: "100%", height: DESIGN_H * k, borderRadius: radius.lg, overflow: "hidden" }}
     >
       <SvgXml xml={zemin} width={DESIGN_W * k} height={DESIGN_H * k} />
+      <View pointerEvents="none" style={{ position: "absolute", left: 0, top: 0 }}>
+        {ekler.alt.map((katman, i) => (
+          <FilmKatmani key={i} katman={katman} k={k} faz={faz} />
+        ))}
+      </View>
       <Animated.View style={[{ position: "absolute", left: 0, top: 0, width: aracW, height: aracH }, aracStili]}>
         <SimArac
           olcekX={k}
@@ -283,6 +301,11 @@ export function ManevraAnimasyonu({
           sagSinyalStili={sagStili}
         />
       </Animated.View>
+      <View pointerEvents="none" style={{ position: "absolute", left: 0, top: 0 }}>
+        {ekler.ust.map((katman, i) => (
+          <FilmKatmani key={i} katman={katman} k={k} faz={faz} />
+        ))}
+      </View>
     </View>
   );
 }

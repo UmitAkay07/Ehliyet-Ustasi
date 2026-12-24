@@ -1,78 +1,40 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import { SvgXml } from "react-native-svg";
+import Animated, { useAnimatedStyle } from "react-native-reanimated";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useTheme } from "@/theme";
 import { useEkranOnde } from "@/services/ekranOdagi";
-import { SAHNE_GENISLIK, SAHNE_YUKSEKLIK, hareketliSvg, zeminSvg } from "./sahne";
+import { FilmSahnesi, useFilmSaati } from "./FilmSahnesi";
+import { SAHNE_GENISLIK, SAHNE_YUKSEKLIK, sahneFilmi } from "./sahne";
 import type { Sahne } from "./sahne";
 
-const VARSAYILAN_SURE_MS = 7000;
-/** Döngü sonunda son karede bekleme süresi */
-const BEKLEME_MS = 1400;
-const KARE_ARALIGI_MS = 33; // ~30 kare/sn: katmanlı SVG ile akıcı ve hafif
-
-function saniyeBicimle(ms: number): string {
-  const sn = Math.max(0, Math.floor(ms / 1000));
-  return `0:${sn.toString().padStart(2, "0")}`;
-}
-
 /**
- * Soru üstünde gösterilen premium animasyonlu senaryo sahnesi.
- * Zemin (asfalt, kaldırım, peyzaj, levhalar) yalnızca bir kez çizilir; hareketli katman
- * (gölgeli araçlar, sinyal/fren/far/çakar, yayalar, ışıklar) 30 fps akıcılıkla güncellenir.
- * Dokunarak oynat/duraklat, yavaş mod (0.5x) ve baştan sarma destekler.
+ * Soru üstünde gösterilen animasyonlu trafik sahnesi.
+ * Zemin bir kez çizilir; araçlar, yayalar ve ışıklar arayüz iş parçacığında kayan katmanlardır (ekranın kendi hızında akar).
+ * Dokununca durur/oynar; yavaş mod (0,5x) ve baştan sarma vardır. Yeni soruda `key` ile baştan kurulur.
  */
 export function SenaryoSahnesi({ sahne, otomatikOynat = true }: { sahne: Sahne; otomatikOynat?: boolean }) {
   const { colors, fontSize, fontFamily, spacing, radius } = useTheme();
-  const sureMs = sahne.sureMs ?? VARSAYILAN_SURE_MS;
-  const dongu = sureMs + BEKLEME_MS;
-
+  const film = useMemo(() => sahneFilmi(sahne), [sahne]);
   const [oynuyor, setOynuyor] = useState(otomatikOynat);
   const [basladi, setBasladi] = useState(otomatikOynat);
   const [yavasMod, setYavasMod] = useState(false);
-  const [t, setT] = useState(0);
   const onde = useEkranOnde();
-  const fazRef = useRef(0);
-  const hizRef = useRef(1);
-  hizRef.current = yavasMod ? 0.5 : 1;
+  const saat = useFilmSaati({ film, oynuyor: oynuyor && onde, hiz: yavasMod ? 0.5 : 1 });
+  const { faz, perde } = saat;
 
-  // Sahne değiştiğinde (sonraki soruya geçince) animasyonu baştan başlat
-  useEffect(() => {
-    fazRef.current = 0;
-    setT(0);
-    setOynuyor(otomatikOynat);
-    setBasladi(otomatikOynat);
-  }, [sahne, otomatikOynat]);
+  const cubukStili = useAnimatedStyle(() => ({ transform: [{ scaleX: faz.value }] }));
+  const perdeStili = useAnimatedStyle(() => ({ opacity: perde.value }));
 
-  useEffect(() => {
-    if (!oynuyor || !onde) return;
-    let son = Date.now();
-    const id = setInterval(() => {
-      const simdi = Date.now();
-      const gecen = Math.min(simdi - son, 200) * hizRef.current;
-      son = simdi;
-      fazRef.current = (fazRef.current + gecen) % dongu;
-      setT(Math.min(1, fazRef.current / sureMs));
-    }, KARE_ARALIGI_MS);
-    return () => clearInterval(id);
-  }, [oynuyor, onde, dongu, sureMs]);
-
-  const zeminXml = useMemo(() => zeminSvg(sahne), [sahne]);
-  const hareketliXml = useMemo(() => hareketliSvg(sahne, t), [sahne, t]);
-
-  const basaSar = () => {
-    fazRef.current = 0;
-    setT(0);
-    setOynuyor(true);
-    setBasladi(true);
-  };
   const oynatDuraklat = () => {
     setBasladi(true);
     setOynuyor((o) => !o);
   };
-
-  const gecenMs = Math.min(sureMs, fazRef.current);
+  const basaSar = () => {
+    saat.basaSar();
+    setBasladi(true);
+    setOynuyor(true);
+  };
 
   return (
     <View
@@ -88,100 +50,47 @@ export function SenaryoSahnesi({ sahne, otomatikOynat = true }: { sahne: Sahne; 
         onPress={oynatDuraklat}
         accessibilityRole="button"
         accessibilityLabel={oynuyor ? "Animasyonu duraklat" : "Animasyonu oynat"}
-        style={{ aspectRatio: SAHNE_GENISLIK / SAHNE_YUKSEKLIK, width: "100%", backgroundColor: "#1E293B" }}
       >
-        <SvgXml xml={zeminXml} width="100%" height="100%" style={{ position: "absolute", top: 0, left: 0 }} />
-        <SvgXml xml={hareketliXml} width="100%" height="100%" style={{ position: "absolute", top: 0, left: 0 }} />
-
-        {/* Üst bilgi şeridi: video oynatıcı hissi */}
-        <View
-          pointerEvents="none"
-          style={{
-            position: "absolute",
-            top: 8,
-            left: 8,
-            right: 8,
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
+        <Animated.View
+          ref={saat.ref}
+          collapsable={false}
+          style={{ aspectRatio: SAHNE_GENISLIK / SAHNE_YUKSEKLIK, width: "100%", backgroundColor: colors.surfaceAlt }}
         >
-          <View
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              gap: 5,
-              paddingHorizontal: 8,
-              paddingVertical: 3,
-              borderRadius: radius.pill,
-              backgroundColor: "rgba(15, 23, 42, 0.72)",
-            }}
-          >
-            <View
-              style={{
-                width: 6,
-                height: 6,
-                borderRadius: 3,
-                backgroundColor: oynuyor ? colors.success : colors.warning,
-              }}
-            />
-            <Text style={{ color: "#F8FAFC", fontSize: 10, fontFamily: fontFamily.extrabold, letterSpacing: 0.4 }}>
-              {yavasMod ? "ANİMASYON · 0.5×" : "ANİMASYON"}
-            </Text>
-          </View>
-
-          <View
-            style={{
-              paddingHorizontal: 7,
-              paddingVertical: 3,
-              borderRadius: radius.pill,
-              backgroundColor: "rgba(15, 23, 42, 0.72)",
-            }}
-          >
-            <Text
-              style={{
-                color: "#E2E8F0",
-                fontSize: 10,
-                fontFamily: fontFamily.bold,
-                fontVariant: ["tabular-nums"],
-              }}
-            >
-              {saniyeBicimle(gecenMs)} / {saniyeBicimle(sureMs)}
-            </Text>
-          </View>
-        </View>
-
-        {!basladi ? (
-          <View
+          <FilmSahnesi film={film} faz={faz} />
+          <Animated.View
             pointerEvents="none"
-            style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, alignItems: "center", justifyContent: "center" }}
-          >
+            style={[{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, backgroundColor: colors.surfaceAlt }, perdeStili]}
+          />
+          {!basladi ? (
             <View
-              style={{
-                flexDirection: "row",
-                alignItems: "center",
-                gap: 6,
-                paddingVertical: 9,
-                paddingHorizontal: 16,
-                borderRadius: radius.pill,
-                backgroundColor: colors.primary,
-              }}
+              pointerEvents="none"
+              style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, alignItems: "center", justifyContent: "center" }}
             >
-              <Ionicons name="play" size={16} color={colors.onPrimary} />
-              <Text style={{ color: colors.onPrimary, fontSize: fontSize.sm, fontFamily: fontFamily.bold }}>
-                Sahneyi oynat
-              </Text>
+              <View
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: 6,
+                  paddingVertical: 9,
+                  paddingHorizontal: 16,
+                  borderRadius: radius.pill,
+                  backgroundColor: colors.primary,
+                }}
+              >
+                <Ionicons name="play" size={16} color={colors.onPrimary} />
+                <Text style={{ color: colors.onPrimary, fontSize: fontSize.sm, fontFamily: fontFamily.bold }}>Sahneyi oynat</Text>
+              </View>
             </View>
-          </View>
-        ) : null}
+          ) : null}
+        </Animated.View>
       </Pressable>
 
-      {/* İnce video ilerleme çubuğu */}
+      {/* İlerleme çubuğu */}
       <View style={{ height: 3, width: "100%", backgroundColor: colors.border }}>
-        <View style={{ height: 3, width: `${Math.round(t * 100)}%`, backgroundColor: colors.primary }} />
+        <Animated.View style={[{ height: 3, width: "100%", backgroundColor: colors.primary, transformOrigin: "left" }, cubukStili]} />
       </View>
 
-      {/* Lejant + oynatıcı kontrolleri */}
+      {/* Açıklama + oynatıcı düğmeleri */}
       <View
         style={{
           flexDirection: "row",

@@ -81,3 +81,35 @@ test("çizimler geçerli SVG üretir", () => {
     assert.ok(!gecersizSayi.test(s));
   }
 });
+
+test("araba hiçbir manevrada dubaya değmez", async () => {
+  const { MANEVRA_DUBALARI } = await import("../src/animations/simGorsel.ts");
+  let bakilan = 0;
+  for (const [tip, m] of Object.entries(MANEVRALAR)) {
+    for (const [dx, dy] of MANEVRA_DUBALARI[tip] ?? []) {
+      bakilan++;
+      for (const k of m.keyframes) {
+        const a = (-k.a * Math.PI) / 180;
+        const [px, py] = [dx - k.x, dy - k.y];
+        const x = Math.abs(px * Math.cos(a) - py * Math.sin(a)) - 14;
+        const y = Math.abs(px * Math.sin(a) + py * Math.cos(a)) - 25;
+        const bosluk = Math.hypot(Math.max(0, x), Math.max(0, y)) - 5;
+        assert.ok(bosluk > 1.5, `${tip}: duba (${dx}, ${dy}) boşluk ${bosluk.toFixed(1)}`);
+      }
+    }
+  }
+  assert.ok(bakilan > 8, "duba listesi okunamadı");
+});
+
+test("manevra sonunda araba yamuk kalmaz ve kareler arasında sıçramaz", () => {
+  for (const [tip, m] of Object.entries(MANEVRALAR)) {
+    const son = m.keyframes.at(-1);
+    const egiklik = Math.abs(((son.a % 90) + 135) % 90 - 45);
+    assert.ok(egiklik < 0.5, `${tip}: sonda ${egiklik.toFixed(1)}° yamuk`);
+    for (let i = 1; i < m.keyframes.length; i++) {
+      const [o, k] = [m.keyframes[i - 1], m.keyframes[i]];
+      assert.ok(Math.hypot(k.x - o.x, k.y - o.y) < 9, `${tip}: ${i}. karede sıçrama`);
+      assert.ok(Math.abs(k.a - o.a) < 6, `${tip}: ${i}. karede ani dönüş`);
+    }
+  }
+});
