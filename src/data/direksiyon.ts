@@ -18,6 +18,7 @@ export const DIREKSIYON_DERSLERI: DireksiyonDersi[] = [
       "Debriyajı ani bırakmak aracı stop ettirir; kavrama noktasını hisset.",
       "Kalkışta el frenini kavrama noktasına gelince indir.",
       "Bakışını uzağa, gitmek istediğin yöne yönlendir.",
+      "Direksiyon sınavı en az 40 dakika sürer; ilk 5 dakikada araç bilgisi soruları sorulur.",
     ],
     hatalar: [
       { seviye: "kirmizi", metin: "Emniyet kemerini takmamak." },
@@ -43,6 +44,7 @@ export const DIREKSIYON_DERSLERI: DireksiyonDersi[] = [
       "Manevrayı olabildiğince yavaş yap; hız kontrolünü debriyajla sağla.",
       "Referans noktalarını (yan araçların tamponları, aynalar) kullan.",
       "Kaldırıma 50 cm'den fazla uzak park etme.",
+      "Sınavda konilerin arasına ilk hamlede giremezsen aynı hamle için bir giriş hakkın daha olur.",
     ],
     hatalar: [
       { seviye: "kirmizi", metin: "Dubalara/konilere veya kaldırıma çarpmak." },
