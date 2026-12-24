@@ -7,9 +7,8 @@ import { YOL_ADIMLARI, YOL_HARITASI_ONAYLI, yolIlerlemesi } from "../src/data/yo
 
 const tumMetinler = YOL_ADIMLARI.flatMap((a) => [a.baslik, a.aciklama, a.rotaEtiketi ?? ""]);
 
-test("onay bayrağı bilinçli olarak kapalıdır (içerik doğrulanana kadar uygulamada görünmez)", () => {
-  assert.equal(typeof YOL_HARITASI_ONAYLI, "boolean");
-  assert.equal(YOL_HARITASI_ONAYLI, false, "içerik doğrulanmadan bayrak açılmamalı; açıldıysa bu test bilinçli güncellenmeli");
+test("yol haritası açıktır (24 Aralık 2026: kaynaklarla doğrulandı, sahibi onayladı)", () => {
+  assert.equal(YOL_HARITASI_ONAYLI, true, "bayrak kapatıldıysa bu test bilinçli güncellenmeli");
 });
 
 test("adımlar: kimlikler benzersiz, metinler dolu, sıra mantıklı", () => {

@@ -81,7 +81,7 @@ test("notlu soruların şıkları, not kontrol edildiğinden beri değişmedi", 
   }
 });
 
-test("onaysız notlar uygulamada görünmez (varsayılan: hepsi onaysız)", () => {
+test("yalnızca onaylı notlar uygulamada görünür", () => {
   const onayli = Object.entries(TUZAK_NOTLARI).filter(([, n]) => n.onayli);
   const gorunen = Object.keys(TUZAK_NOTLARI).filter((id) => gorunenNot(id));
   assert.equal(gorunen.length, onayli.length);
@@ -94,33 +94,36 @@ test("onaysız notlar uygulamada görünmez (varsayılan: hepsi onaysız)", () =
 // Not girdilerindeki bayraklar "onayli: true," / "onayli: false," biçimindedir (dosya başındaki yorum virgülsüzdür).
 const bayrak = (m, deger) => (m.match(new RegExp(`onayli: ${deger},`, "g")) ?? []).length;
 
+// Onaylama aracı, hepsi onaysız başlayan bir kopya üzerinde denenir
+const kapali = notMetni.replaceAll("onayli: true,", "onayli: false,");
+
 test("onaylaMetni: yalnızca verilen notu çevirir, geri kalan metin birebir aynı kalır", () => {
-  const yeni = onaylaMetni(notMetni, ["sen-03"]);
-  assert.equal(bayrak(yeni, true), bayrak(notMetni, true) + 1);
-  assert.equal(bayrak(yeni, false), bayrak(notMetni, false) - 1);
-  assert.equal(yeni.length, notMetni.length - 1, '"false" → "true" tam olarak 1 karakter kısaltır');
+  const yeni = onaylaMetni(kapali, ["sen-03"]);
+  assert.equal(bayrak(yeni, true), bayrak(kapali, true) + 1);
+  assert.equal(bayrak(yeni, false), bayrak(kapali, false) - 1);
+  assert.equal(yeni.length, kapali.length - 1, '"false" → "true" tam olarak 1 karakter kısaltır');
 
   // sen-03 bloğunun öncesi ve sonrası birebir aynı
-  const b0 = notMetni.indexOf('"sen-03": {');
-  const b1 = notMetni.indexOf('"sen-04": {');
-  assert.equal(yeni.slice(0, b0), notMetni.slice(0, b0));
-  assert.equal(yeni.slice(b1 - 1), notMetni.slice(b1));
+  const b0 = kapali.indexOf('"sen-03": {');
+  const b1 = kapali.indexOf('"sen-04": {');
+  assert.equal(yeni.slice(0, b0), kapali.slice(0, b0));
+  assert.equal(yeni.slice(b1 - 1), kapali.slice(b1));
 
   const sen03 = yeni.slice(yeni.indexOf('"sen-03": {'), yeni.indexOf('"sen-04": {'));
   assert.ok(sen03.includes("onayli: true,"), "sen-03 onaylanmadı");
 });
 
 test("onaylaMetni: son not, zaten onaylı not ve bilinmeyen kimlik", () => {
-  const son = onaylaMetni(notMetni, ["sen-20"]);
+  const son = onaylaMetni(kapali, ["sen-20"]);
   assert.ok(son.slice(son.indexOf('"sen-20": {')).includes("onayli: true,"));
   const iki = onaylaMetni(son, ["sen-20"]);
   assert.equal(iki, son, "zaten onaylı olanı değiştirmemeli");
-  assert.throws(() => onaylaMetni(notMetni, ["yok-99"]), /bulunamadı/);
-  assert.equal(onaylaMetni(notMetni, []), notMetni);
+  assert.throws(() => onaylaMetni(kapali, ["yok-99"]), /bulunamadı/);
+  assert.equal(onaylaMetni(kapali, []), kapali);
 });
 
 test("hepsini onaylamak tüm notları görünür yapar", () => {
-  const hepsi = onaylaMetni(notMetni, Object.keys(TUZAK_NOTLARI));
+  const hepsi = onaylaMetni(kapali, Object.keys(TUZAK_NOTLARI));
   assert.equal(bayrak(hepsi, false), 0);
   assert.equal(bayrak(hepsi, true), Object.keys(TUZAK_NOTLARI).length);
 });

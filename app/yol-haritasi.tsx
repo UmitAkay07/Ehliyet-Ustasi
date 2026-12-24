@@ -103,6 +103,7 @@ export default function YolHaritasiScreen() {
                 {adim.rota ? (
                   <Pressable
                     onPress={() => router.push(adim.rota as never)}
+                    hitSlop={12}
                     accessibilityRole="button"
                     style={{ flexDirection: "row", alignItems: "center", gap: 4, marginTop: 2 }}
                   >

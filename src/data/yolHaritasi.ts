@@ -4,13 +4,13 @@
  * ÖNEMLİ — İÇERİK POLİTİKASI:
  * - Bu dosya bilerek GENEL tutulmuştur: kesin sayı, ücret, süre, evrak listesi, sınav hakkı sayısı ya da yönetmelik
  *   maddesi İÇERMEZ (bunlar sık değişir). scripts/test-yol-haritasi.mjs bu kuralı denetler.
- * - Yol haritası, `YOL_HARITASI_ONAYLI` true yapılana kadar uygulamada GÖRÜNMEZ. Adımların sırası ve açıklamaları
- *   resmî kaynaklarla (MEB, e-Devlet, sürücü kursu) doğrulandıktan sonra bayrak true yapılır.
+ * - `YOL_HARITASI_ONAYLI` false iken yol haritası uygulamada GÖRÜNMEZ. 24 Aralık 2026'da adımlar MEB Özel Motorlu Taşıt
+ *   Sürücüleri Kursu Yönetmeliği ve NVI ile karşılaştırılıp sahibin onayıyla açıldı. Adım değişirse yeniden doğrula.
  *
  * Bu dosya hiçbir şey içe aktarmaz (Node'da doğrudan test edilebilsin diye).
  */
 
-export const YOL_HARITASI_ONAYLI = false;
+export const YOL_HARITASI_ONAYLI = true;
 
 export interface YolAdimi {
   id: string;
