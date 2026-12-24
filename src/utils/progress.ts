@@ -39,10 +39,6 @@ export function dersIlerlemesi(
   };
 }
 
-export function konuOkunduMu(konuId: string, okunanKonular: Record<string, number>): boolean {
-  return Boolean(okunanKonular[konuId]);
-}
-
 export interface KonuIstatistik {
   toplamSoru: number;
   cozulen: number;

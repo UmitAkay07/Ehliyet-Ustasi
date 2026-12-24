@@ -127,19 +127,6 @@ export function guvenDuzeyi(toplamCozulen: number): GuvenDuzeyi {
   return "yuksek";
 }
 
-export function guvenEtiketi(guven: GuvenDuzeyi): string {
-  switch (guven) {
-    case "yok":
-      return "Yeterli veri yok";
-    case "dusuk":
-      return "Düşük güven";
-    case "orta":
-      return "Orta güven";
-    default:
-      return "Yüksek güven";
-  }
-}
-
 /** Ekranda gösterim: model kesinlik iddia etmez, uçlar "%99'dan fazla / %1'den az" diye yazılır */
 export function yuzdeMetni(olasilik: number): string {
   const yuzde = Math.round(sinirla01(olasilik) * 100);
