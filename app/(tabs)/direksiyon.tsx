@@ -101,9 +101,7 @@ export default function DireksiyonScreen() {
                 opacity: pressed ? 0.6 : 1,
               })}
             >
-              <View style={{ width: 52, height: 52, alignItems: "center", justifyContent: "center" }}>
-                <ManevraIcon type={manevra.id} size={44} color={renk} animated={false} />
-              </View>
+              <ManevraIcon type={manevra.id} size={56} color={renk} />
               <View style={{ flex: 1 }}>
                 <Text style={{ color: colors.text, fontSize: fontSize.md, fontFamily: fontFamily.extrabold }}>
                   {manevra.baslik}

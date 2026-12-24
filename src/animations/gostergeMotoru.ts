@@ -1,9 +1,11 @@
 /**
  * Otantik Araç Gösterge Paneli İkaz Lambaları Vektör Çizici + Levha & Gösterge Avı Kapak Afişi.
- * Saf TypeScript (sıfır runtime import): SvgXml ve Node (test/sharp) uyumlu.
+ * Saf TypeScript: SvgXml ve Node (test/sharp) uyumlu.
  */
 
 import type { GostergeRenk } from "@/data/gostergeler";
+import { gecisli, yazi, yuvarlakGecis } from "./cizim/film.ts";
+import { levhaIci } from "./cizim/levhalar.ts";
 
 const RENK_HEX: Record<GostergeRenk, { ana: string; parlama: string }> = {
   kirmizi: { ana: "#EF4444", parlama: "#FCA5A5" },
@@ -244,54 +246,22 @@ export function gostergeSvg(id: string, renk: GostergeRenk, boyut = 108): string
 
 /** Levha ve Gösterge Avı açılış ekranı için konseptle %100 uyumlu çizgi film afişi */
 export function avKapakSvg(): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 156" width="360" height="156">
-    <defs>
-      <linearGradient id="avBg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#0F172A"/>
-        <stop offset="55%" stop-color="#1E293B"/>
-        <stop offset="100%" stop-color="#0F2942"/>
-      </linearGradient>
-    </defs>
-    <rect width="360" height="156" fill="url(#avBg)"/>
-    <!-- Dekoratif parıltılar -->
-    <circle cx="62" cy="44" r="48" fill="#38BDF8" opacity="0.1"/>
-    <circle cx="302" cy="112" r="54" fill="#F59E0B" opacity="0.1"/>
-
-    <!-- Sol: Üçgen + Sekizgen DUR levhası -->
-    <g transform="translate(52,82)">
-      <polygon points="0,-34 30,20 -30,20" fill="#FFFFFF" stroke="#EF4444" stroke-width="5" stroke-linejoin="round"/>
-      <line x1="0" y1="-15" x2="0" y2="4" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
-      <circle cx="0" cy="12" r="3" fill="#0F172A"/>
-    </g>
-    <g transform="translate(106,104)">
-      <polygon points="-14,-24 14,-24 24,-14 24,14 14,24 -14,24 -24,14 -24,-14" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.5"/>
-      <text x="0" y="5" fill="#FFFFFF" font-size="13" font-weight="900" text-anchor="middle" font-family="sans-serif">DUR</text>
-    </g>
-
-    <!-- Orta: 60 sn Kronometre Rozeti -->
-    <g transform="translate(180,78)">
-      <circle cx="0" cy="0" r="40" fill="#0B1120" stroke="#7DD0F0" stroke-width="3.5"/>
-      <rect x="-8" y="-47" width="16" height="6" rx="3" fill="#7DD0F0"/>
-      <text x="0" y="4" fill="#FFFFFF" font-size="24" font-weight="900" text-anchor="middle" font-family="sans-serif">60</text>
-      <text x="0" y="20" fill="#7DD0F0" font-size="9.5" font-weight="800" text-anchor="middle" font-family="sans-serif">SANİYE</text>
-    </g>
-
-    <!-- Sağ: İki Gösterge Kadranı (Yağ + Uzun Far) -->
-    <g transform="translate(264,62)">
-      <circle cx="0" cy="0" r="24" fill="#0D121B" stroke="#EF4444" stroke-width="2.5"/>
-      <path d="M-11 4 L-7 -4 L5 -4 L7 -1 L15 -6 L17 -3 L7 7 L-9 7 Z" fill="none" stroke="#EF4444" stroke-width="2.2" stroke-linejoin="round"/>
-      <circle cx="16" cy="4" r="2" fill="#EF4444"/>
-    </g>
-    <g transform="translate(310,104)">
-      <circle cx="0" cy="0" r="22" fill="#0D121B" stroke="#3B82F6" stroke-width="2.5"/>
-      <path d="M7 -9 Q-3 -9 -3 0 Q-3 9 7 9 Z" fill="none" stroke="#3B82F6" stroke-width="2.2"/>
-      <line x1="-6" y1="-5" x2="-15" y2="-5" stroke="#3B82F6" stroke-width="2.2" stroke-linecap="round"/>
-      <line x1="-6" y1="0" x2="-15" y2="0" stroke="#3B82F6" stroke-width="2.2" stroke-linecap="round"/>
-      <line x1="-6" y1="5" x2="-15" y2="5" stroke="#3B82F6" stroke-width="2.2" stroke-linecap="round"/>
-    </g>
-
-    <!-- Alt şerit -->
-    <rect x="63" y="130" width="234" height="18" rx="9" fill="#0B1120" fill-opacity="0.82"/>
-    <text x="180" y="142.2" fill="#E2E8F0" font-size="8.4" font-weight="800" text-anchor="middle" font-family="sans-serif">3 CAN · KOMBO ÇARPANI · +3 SN BONUS</text>
-  </svg>`;
+  const daire = `<ellipse cx="1" cy="1.6" rx="10.4" ry="10.2" fill="#000000" opacity="0.28"/>`;
+  const levha = (x: number, y: number, s: number, a: number, ic: string, golge = daire) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})">${golge}${ic}</g>`;
+  const lamba = (x: number, y: number, a: number, id: string, renk: string) =>
+    `<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-22" y="-20" width="44" height="44" rx="12" fill="#000000" opacity="0.3"/><rect x="-22" y="-22" width="44" height="44" rx="12" fill="#10151B" stroke="#3A4552" stroke-width="1.6"/><circle r="19" fill="${renk}" opacity="0.13"/><g transform="translate(-17 -17) scale(0.354)">${ikonYolu(id, renk)}</g></g>`;
+  const hiz = `<circle r="10" fill="#D8282F"/><circle r="7.7" fill="#FFFFFF"/>${yazi(0, 3.4, "50", 9.6, "#14181D")}`;
+  let isin = "";
+  for (let i = 0; i < 16; i++) isin += `<path d="M0 0L-13 -230H13Z" fill="#7DD0F0" opacity="0.055" transform="rotate(${i * 22.5})"/>`;
+  let cizik = "";
+  for (let i = 0; i < 60; i++) cizik += `<path d="M0 -${i % 5 ? 36.6 : 34.4}V-39" stroke="${i % 5 ? "#6F7983" : "#14181D"}" stroke-width="${i % 5 ? 0.8 : 1.8}" transform="rotate(${i * 6})"/>`;
+  return (
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 156" width="360" height="156"><defs>${gecisli("avz", "d", [[0, "#1D3147"], [1, "#10161D"]])}${yuvarlakGecis("avi", [[0, "#7DD0F0", 0.4], [1, "#7DD0F0", 0]])}${gecisli("avk", "d", [[0, "#FF9A4D"], [1, "#D9551A"]])}</defs>` +
+    `<rect width="360" height="156" fill="url(#avz)"/><g transform="translate(180 76)">${isin}<circle r="110" fill="url(#avi)"/></g>` +
+    `<path d="M0 156V140Q180 118 360 140V156Z" fill="#2A3038"/><path d="M20 149L56 145M92 142L128 139.6M232 139.6L268 142M304 145L340 149" stroke="#F4F1E8" stroke-width="3.4" stroke-linecap="round" opacity="0.8"/>` +
+    levha(48, 48, 2.7, -9, levhaIci("okul"), "") + levha(104, 94, 2.5, 7, levhaIci("dur")) + levha(40, 112, 1.9, -5, hiz) +
+    `<g transform="translate(180 80)"><circle cy="4" r="51" fill="#000000" opacity="0.3"/><rect x="-7" y="-64" width="14" height="14" rx="3" fill="#C2501A"/><rect x="-12" y="-69" width="24" height="9" rx="4" fill="url(#avk)"/><rect x="-6" y="-57" width="12" height="9" rx="3" fill="#C2501A" transform="rotate(42)"/><circle r="50" fill="url(#avk)"/><circle r="42" fill="#F7F9FA"/><path d="M0 0V-32A32 32 0 1 1 -30.4 -9.9Z" fill="#7DD0F0" opacity="0.5"/>${cizik}` +
+    `<path d="M4 1.3L-28.5 -9.3" stroke="#D8342B" stroke-width="3" stroke-linecap="round"/><circle r="4.4" fill="#14181D"/>${yazi(0, 27, "60 sn", 14, "#14181D")}</g>` +
+    lamba(262, 98, -7, "gs-yag", "#FF4B40") + lamba(312, 48, 8, "gs-uzun-far", "#5AA2FF") + lamba(320, 110, 5, "gs-motor", "#FFB52E") + "</svg>"
+  );
 }

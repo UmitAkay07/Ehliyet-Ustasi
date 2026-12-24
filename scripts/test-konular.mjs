@@ -14,6 +14,9 @@ import { KONU_ANIM_IDS, KONU_BILGI_IDS, KONU_GORSEL_IDS, KONU_GORSEL_META } from
 import { KAPAK_FILM_IDS, kapakFilmi } from "../src/animations/kapakFilmleri.ts";
 import { KONU_FILM_ADIMLARI, konuFilmi } from "../src/animations/konuFilmleri.ts";
 import { KONU_BILGILERI } from "../src/animations/konuBilgileri.ts";
+import { CIZILEN_ISARET_IDS, isaretCizimSvg } from "../src/animations/cizim/isaretCizimleri.ts";
+import { MANEVRA_SIMGE_IDS, manevraSimgeSvg } from "../src/animations/manevraSimgeleri.ts";
+import { avKapakSvg } from "../src/animations/gostergeMotoru.ts";
 import { filmDerle, filmSvg } from "../src/animations/cizim/film.ts";
 
 /** SVG'nin telefonda hata vermeden çizilebilmesi için aranan koşullar */
@@ -189,4 +192,19 @@ test("Kritik güncel MEB müfredat bilgileri eksiksiz yer almaktadır", () => {
   for (const k of zorunlu) {
     assert.ok(tumMetin.includes(k), `Kritik MEB bilgisi eksik: ${k}`);
   }
+});
+
+test("Küçük çizimler sağlamdır: ders simgeleri, çizilen işaretler, Levha Avı kapağı", () => {
+  const dersler = fs.readFileSync("src/data/direksiyon.ts", "utf8");
+  const dersIdleri = [...new Set([...dersler.matchAll(/id:\s*"(dr-[^"]+)"/g)].map((m) => m[1]))];
+  assert.deepEqual([...MANEVRA_SIMGE_IDS].sort(), dersIdleri.sort());
+  for (const id of MANEVRA_SIMGE_IDS) svgSaglam(manevraSimgeSvg(id, "#F2652B"), id);
+  svgSaglam(avKapakSvg(), "av kapağı");
+  for (const id of CIZILEN_ISARET_IDS) svgSaglam(isaretCizimSvg(id), id);
+
+  // Kataloktaki her işaretin ya resmî görseli ya çizimi vardır
+  const katalog = [...fs.readFileSync("src/data/isaretler.ts", "utf8").matchAll(/^\s{4}id:\s*"([^"]+)"/gm)].map((m) => m[1]);
+  const resimli = new Set([...fs.readFileSync("src/data/isaretImageMap.ts", "utf8").matchAll(/^\s*"?([\w-]+)"?:\s*require/gm)].map((m) => m[1]));
+  assert.ok(katalog.length > 300);
+  assert.deepEqual(katalog.filter((id) => !resimli.has(id) && !CIZILEN_ISARET_IDS.includes(id)), []);
 });
