@@ -5,6 +5,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import * as Speech from "expo-speech";
 import { seslendir, seslendirmeHazirla } from "@/services/seslendirme";
 import { Screen, ScreenHeader, Button } from "@/components/ui";
+import { BulunamadiEkrani } from "@/components/BulunamadiEkrani";
 import { KonuGorseli } from "@/components/KonuGorseli";
 import { EgitmenAvatar, KonuKapakSahnesi } from "@/components/KonuKapakSahnesi";
 import { dersEgitmeni } from "@/animations/konuKapakMotoru";
@@ -153,9 +154,7 @@ export default function KonuDetayScreen() {
 
   if (!konu) {
     return (
-      <Screen>
-        <ScreenHeader title="Konu bulunamadı" />
-      </Screen>
+      <BulunamadiEkrani baslik="Konu bulunamadı" />
     );
   }
 

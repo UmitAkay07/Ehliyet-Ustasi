@@ -7,6 +7,7 @@ import { Screen, ScreenHeader, Button, ProgressBar, ConfirmDialog, useKaydirIpuc
 import type { DialogButton } from "@/components/ui";
 import { SoruBileseni } from "@/components/SoruBileseni";
 import { ProvaOzeti } from "@/components/ProvaOzeti";
+import { useGeriDon } from "@/services/geriDon";
 import { useTheme, useEkranDuzeni } from "@/theme";
 import { useAppStore } from "@/store/useAppStore";
 import { provaSorulariUret, soruBul } from "@/data/sorular";
@@ -30,6 +31,7 @@ function sureBicimle(saniye: number): string {
 export default function ProvaScreen() {
   const { colors, fontSize, fontFamily, spacing, radius } = useTheme();
   const router = useRouter();
+  const geriDon = useGeriDon();
   const insets = useSafeAreaInsets();
   const { tablet, soruGenisligi } = useEkranDuzeni();
   const kaydirIpucu = useKaydirIpucu();
@@ -97,10 +99,10 @@ export default function ProvaScreen() {
         "Süre işlemeye devam eder. Süre dolmadan geri dönersen kaldığın yerden devam edebilirsin. Çıkmak istiyor musun?",
       buttons: [
         { text: "Sınavda kal", style: "cancel" },
-        { text: "Çık", style: "destructive", onPress: () => router.back() },
+        { text: "Çık", style: "destructive", onPress: geriDon },
       ],
     });
-  }, [router]);
+  }, [geriDon]);
 
   // Android geri tuşu da X düğmesi gibi sorar; eskiden 45. soruda bile sınavı sormadan siliyordu
   useFocusEffect(
@@ -243,7 +245,7 @@ export default function ProvaScreen() {
               setBasladi(true);
             }}
           />
-          <Button label="Vazgeç" variant="ghost" onPress={() => router.back()} />
+          <Button label="Vazgeç" variant="ghost" onPress={geriDon} />
         </View>
       </Screen>
     );

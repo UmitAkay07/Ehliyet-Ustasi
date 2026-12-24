@@ -1,10 +1,11 @@
 import React, { useState, useRef } from "react";
 import { Pressable, Text, View } from "react-native";
-import { useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Screen, ScreenHeader, Button, ProgressBar, ProgressRing } from "@/components/ui";
+import { BulunamadiEkrani } from "@/components/BulunamadiEkrani";
 import { SoruBileseni } from "@/components/SoruBileseni";
 import { useTheme, useEkranDuzeni } from "@/theme";
+import { useGeriDon } from "@/services/geriDon";
 import { useAppStore } from "@/store/useAppStore";
 import { usePuanIstegiTetikle } from "@/store/usePuanIstegi";
 import { iyiSonucMu } from "@/utils/puanKurali";
@@ -21,7 +22,7 @@ interface QuizRunnerProps {
 export function QuizRunner({ sorular, baslik, altBaslik, yenidenBaslatilabilir = true }: QuizRunnerProps) {
   const { colors, fontSize, fontFamily, spacing, radius } = useTheme();
   const { tablet, soruGenisligi } = useEkranDuzeni();
-  const router = useRouter();
+  const geriDon = useGeriDon();
   const soruCevapla = useAppStore((s) => s.soruCevapla);
   const favoriler = useAppStore((s) => s.favoriler);
   const favoriDegistir = useAppStore((s) => s.favoriDegistir);
@@ -36,21 +37,7 @@ export function QuizRunner({ sorular, baslik, altBaslik, yenidenBaslatilabilir =
 
   if (sorular.length === 0) {
     return (
-      <Screen>
-        <ScreenHeader title={baslik} />
-        <View style={{ flex: 1, justifyContent: "center", paddingBottom: spacing.xxxl, paddingHorizontal: spacing.lg, gap: spacing.md, alignItems: "center" }}>
-          <Ionicons name="help-circle-outline" size={40} color={colors.textFaint} />
-          <Text style={{ color: colors.text, fontSize: fontSize.xl, fontFamily: fontFamily.extrabold, textAlign: "center" }}>
-            Soru Bulunamadı
-          </Text>
-          <Text style={{ color: colors.textMuted, fontSize: fontSize.md, fontFamily: fontFamily.semibold, textAlign: "center", lineHeight: 22 }}>
-            Bu bölüm için henüz soru eklenmemiş. Lütfen daha sonra tekrar kontrol et.
-          </Text>
-          <View style={{ width: "100%", marginTop: spacing.lg }}>
-            <Button label="Geri Dön" variant="secondary" onPress={() => router.back()} />
-          </View>
-        </View>
-      </Screen>
+      <BulunamadiEkrani baslik={baslik} mesaj="Burada soru bulunamadı" aciklama="Bağlantı eski ya da hatalı olabilir. Testler sayfasından bir test seçebilirsin." />
     );
   }
 
@@ -103,7 +90,7 @@ export function QuizRunner({ sorular, baslik, altBaslik, yenidenBaslatilabilir =
           </Text>
         </View>
         {yenidenBaslatilabilir ? <Button label="Tekrar Çöz" icon="refresh" onPress={bastanBasla} /> : null}
-        <Button label="Geri Dön" variant="secondary" icon="arrow-back" onPress={() => router.back()} />
+        <Button label="Geri Dön" variant="secondary" icon="arrow-back" onPress={() => geriDon()} />
       </Screen>
     );
   }

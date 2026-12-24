@@ -1,8 +1,8 @@
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { useRouter } from "expo-router";
 import { useTheme } from "@/theme";
+import { useGeriDon } from "@/services/geriDon";
 
 interface ScreenHeaderProps {
   title: string;
@@ -20,13 +20,8 @@ export function ScreenHeader({
   showBack = true,
 }: ScreenHeaderProps) {
   const { colors, fontSize, fontWeight, fontFamily, radius, spacing } = useTheme();
-  const router = useRouter();
-
-  const handleBack = () => {
-    if (onBack) return onBack();
-    if (router.canGoBack()) router.back();
-    else router.replace("/(tabs)");
-  };
+  const geriDon = useGeriDon();
+  const handleBack = onBack ?? geriDon;
 
   return (
     <View

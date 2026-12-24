@@ -3,6 +3,7 @@ import { Text, View } from "react-native";
 import { useLocalSearchParams } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Screen, ScreenHeader, Card } from "@/components/ui";
+import { BulunamadiEkrani } from "@/components/BulunamadiEkrani";
 import { DireksiyonVideoOynatici } from "@/components/DireksiyonVideoOynatici";
 import { useTheme } from "@/theme";
 import { direksiyonBul } from "@/data/direksiyon";
@@ -21,9 +22,7 @@ export default function DireksiyonDetayScreen() {
 
   if (!ders) {
     return (
-      <Screen>
-        <ScreenHeader title="Bulunamadı" />
-      </Screen>
+      <BulunamadiEkrani baslik="Ders bulunamadı" />
     );
   }
 
