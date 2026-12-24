@@ -24,8 +24,20 @@ export const FilmKatmani = memo(function FilmKatmani({ katman, k, faz }: { katma
   const xml = useMemo(() => (katman.svg ? parcaSvg({ svg: katman.svg, kutu: katman.kutu }) : null), [katman]);
   const { sabit, iz } = katman;
   const hareketli = Object.keys(iz).length > 0;
+  // Yerinde duran, yalnızca yanıp sönen katman (lamba, sinyal): konum her karede yeniden yazılmaz
+  const yalnizOpaklik = hareketli && Object.keys(iz).every((ad) => ad === "o");
+  const sabitDonusum = {
+    transform: [
+      { translateX: sabit.x * k },
+      { translateY: sabit.y * k },
+      { rotate: `${sabit.a}deg` },
+      { scaleX: sabit.sx },
+      { scaleY: sabit.sy },
+    ],
+  };
   const stil = useAnimatedStyle(() => {
     const f = faz.value;
+    if (yalnizOpaklik) return { opacity: oku(iz.o, sabit.o, f) };
     return {
       opacity: oku(iz.o, sabit.o, f),
       transform: [
@@ -36,7 +48,7 @@ export const FilmKatmani = memo(function FilmKatmani({ katman, k, faz }: { katma
         { scaleY: oku(iz.sy, sabit.sy, f) },
       ],
     };
-  }, [iz, sabit, k]);
+  }, [iz, sabit, k, yalnizOpaklik]);
   const taban: ViewStyle = {
     position: "absolute",
     left: kx * k,
@@ -57,27 +69,8 @@ export const FilmKatmani = memo(function FilmKatmani({ katman, k, faz }: { katma
       ) : null}
     </>
   );
-  if (!hareketli) {
-    return (
-      <View
-        style={[
-          taban,
-          {
-            opacity: sabit.o,
-            transform: [
-              { translateX: sabit.x * k },
-              { translateY: sabit.y * k },
-              { rotate: `${sabit.a}deg` },
-              { scaleX: sabit.sx },
-              { scaleY: sabit.sy },
-            ],
-          },
-        ]}
-      >
-        {ic}
-      </View>
-    );
-  }
+  if (!hareketli) return <View style={[taban, sabitDonusum, { opacity: sabit.o }]}>{ic}</View>;
+  if (yalnizOpaklik) return <Animated.View style={[taban, sabitDonusum, stil]}>{ic}</Animated.View>;
   return <Animated.View style={[taban, stil]}>{ic}</Animated.View>;
 });
 

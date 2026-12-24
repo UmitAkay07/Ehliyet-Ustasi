@@ -12,7 +12,8 @@ const RENK_HEX: Record<GostergeRenk, { ana: string; parlama: string }> = {
   mavi: { ana: "#3B82F6", parlama: "#93C5FD" },
 };
 
-function ikonYolu(id: string, c: string): string {
+/** Lambanın yalnızca çizimi (96 x 96, zeminsiz) */
+export function ikonYolu(id: string, c: string): string {
   switch (id) {
     case "gs-yag":
       // Klasik yağdanlık + damla

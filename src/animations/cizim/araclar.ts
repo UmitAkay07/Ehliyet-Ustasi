@@ -54,12 +54,12 @@ const farlar = (w: number, h: number) =>
 
 const GOVDE = "M5 0.8C9 0 19 0 23 0.8Q27.6 2 27.8 9L28 41Q28 49 22 49.6C18 50 10 50 6 49.6Q0 49 0 41L0.2 9Q0.4 2 5 0.8Z";
 
-function otomobil(c: string, polis = false): string {
+function otomobil(c: string, polis = false, onTekersiz = false): string {
   const W = 28;
   const tavan = polis ? "#F3F5F7" : ton(c, -0.1);
   return (
     `<defs>${govdeGecis("g", polis ? "#F3F5F7" : c)}${camGecis("c")}<linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${ton(tavan, 0.3)}"/><stop offset="1" stop-color="${ton(tavan, -0.16)}"/></linearGradient></defs>` +
-    [[0.6, 12], [27.4, 12], [0.6, 38.5], [27.4, 38.5]].map(([x, y]) => teker(x, y)).join("") +
+    [[0.6, 12], [27.4, 12], [0.6, 38.5], [27.4, 38.5]].map(([x, y]) => (onTekersiz && y === 12 ? "" : teker(x, y))).join("") +
     `<ellipse cx="-1.7" cy="15.6" rx="2.1" ry="1.5" fill="${ton(c, -0.3)}"/><ellipse cx="29.7" cy="15.6" rx="2.1" ry="1.5" fill="${ton(c, -0.3)}"/>` +
     `<path d="${GOVDE}" fill="url(#g)" stroke="#0A0D10" stroke-opacity="0.55" stroke-width="0.8"/>` +
     (polis ? `<path d="M1 27H27V34H1ZM4 1.4C9 0.4 19 0.4 24 1.4L25.5 8.5H2.5Z" fill="#1E4FA3"/>` : "") +
@@ -179,10 +179,11 @@ function motosiklet(c: string): string {
   );
 }
 
-export function tasit(tur: TasitTuru, renk: string, boy: number, en: number): Parca {
+/** `onTekersiz`: ön tekerlekler ayrı katman olarak (dönerek) çizilecekse */
+export function tasit(tur: TasitTuru, renk: string, boy: number, en: number, onTekersiz = false): Parca {
   const { w, h } = OLCU[tur];
   const ic =
-    tur === "otomobil" ? otomobil(renk)
+    tur === "otomobil" ? otomobil(renk, false, onTekersiz)
     : tur === "polis" ? otomobil("#F3F5F7", true)
     : tur === "ambulans" ? ambulans()
     : tur === "itfaiye" ? itfaiye()

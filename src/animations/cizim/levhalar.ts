@@ -45,6 +45,9 @@ const GOLGE = (tur: LevhaCizimi): string =>
   : tur === "yaya" || tur === "engelli" ? `<rect x="-9.6" y="-9.6" width="19.2" height="19.2" rx="1.8"/>`
   : `<circle r="9.8"/>`;
 
+/** Gölgesiz, ölçeksiz levha çizimi (merkez 0,0; yarı boy 10) */
+export const levhaIci = (tur: LevhaCizimi): string => IC[tur];
+
 export function trafikLevhasi(tur: LevhaCizimi, r: number): string {
   const k = r / 10;
   return `<g transform="scale(${n(k)})"><g transform="translate(1.4 2)" opacity="0.3">${GOLGE(tur)}</g>${IC[tur]}</g>`;
