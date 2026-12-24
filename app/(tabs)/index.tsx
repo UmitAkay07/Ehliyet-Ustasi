@@ -4,7 +4,7 @@ import { useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Screen, ProgressBar } from "@/components/ui";
 import { useTheme } from "@/theme";
-import { okunurYazi } from "@/utils/kontrast";
+import { okunurYazi, yaziRengi } from "@/utils/kontrast";
 import { useAppStore, seriHesapla, bugunAnahtar } from "@/store/useAppStore";
 import { GunlukPlanKarti } from "@/components/GunlukPlanKarti";
 import { dersIlerlemesi } from "@/utils/progress";
@@ -276,7 +276,7 @@ export default function HomeScreen() {
                       {ders.ad}
                     </Text>
                   </View>
-                  <Text style={{ color: ders.renk, fontSize: fontSize.sm, fontFamily: fontFamily.extrabold }}>
+                  <Text style={{ color: yaziRengi(ders.renk, colors.surfaceAlt), fontSize: fontSize.sm, fontFamily: fontFamily.extrabold }}>
                     %{yuzde}
                   </Text>
                 </View>

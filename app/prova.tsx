@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { BackHandler, Pressable, ScrollView, Text, View } from "react-native";
+import { BackHandler, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
 import { Stack, useFocusEffect, useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -17,6 +17,9 @@ import type { YarimProva } from "@/utils/yarimProvaKurali";
 import type { Soru } from "@/types";
 
 const SINAV_SANIYE = 45 * 60;
+/** Soru numarası düğmesi; aralıkla birlikte 44 dp dokunma alanı */
+const NUMARA_BOYU = 36;
+const NUMARA_ARASI = 8;
 
 function sureBicimle(saniye: number): string {
   const dk = Math.floor(saniye / 60);
@@ -30,6 +33,8 @@ export default function ProvaScreen() {
   const insets = useSafeAreaInsets();
   const { tablet, soruGenisligi } = useEkranDuzeni();
   const kaydirIpucu = useKaydirIpucu();
+  const { width: ekranGenisligi } = useWindowDimensions();
+  const numaraSeridi = useRef<ScrollView>(null);
   const cevaplariIsle = useAppStore((s) => s.cevaplariIsle);
   const provaKaydet = useAppStore((s) => s.provaKaydet);
 
@@ -127,10 +132,12 @@ export default function ProvaScreen() {
 
   const cevaplananSayisi = cevaplar.filter((c) => c !== null).length;
 
-  // Yeni soruya geçince sayfa başa döner
+  // Yeni soruya geçince sayfa başa döner, numara şeridi de o soruyu ortalar
   useEffect(() => {
     kaydirIpucu.ref.current?.scrollTo({ y: 0, animated: false });
-  }, [index]);
+    const orta = index * (NUMARA_BOYU + NUMARA_ARASI) + spacing.lg + NUMARA_BOYU / 2;
+    numaraSeridi.current?.scrollTo({ x: Math.max(0, orta - Math.min(ekranGenisligi, soruGenisligi) / 2), animated: true });
+  }, [index, basladi]);
 
   const secim = (i: number) => {
     setCevaplar((prev) => {
@@ -257,7 +264,7 @@ export default function ProvaScreen() {
               onPress={cikisSor}
               accessibilityRole="button"
               accessibilityLabel="Sınavdan çık"
-              hitSlop={8}
+              hitSlop={12}
               style={{ width: 24, height: 24, alignItems: "center", justifyContent: "center" }}
             >
               <Ionicons name="close" size={22} color={colors.text} />
@@ -269,10 +276,10 @@ export default function ProvaScreen() {
           <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
             <Pressable
               onPress={isaretiDegistir}
-              hitSlop={8}
+              hitSlop={{ top: 12, bottom: 12, left: 9, right: 9 }}
               accessibilityRole="button"
               accessibilityLabel={isaretli[index] ? "Soru işaretini kaldır" : "Soruyu işaretle"}
-              style={{ marginRight: 4 }}
+              style={{ marginRight: 12 }}
             >
               <Ionicons
                 name={isaretli[index] ? "bookmark" : "bookmark-outline"}
@@ -282,10 +289,10 @@ export default function ProvaScreen() {
             </Pressable>
             <Pressable
               onPress={() => setOzetAcik(true)}
-              hitSlop={8}
+              hitSlop={{ top: 12, bottom: 12, left: 9, right: 9 }}
               accessibilityRole="button"
               accessibilityLabel="Sınav özetini aç"
-              style={{ marginRight: 6 }}
+              style={{ marginRight: 12 }}
             >
               <Ionicons name="grid-outline" size={20} color={colors.textMuted} />
             </Pressable>
@@ -306,10 +313,11 @@ export default function ProvaScreen() {
 
       {/* Soru numaraları */}
       <ScrollView
+        ref={numaraSeridi}
         horizontal
         showsHorizontalScrollIndicator={false}
         style={{ maxHeight: 48 }}
-        contentContainerStyle={{ paddingHorizontal: spacing.lg, gap: 6, alignItems: "center" }}
+        contentContainerStyle={{ paddingHorizontal: spacing.lg, gap: NUMARA_ARASI, alignItems: "center" }}
       >
         {sorular.map((_, i) => {
           const aktif = i === index;
@@ -319,9 +327,13 @@ export default function ProvaScreen() {
             <Pressable
               key={i}
               onPress={() => setIndex(i)}
+              hitSlop={{ top: 6, bottom: 6, left: 4, right: 4 }}
+              accessibilityRole="button"
+              accessibilityLabel={`Soru ${i + 1}${cevaplandi ? ", cevaplandı" : ", boş"}${isaretliMi ? ", işaretli" : ""}`}
+              accessibilityState={{ selected: aktif }}
               style={{
-                width: 32,
-                height: 32,
+                width: NUMARA_BOYU,
+                height: NUMARA_BOYU,
                 borderRadius: 8,
                 alignItems: "center",
                 justifyContent: "center",

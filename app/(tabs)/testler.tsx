@@ -178,7 +178,7 @@ export default function TestlerScreen() {
                 }}
               >
                 <Ionicons name={sonProva.gecti ? "trophy" : "trophy-outline"} size={11} color={colors.onPrimary} />
-                <Text style={{ color: colors.onPrimary, fontSize: 10.5, fontFamily: fontFamily.extrabold }}>
+                <Text style={{ color: colors.onPrimary, fontSize: 11.5, fontFamily: fontFamily.extrabold }}>
                   Son: {sonProva.puan} · {sonProva.gecti ? "Geçtin" : "Kaldın"}
                 </Text>
               </View>

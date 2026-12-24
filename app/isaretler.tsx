@@ -42,7 +42,8 @@ export default function IsaretlerScreen() {
           borderColor: secili ? renk : colors.border,
           borderWidth: 1,
           paddingHorizontal: spacing.md,
-          paddingVertical: spacing.sm,
+          minHeight: 40,
+          justifyContent: "center",
           borderRadius: radius.pill,
         }}
       >
@@ -115,6 +116,7 @@ export default function IsaretlerScreen() {
             paddingVertical: spacing.sm,
             color: colors.text,
             fontSize: fontSize.md,
+            fontFamily: fontFamily.regular,
           }}
         />
         <ScrollView

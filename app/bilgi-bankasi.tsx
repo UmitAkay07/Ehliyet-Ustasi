@@ -157,6 +157,7 @@ export default function BilgiBankasiScreen() {
               paddingVertical: spacing.md,
               color: colors.text,
               fontSize: fontSize.md,
+              fontFamily: fontFamily.regular,
             }}
           />
           <Text style={{ color: colors.textMuted, fontSize: fontSize.sm, fontFamily: fontFamily.bold }}>

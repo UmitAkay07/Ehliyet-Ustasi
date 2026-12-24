@@ -36,7 +36,7 @@ export default function TabLayout() {
           paddingTop: 8,
           elevation: 0,
         },
-        tabBarLabelStyle: { fontSize: 10, fontFamily: "Nunito_700Bold", marginTop: 4 },
+        tabBarLabelStyle: { fontSize: 11, fontFamily: "Nunito_700Bold", marginTop: 4 },
       }}
     >
       <Tabs.Screen

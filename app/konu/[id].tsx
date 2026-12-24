@@ -14,6 +14,7 @@ import { konuBul, konularByDers } from "@/data/konular";
 import { dersBul } from "@/data/dersler";
 import { sorularByKonu } from "@/data/sorular";
 import { kalanOkumaMs } from "@/utils/konuOkuma";
+import { yaziRengi } from "@/utils/kontrast";
 import type { KonuTablo } from "@/types";
 
 function KonuTabloKarti({ tablo, vurgu }: { tablo: KonuTablo; vurgu: string }) {
@@ -63,7 +64,7 @@ function KonuTabloKarti({ tablo, vurgu }: { tablo: KonuTablo; vurgu: string }) {
             key={k}
             style={{
               flex: idx === 0 ? 1.3 : 1,
-              color: vurgu,
+              color: yaziRengi(vurgu, colors.surfaceAlt),
               fontSize: 11,
               fontFamily: fontFamily.extrabold,
               paddingHorizontal: 4,
@@ -251,7 +252,7 @@ export default function KonuDetayScreen() {
       <View style={{ gap: spacing.sm }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
           <View style={{ width: 7, height: 7, borderRadius: 3.5, backgroundColor: ders.renk }} />
-          <Text style={{ color: ders.renk, fontSize: fontSize.xs, fontFamily: fontFamily.extrabold, letterSpacing: 0.4 }}>
+          <Text style={{ color: yaziRengi(ders.renk, colors.surfaceAlt), fontSize: fontSize.xs, fontFamily: fontFamily.extrabold, letterSpacing: 0.4 }}>
             {ders.ad.toLocaleUpperCase("tr-TR")}
           </Text>
         </View>
@@ -285,7 +286,7 @@ export default function KonuDetayScreen() {
                     borderColor: ders.renk,
                   }}
                 >
-                  <Text style={{ color: ders.renk, fontSize: 12, fontFamily: fontFamily.extrabold }}>
+                  <Text style={{ color: yaziRengi(ders.renk, colors.surfaceAlt), fontSize: 12, fontFamily: fontFamily.extrabold }}>
                     {String(i + 1).padStart(2, "0")}
                   </Text>
                 </View>

@@ -86,7 +86,8 @@ export default function ProvaSonucScreen() {
     return hepsi;
   }, [detay, incelemeFiltre]);
 
-  usePuanIstegiTetikle(detay != null);
+  // Baraj altında kalan adaydan puan istenmez
+  usePuanIstegiTetikle(detay?.gecti === true);
 
   if (!detay) {
     return (
@@ -437,9 +438,13 @@ export default function ProvaSonucScreen() {
                 <Pressable
                   key={f.id}
                   onPress={() => setIncelemeFiltre(f.id)}
+                  hitSlop={4}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: aktif }}
                   style={{
                     paddingHorizontal: 10,
-                    paddingVertical: 5,
+                    minHeight: 36,
+                    justifyContent: "center",
                     borderRadius: radius.pill,
                     backgroundColor: aktif ? colors.primary : colors.surfaceAlt,
                     borderWidth: 1,

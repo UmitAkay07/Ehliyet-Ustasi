@@ -10,7 +10,7 @@ import { CEP_KARTLARI } from "@/data/cepKartlari";
 import type { CepKarti } from "@/data/cepKartlari";
 import { DERSLER, dersBul } from "@/data/dersler";
 import { useTheme } from "@/theme";
-import { okunurYazi } from "@/utils/kontrast";
+import { okunurYazi, yaziRengi } from "@/utils/kontrast";
 import type { DersId } from "@/types";
 
 type Filtre = "hepsi" | DersId;
@@ -151,7 +151,7 @@ export default function CepKartlariScreen() {
               scaleTo={0.93}
               style={{
                 paddingHorizontal: 14,
-                paddingVertical: 8,
+                paddingVertical: 10,
                 borderRadius: radius.pill,
                 backgroundColor: secili ? f.renk : colors.surfaceAlt,
                 borderWidth: 1,
@@ -187,7 +187,7 @@ export default function CepKartlariScreen() {
                   <Text style={{ color: colors.textMuted, fontSize: 12.5, fontFamily: fontFamily.extrabold }}>
                     Kart {guvenliIdx + 1} / {liste.length}
                   </Text>
-                  <Text style={{ color: ders.renk, fontSize: 12, fontFamily: fontFamily.extrabold }}>
+                  <Text style={{ color: yaziRengi(ders.renk, colors.surfaceAlt), fontSize: 12, fontFamily: fontFamily.extrabold }}>
                     {ders.kisaAd}
                   </Text>
                 </View>
@@ -228,7 +228,7 @@ export default function CepKartlariScreen() {
                   <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.sm }}>
                     <EgitmenAvatar id={egitmen.id} boyut={40} />
                     <View style={{ flex: 1 }}>
-                      <Text style={{ color: ders.renk, fontSize: 11, fontFamily: fontFamily.extrabold, letterSpacing: 0.5 }}>
+                      <Text style={{ color: yaziRengi(ders.renk, colors.surfaceAlt), fontSize: 11, fontFamily: fontFamily.extrabold, letterSpacing: 0.5 }}>
                         {ders.kisaAd.toLocaleUpperCase("tr-TR")} · {aktifKart.etiket}
                       </Text>
                       <Text style={{ color: colors.textFaint, fontSize: 11.5, fontFamily: fontFamily.semibold }}>
@@ -248,7 +248,7 @@ export default function CepKartlariScreen() {
                       <Text
                         style={{
                           color: acik ? okunurYazi(ders.renk) : colors.textMuted,
-                          fontSize: 10.5,
+                          fontSize: 11.5,
                           fontFamily: fontFamily.extrabold,
                         }}
                       >
@@ -285,7 +285,7 @@ export default function CepKartlariScreen() {
                         }}
                       >
                         <Ionicons name="sync" size={16} color={ders.renk} />
-                        <Text style={{ color: ders.renk, fontSize: fontSize.sm, fontFamily: fontFamily.extrabold }}>
+                        <Text style={{ color: yaziRengi(ders.renk, colors.surfaceAlt), fontSize: fontSize.sm, fontFamily: fontFamily.extrabold }}>
                           Cevabı görmek için karta dokun
                         </Text>
                       </View>
@@ -408,7 +408,7 @@ export default function CepKartlariScreen() {
                     <Text style={{ color: okunurYazi(ders.renk), fontSize: fontSize.md, fontFamily: fontFamily.extrabold, lineHeight: 19 }}>
                       Tekrar Et
                     </Text>
-                    <Text style={{ color: okunurYazi(ders.renk), opacity: 0.9, fontSize: 10.5, fontFamily: fontFamily.bold, lineHeight: 13 }}>
+                    <Text style={{ color: okunurYazi(ders.renk), opacity: 0.9, fontSize: 11.5, fontFamily: fontFamily.bold, lineHeight: 15 }}>
                       Konu anlatımına git
                     </Text>
                   </View>
@@ -462,7 +462,7 @@ export default function CepKartlariScreen() {
                 <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flex: 1 }}>
                     <View style={{ width: 7, height: 7, borderRadius: 3.5, backgroundColor: ders.renk }} />
-                    <Text style={{ color: ders.renk, fontSize: 11, fontFamily: fontFamily.extrabold }}>
+                    <Text style={{ color: yaziRengi(ders.renk, colors.surfaceAlt), fontSize: 11, fontFamily: fontFamily.extrabold }}>
                       {k.etiket}
                     </Text>
                   </View>
@@ -478,7 +478,7 @@ export default function CepKartlariScreen() {
                     }}
                   >
                     <Ionicons name="book-outline" size={12} color={ders.renk} />
-                    <Text style={{ color: ders.renk, fontSize: 11, fontFamily: fontFamily.extrabold }}>
+                    <Text style={{ color: yaziRengi(ders.renk, colors.surfaceAlt), fontSize: 11, fontFamily: fontFamily.extrabold }}>
                       Tekrar Et
                     </Text>
                   </View>

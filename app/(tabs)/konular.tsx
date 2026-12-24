@@ -12,6 +12,7 @@ import { EgitmenAvatar } from "@/components/KonuKapakSahnesi";
 import { dersEgitmeni } from "@/animations/konuKapakMotoru";
 import { konuAnimasyonluMu } from "@/animations/KonuAnimasyonu";
 import { CEP_KARTLARI } from "@/data/cepKartlari";
+import { yaziRengi } from "@/utils/kontrast";
 
 export default function KonularScreen() {
   const { colors, fontSize, fontFamily, spacing, radius } = useTheme();
@@ -290,7 +291,7 @@ export default function KonularScreen() {
                             ) : (
                               <Text
                                 style={{
-                                  color: ders.renk,
+                                  color: yaziRengi(ders.renk, colors.surfaceAlt),
                                   fontSize: 11.5,
                                   fontFamily: fontFamily.extrabold,
                                 }}
@@ -342,7 +343,7 @@ export default function KonularScreen() {
                                   }}
                                 >
                                   <Ionicons name="play-circle" size={11} color={colors.primary} />
-                                  <Text style={{ color: colors.primary, fontSize: 10, fontFamily: fontFamily.extrabold }}>
+                                  <Text style={{ color: colors.primary, fontSize: 11, fontFamily: fontFamily.extrabold }}>
                                     Animasyonlu
                                   </Text>
                                 </View>

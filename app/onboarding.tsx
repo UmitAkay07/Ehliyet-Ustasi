@@ -115,7 +115,7 @@ export default function OnboardingScreen() {
             <Text style={{ fontFamily: fontFamily.regular, color: colors.border, fontSize: fontSize.xs }}>·</Text>
             <Text style={{ color: colors.textFaint, fontSize: fontSize.xs, fontFamily: fontFamily.semibold }}>Ücretsiz</Text>
           </View>
-          <Text style={{ fontFamily: fontFamily.regular, color: colors.textFaint, fontSize: 10, textAlign: "center", marginTop: spacing.sm }}>
+          <Text style={{ fontFamily: fontFamily.regular, color: colors.textFaint, fontSize: 12, textAlign: "center", marginTop: spacing.sm }}>
             Bu uygulama resmi bir devlet kurumu (MEB vb.) uygulaması değildir.
           </Text>
         </View>

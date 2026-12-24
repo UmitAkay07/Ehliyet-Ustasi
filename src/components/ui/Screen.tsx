@@ -38,7 +38,7 @@ export function Screen({
 }: ScreenProps) {
   const { colors, spacing } = useTheme();
   const insets = useSafeAreaInsets();
-  const ipucuKancasi = useKaydirIpucu(onSonaGelindi);
+  const ipucuKancasi = useKaydirIpucu(onSonaGelindi, footer || edges.includes("bottom") ? 0 : insets.bottom);
 
   useEffect(() => {
     if (basaSarAnahtari !== undefined) ipucuKancasi.ref.current?.scrollTo({ y: 0, animated: false });

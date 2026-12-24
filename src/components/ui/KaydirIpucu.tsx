@@ -11,8 +11,9 @@ const SON_ESIK_DP = 200;
 /**
  * Dikey ScrollView'in altında henüz görünmeyen içerik varsa "aşağı kaydır" ipucu gösterir.
  * Kullanım: scrollProps ve ref'i ScrollView'a ver, ipucu'yu ScrollView'in kardeşi (göreli kapsayıcı içinde) olarak çiz.
+ * altBosluk: sayfa gezinme çubuğunun altına uzanıyorsa çubuğun yüksekliği (ipucu altında kalmasın).
  */
-export function useKaydirIpucu(onSonaGelindi?: () => void) {
+export function useKaydirIpucu(onSonaGelindi?: () => void, altBosluk = 0) {
   const ref = useRef<ScrollView>(null);
   const olcu = useRef({ icerik: 0, gorunum: 0, konum: 0 });
   const [altaVar, setAltaVar] = useState(false);
@@ -42,11 +43,11 @@ export function useKaydirIpucu(onSonaGelindi?: () => void) {
     scrollEventThrottle: 32,
   };
 
-  const ipucu = altaVar ? <KaydirIpucu onPress={() => ref.current?.scrollToEnd({ animated: true })} /> : null;
+  const ipucu = altaVar ? <KaydirIpucu altBosluk={altBosluk} onPress={() => ref.current?.scrollToEnd({ animated: true })} /> : null;
   return { ref, scrollProps, ipucu };
 }
 
-export function KaydirIpucu({ onPress }: { onPress: () => void }) {
+export function KaydirIpucu({ onPress, altBosluk = 0 }: { onPress: () => void; altBosluk?: number }) {
   const { colors, fontSize, fontFamily } = useTheme();
   const zipla = useRef(new Animated.Value(0)).current;
 
@@ -62,7 +63,7 @@ export function KaydirIpucu({ onPress }: { onPress: () => void }) {
   }, [zipla]);
 
   return (
-    <View pointerEvents="box-none" style={{ position: "absolute", left: 0, right: 0, bottom: 12, alignItems: "center" }}>
+    <View pointerEvents="box-none" style={{ position: "absolute", left: 0, right: 0, bottom: 12 + altBosluk, alignItems: "center" }}>
       <Pressable
         onPress={onPress}
         accessibilityRole="button"

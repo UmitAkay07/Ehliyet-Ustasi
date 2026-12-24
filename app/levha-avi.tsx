@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AppState, BackHandler, Pressable, Text, View } from "react-native";
+import { AppState, BackHandler, Pressable, Text, View, useWindowDimensions } from "react-native";
 import { SvgXml } from "react-native-svg";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Screen, ScreenHeader, Button } from "@/components/ui";
@@ -60,6 +60,7 @@ const AV_LEVHALARI = avLevhaHavuzu(TRAFIK_ISARETLERI, (id) => id in ISARET_IMAGE
 
 export default function LevhaAviScreen() {
   const { colors, fontSize, fontFamily, spacing, radius } = useTheme();
+  const { height } = useWindowDimensions();
   const avRekor = useAppStore((s) => s.avRekor);
   const avSkorKaydet = useAppStore((s) => s.avSkorKaydet);
 
@@ -525,6 +526,9 @@ export default function LevhaAviScreen() {
   // ══════════════════ 2. AKTİF OYUN EKRANI ══════════════════
   const kritikSure = kalanSn <= 10;
   const carpan = komboCarpani(seri);
+  // Kısa telefonda D şıkkı ekranın altında kalmasın: levha kutusu ve boşluklar daralır
+  const kisaEkran = height < 720;
+  const kutu = kisaEkran ? 92 : 124;
   const sureYuzde = Math.max(0, Math.min(100, (kalanSn / AV_SURE_SN) * 100));
 
   if (duraklatildi) {
@@ -541,7 +545,7 @@ export default function LevhaAviScreen() {
   }
 
   return (
-    <Screen contentStyle={{ gap: spacing.md }}>
+    <Screen contentStyle={{ gap: kisaEkran ? spacing.sm : spacing.md }}>
       {/* Üst HUD: Çıkış · Canlar · Süre · Skor */}
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing.sm }}>
         <Pressable
@@ -646,10 +650,10 @@ export default function LevhaAviScreen() {
             borderRadius: radius.xl,
             borderWidth: 1,
             borderColor: colors.border,
-            paddingVertical: spacing.lg,
+            paddingVertical: kisaEkran ? spacing.sm : spacing.lg,
             paddingHorizontal: spacing.md,
             alignItems: "center",
-            gap: spacing.sm,
+            gap: kisaEkran ? spacing.xs : spacing.sm,
           }}
         >
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
@@ -689,8 +693,8 @@ export default function LevhaAviScreen() {
 
           <View
             style={{
-              width: 124,
-              height: 124,
+              width: kutu,
+              height: kutu,
               borderRadius: 24,
               backgroundColor: soru.tur === "gosterge" ? "#0D121B" : colors.surface,
               borderWidth: 1,
@@ -701,9 +705,9 @@ export default function LevhaAviScreen() {
             }}
           >
             {soru.tur === "gosterge" && soru.gostergeRenk ? (
-              <SvgXml xml={gostergeSvg(soru.id, soru.gostergeRenk, 108)} width={108} height={108} />
+              <SvgXml xml={gostergeSvg(soru.id, soru.gostergeRenk, kutu - 16)} width={kutu - 16} height={kutu - 16} />
             ) : (
-              <IsaretGorseli isaretId={soru.id} boyut={102} />
+              <IsaretGorseli isaretId={soru.id} boyut={kutu - 22} />
             )}
           </View>
 
@@ -736,7 +740,7 @@ export default function LevhaAviScreen() {
                 textAlign: "center",
                 lineHeight: 17,
               }}
-              numberOfLines={2}
+              numberOfLines={3}
             >
               {bildirim.metin}
             </Text>

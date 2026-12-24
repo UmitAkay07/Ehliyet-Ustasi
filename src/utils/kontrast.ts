@@ -19,6 +19,30 @@ export function kontrastOrani(a: string, b: string): number {
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }
 
+/** İki rengi karıştırır; oran 0 → a, 1 → b */
+function karistir(a: string, b: string, oran: number): string {
+  const k = [1, 3, 5].map((i) => {
+    const x = parseInt(a.slice(i, i + 2), 16);
+    const y = parseInt(b.slice(i, i + 2), 16);
+    return Math.round(x + (y - x) * oran).toString(16).padStart(2, "0");
+  });
+  return `#${k.join("")}`;
+}
+
+/**
+ * Rengi yazı olarak kullanılabilir hâle getirir: zeminde okunana kadar (4,5) koyultur ya da açar, tonu korur.
+ * Okunuyorsa rengi olduğu gibi döndürür.
+ */
+export function yaziRengi(renk: string, zemin: string): string {
+  if (!/^#[0-9a-f]{6}$/i.test(renk) || !/^#[0-9a-f]{6}$/i.test(zemin)) return renk;
+  const hedef = parlaklik(zemin) > 0.18 ? "#000000" : "#FFFFFF";
+  for (let oran = 0; oran < 1; oran += 0.05) {
+    const aday = karistir(renk, hedef, oran);
+    if (kontrastOrani(aday, zemin) >= 4.5) return oran === 0 ? renk : aday;
+  }
+  return hedef;
+}
+
 /** Beyaz yeterince okunuyorsa beyaz, yoksa koyu yazı */
 export function okunurYazi(zemin: string): string {
   if (!/^#[0-9a-f]{6}$/i.test(zemin)) return ACIK_YAZI;

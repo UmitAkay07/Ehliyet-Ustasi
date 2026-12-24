@@ -46,6 +46,7 @@ export default function CezalarScreen() {
           paddingVertical: spacing.md,
           color: colors.text,
           fontSize: fontSize.md,
+          fontFamily: fontFamily.regular,
         }}
       />
 
@@ -98,7 +99,8 @@ function KategoriChip({
       accessibilityState={{ selected: aktif }}
       style={{
         paddingHorizontal: spacing.md,
-        paddingVertical: 8,
+        minHeight: 40,
+        justifyContent: "center",
         borderRadius: 999,
         backgroundColor: aktif ? renk + "22" : colors.surfaceAlt,
         borderWidth: 1,

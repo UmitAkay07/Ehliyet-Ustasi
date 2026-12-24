@@ -58,7 +58,7 @@ function IstatKutu({
         <Ionicons name={ikon} size={16} color={ikonRenk} />
       </View>
       <Text style={{ color: colors.text, fontSize: 15, fontFamily: fontFamily.extrabold }}>{deger}</Text>
-      <Text style={{ color: colors.textFaint, fontSize: 10, fontFamily: fontFamily.bold }}>{etiket}</Text>
+      <Text style={{ color: colors.textFaint, fontSize: 11.5, fontFamily: fontFamily.bold }}>{etiket}</Text>
     </View>
   );
 }

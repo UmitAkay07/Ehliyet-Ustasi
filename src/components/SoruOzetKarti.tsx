@@ -6,6 +6,7 @@ import { Card, Badge } from "@/components/ui";
 import { useTheme } from "@/theme";
 import { konuBul } from "@/data/konular";
 import { dersBul } from "@/data/dersler";
+import { yaziRengi } from "@/utils/kontrast";
 import type { Soru } from "@/types";
 
 interface Props {
@@ -38,7 +39,7 @@ export const SoruOzetKarti = memo(function SoruOzetKarti({
     <Card>
       <View style={{ gap: spacing.sm }}>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" }}>
-          {ders ? <Badge label={konu?.baslik ?? ders.kisaAd} color={ders.renk} bg={ders.renk + "22"} icon={ders.ikon} /> : <View />}
+          {ders ? <Badge label={konu?.baslik ?? ders.kisaAd} color={yaziRengi(ders.renk, colors.surfaceAlt)} bg={ders.renk + "22"} icon={ders.ikon} /> : <View />}
           <Pressable onPress={() => onEylem(soru.id)} hitSlop={12} accessibilityRole="button" accessibilityLabel={eylemEtiket}>
             <Ionicons name={eylemIkon} size={eylemBoyut} color={eylemRenk} />
           </Pressable>
