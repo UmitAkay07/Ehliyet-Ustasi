@@ -18,6 +18,7 @@ const SATIR_MIN_KISA = 36;
 const SATIR_MAX = 64;
 /** Tablette satırlar uzar ki ekranın altı boş kalmasın */
 const SATIR_MAX_TABLET = 116;
+const SATIR_SAYISI = DERSLER.length + 3;
 
 function TestSatiri({
   ikon,
@@ -51,7 +52,6 @@ function TestSatiri({
       style={({ pressed }) => ({
         flex: 1,
         minHeight: kisa ? SATIR_MIN_KISA : SATIR_MIN,
-        maxHeight: tablet ? SATIR_MAX_TABLET : SATIR_MAX,
         flexDirection: "row",
         alignItems: "center",
         gap: spacing.md,
@@ -92,7 +92,9 @@ export default function TestlerScreen() {
   const { colors, fontSize, fontFamily, spacing } = useTheme();
   const router = useRouter();
   const { height: ekranH } = useWindowDimensions();
+  const { tablet } = useEkranDuzeni();
   const kisa = ekranH < KISA_EKRAN_DP;
+  const araBosluk = kisa ? 6 : 10;
   const cokKisa = ekranH < 670;
   const provaGecmisi = useAppStore((s) => s.provaGecmisi);
   const favoriSayisi = useAppStore((s) => Object.keys(s.favoriler ?? {}).length);
@@ -315,11 +317,12 @@ export default function TestlerScreen() {
           </Pressable>
         </View>
 
-        {/* Konu testleri + özel modlar: 7 satır kalan alanı eşit paylaşır */}
-        <View style={{ flex: 1 }}>
-          <Text style={{ color: colors.textMuted, fontSize: 12.5, fontFamily: fontFamily.bold, marginBottom: 4 }}>
-            Konu Testleri
-          </Text>
+        <Text style={{ color: colors.textMuted, fontSize: 12.5, fontFamily: fontFamily.bold, marginBottom: 4 }}>
+          Konu Testleri
+        </Text>
+        {/* Konu testleri + özel modlar: 7 satır kalan alanı eşit paylaşır. Üst sınır satırlarda değil listede durur:
+            satırlarda olunca, alan sınıra denk gelen ekranlarda bütün satırlar en küçük boya düşüyordu */}
+        <View style={{ flex: 1, maxHeight: SATIR_SAYISI * (tablet ? SATIR_MAX_TABLET : SATIR_MAX) + araBosluk }}>
           {DERSLER.map((ders, i) => (
             <TestSatiri
               key={ders.id}
@@ -335,7 +338,7 @@ export default function TestlerScreen() {
             />
           ))}
 
-          <View style={{ height: kisa ? 6 : 10 }} />
+          <View style={{ height: araBosluk }} />
           <TestSatiri
             ikon="videocam"
             ikonRenk={colors.primary}
