@@ -1,12 +1,19 @@
 // Puan isteği kuralı testleri. Çalıştır: node --test scripts/test-puan-istegi.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { puanIstegiAcilmali, puanIstegiSayisi, PUAN_ISTEGI_MAKS, PUAN_ISTEGI_ARALIK_MS } from "../src/utils/puanKurali.ts";
+import { iyiSonucMu, puanIstegiAcilmali, puanIstegiSayisi, PUAN_ISTEGI_MAKS, PUAN_ISTEGI_ARALIK_MS } from "../src/utils/puanKurali.ts";
 
 const T0 = 1_800_000_000_000;
 
 test("hiç gösterilmediyse hemen açılır", () => {
   assert.equal(puanIstegiAcilmali({ gosterildi: false }, T0, false), true);
+});
+
+test("yalnızca %70 ve üstü sonuçtan sonra istenir", () => {
+  assert.equal(iyiSonucMu(35, 50), true);
+  assert.equal(iyiSonucMu(34, 50), false);
+  assert.equal(iyiSonucMu(7, 10), true);
+  assert.equal(iyiSonucMu(0, 0), false);
 });
 
 test("puan verdiyse bir daha sorulmaz", () => {

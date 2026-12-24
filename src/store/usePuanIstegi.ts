@@ -29,7 +29,7 @@ export const usePuanPenceresi = create<PuanPenceresi>()((set) => ({
 }));
 
 /**
- * `tamamlandi` true olunca (test bitti, simülasyon bitti, oyun bitti, günün sorusu çözüldü) puan isteğini açar.
+ * `tamamlandi` true olunca (test ya da prova iyi sonuçla bitti, simülasyon bitti, günün sorusu doğru çözüldü) puan isteğini açar.
  * Kullanıcı puan vermezse en fazla 3 kez, en az 24 saat arayla tekrar sorulur; "Puan ver"e dokunan bir daha görmez
  * (kurallar: utils/puanKurali.ts). Açıldığı anda gösterim kaydedilir.
  * Kullanıcı gecikme dolmadan ekrandan çıkarsa açılmaz; bir sonraki tamamlamada açılır.

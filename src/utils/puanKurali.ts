@@ -3,6 +3,14 @@ export const PUAN_ISTEGI_MAKS = 3;
 /** İki istek arasındaki en kısa süre: aynı oturumda art arda sorulmaz */
 export const PUAN_ISTEGI_ARALIK_MS = 24 * 60 * 60 * 1000;
 
+/** Sınavın geçme barajıyla aynı */
+const IYI_SONUC_ORANI = 0.7;
+
+/** Puan yalnızca iyi biten bir testten sonra istenir; başarısız sonucun üstüne pencere açılmaz */
+export function iyiSonucMu(dogru: number, toplam: number): boolean {
+  return toplam > 0 && dogru / toplam >= IYI_SONUC_ORANI;
+}
+
 export interface PuanDurumu {
   /** Daha önce kaç kez gösterildi (eski kayıtlarda yok: gosterildi=true ise 1 sayılır) */
   sayi?: number;

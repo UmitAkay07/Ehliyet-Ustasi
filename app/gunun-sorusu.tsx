@@ -34,9 +34,9 @@ export default function GununSorusuScreen() {
   const [cevaplandi, setCevaplandi] = useState(ilk.cevapli);
   const [dogruMu, setDogruMu] = useState<boolean | null>(ilk.dogru);
 
-  // Sayfa zaten cevaplanmış açıldıysa değil, bu açılışta cevap verilince tetikle
+  // Sayfa zaten cevaplanmış açıldıysa değil, bu açılışta doğru cevap verilince tetikle
   const baslangictaCevapli = useRef(ilk.cevapli);
-  usePuanIstegiTetikle(cevaplandi && !baslangictaCevapli.current);
+  usePuanIstegiTetikle(cevaplandi && dogruMu === true && !baslangictaCevapli.current);
 
   const cevapla = () => {
     if (secilen == null || cevaplandi) return;

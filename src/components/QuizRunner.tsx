@@ -7,6 +7,7 @@ import { SoruBileseni } from "@/components/SoruBileseni";
 import { useTheme, useEkranDuzeni } from "@/theme";
 import { useAppStore } from "@/store/useAppStore";
 import { usePuanIstegiTetikle } from "@/store/usePuanIstegi";
+import { iyiSonucMu } from "@/utils/puanKurali";
 import type { Soru } from "@/types";
 
 interface QuizRunnerProps {
@@ -31,7 +32,7 @@ export function QuizRunner({ sorular, baslik, altBaslik, yenidenBaslatilabilir =
   const cevapKilidi = useRef(false);
   const [dogruSayisi, setDogruSayisi] = useState(0);
   const [bitti, setBitti] = useState(false);
-  usePuanIstegiTetikle(bitti);
+  usePuanIstegiTetikle(bitti && iyiSonucMu(dogruSayisi, sorular.length));
 
   if (sorular.length === 0) {
     return (
