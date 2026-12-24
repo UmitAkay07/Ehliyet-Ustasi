@@ -166,7 +166,7 @@ export const MOTOR_SORULARI: Soru[] = [
     dersId: "motor",
     konuId: "mt-lastik-bakim",
     metin: "Araca her binildiğinde sürücü tarafından rutin olarak dışarıdan kontrol edilmesi gereken donanım hangisidir?",
-    secenekler: ["Antifriz seviyesi", "Lastiklerin havaları ve durumu", "Buji tırnak aralığı", "Fren balata kalınlığı"],
+    secenekler: ["Antifriz seviyesi", "Lastiklerin havaları ve durumu", "Buji tırnak aralığı", "Fren balatalarının kalınlığı"],
     dogruIndex: 1,
     aciklama: "Sürücü araca her binmeden önce dışarıdan lastiklerin inik olup olmadığını mutlaka gözle kontrol etmelidir. Diğerleri periyodik bakımlarda yapılır.",
     zorluk: "kolay"

@@ -233,7 +233,7 @@ export const SENARYO_SORULARI: Soru[] = [
     metin:
       "Animasyondaki dönel kavşakta 1 numaralı araç ada etrafında dönmekte, 2 numaralı araç ise kavşağa girmek üzeredir. Aksine bir işaret yoksa ilk geçiş hakkı hangisinindir?",
     secenekler: [
-      "Sağdan yaklaştığı için 2 numaralı aracındır",
+      "Kavşağa sağdan yaklaştığı için 2 numaralı aracındır",
       "Dönel kavşak içinde bulunduğu için 1 numaralı aracındır",
       "Hızı daha yüksek olan aracındır",
       "Kavşak girişine ilk ulaşan aracındır",

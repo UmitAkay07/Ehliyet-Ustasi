@@ -66,7 +66,7 @@ export const TRAFIK_SORULARI: Soru[] = [
     dersId: "trafik",
     konuId: "yer-isaretlemeleri",
     metin: "Yol üzerine çizilmiş kesikli çizgi sürücülere neyi bildirir?",
-    secenekler: ["Şerit değiştirmenin yasak olduğunu", "Karşı yönden trafik gelmeyeceğini", "Kurallara uyarak şerit değiştirilebileceğini", "Yol kenarına park edilebileceğini"],
+    secenekler: ["Şerit değiştirmenin yasak olduğunu", "Yolun bu kesiminin tek yönlü olduğunu", "Kurallara uyarak şerit değiştirilebileceğini", "Yol kenarına park edilebileceğini"],
     dogruIndex: 2,
     aciklama: "Devamlı (düz) çizgi sollama ve şerit değiştirme yasağını; kesikli çizgi ise uygun şartlarda öndeki aracın geçilebileceğini bildirir.",
     zorluk: "kolay"
@@ -151,7 +151,7 @@ export const TRAFIK_SORULARI: Soru[] = [
     dersId: "trafik",
     konuId: "belgeler-cezalar",
     metin: "B Sınıfı sürücü belgesi alan bir kişi, aşağıdaki araçlardan hangisini KULLANAMAZ?",
-    secenekler: ["Otomobil", "Kamyonet", "Traktör", "Motosiklet (A Sınıfı)"],
+    secenekler: ["Otomobil", "Kamyonet (3.500 kg'a kadar)", "Traktör", "Motosiklet (A Sınıfı)"],
     dogruIndex: 3,
     aciklama: "B sınıfı ehliyet; Otomobil, Kamyonet ve Traktör kullanabilir. Ancak A sınıfı (Motor) kullanabilmek için özel motosiklet ehliyeti gereklidir (Moped hariç).",
     zorluk: "orta"
