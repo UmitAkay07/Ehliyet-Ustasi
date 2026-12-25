@@ -1668,16 +1668,16 @@ export const TRAFIK_ISARETLERI: TrafikIsareti[] = [
   },
   {
     id: "kgm-b-63c",
-    ad: "Karayolu denetim istasyonu",
+    ad: "Karayolu denetim istasyonu (70 km/s, geçme yasağı)",
     kategori: "bilgi",
-    anlam: "Levhada gösterilen araçların istasyona girmesi zorunludur.",
+    anlam: "İstasyona girmesi zorunlu araçlar (kamyonet, kamyon, TIR) 70 km/s'yi aşamaz ve öndeki taşıtı geçemez.",
     grup: "denetim-istasyonu",
   },
   {
     id: "kgm-b-63d",
-    ad: "Karayolu denetim istasyonu",
+    ad: "Karayolu denetim istasyonu (50 km/s, sağdan gidiniz)",
     kategori: "bilgi",
-    anlam: "Levhada gösterilen araçların istasyona girmesi zorunludur.",
+    anlam: "İstasyona girmesi zorunlu araçlar (kamyonet, kamyon, TIR) 50 km/s'yi aşamaz ve sağdan gider.",
     grup: "denetim-istasyonu",
   },
   {
