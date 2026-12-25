@@ -4,7 +4,7 @@ Son güncelleme: Aralık 2026
 
 ## Özet
 
-Ehliyet Ustası hesap istemez, reklam göstermez ve kullanım takibi yapmaz. Ders ilerlemen telefonunda saklanır, bize gönderilmez. Uygulama internetsiz de çalışır; internet yalnızca uygulama güncellemelerini almak için kullanılır.
+Ehliyet Ustası hesap istemez, reklam göstermez ve hangi soruları çözdüğünü takip etmez. Ders ilerlemen telefonunda saklanır, bize gönderilmez. Uygulama internetsiz de çalışır; internet yalnızca uygulama güncellemelerini almak için kullanılır. Bu sırada, aşağıda anlatılan sınırlı teknik bilgiler güncelleme hizmetine iletilir.
 
 ## Cihazda Saklanan Bilgiler
 
@@ -18,7 +18,16 @@ Ehliyet Ustası hesap istemez, reklam göstermez ve kullanım takibi yapmaz. Der
 
 ## Uygulama Güncellemeleri
 
-Uygulama açılırken yeni içerik ya da hata düzeltmesi olup olmadığını Expo'nun güncelleme hizmetine (EAS Update) sorar. Bu istekte IP adresi, işletim sistemi türü, uygulama sürümü ve kuruluma ait rastgele bir kimlik iletilir. Adın, e-postan, ders ilerlemen ya da sınav tarihin iletilmez. Expo'nun gizlilik politikası: https://expo.dev/privacy
+Uygulama açılırken yeni içerik ya da hata düzeltmesi olup olmadığını Expo'nun güncelleme hizmetine (EAS Update) sorar. Bu istekte şunlar iletilir:
+
+- Uygulamanın bu kurulumuna ait rastgele bir kimlik (telefon numaran, hesabın ya da cihazının seri numarasıyla ilgisi yoktur)
+- IP adresi (her internet bağlantısında olduğu gibi)
+- İşletim sistemi türü, uygulama sürümü ve yüklü güncellemenin numarası
+- Uygulama daha önce açılamadıysa son hatanın metni ve açılamayan güncellemelerin numaraları
+
+Bu bilgiler güncellemeyi doğru telefona ulaştırmak, kaç kurulumun güncellemeyi aldığını saymak ve açılış hatalarını düzeltmek için kullanılır; reklam için kullanılmaz ve satılmaz. Adın, e-postan, ders ilerlemen ya da sınav tarihin iletilmez.
+
+Expo bu bilgileri bizim adımıza işler. Bağlantı şifrelidir (HTTPS). Expo'nun açıklamasına göre hata metni üç gün sonra silinir; diğer istek kayıtları Expo'nun kendi saklama kurallarına tabidir. Ayrıntılar: https://expo.dev/privacy
 
 ## Yedekleme
 
@@ -30,7 +39,7 @@ Sonucunu paylaşmak istersen görsel telefonunda oluşturulur ve yalnızca senin
 
 ## Verileri Silme
 
-Profil → "Verileri Sıfırla" ile ders verilerini cihazdan silebilirsin. Uygulamayı kaldırmak da cihazdaki verileri siler; Google yedeğin varsa onu Google hesabından ayrıca yönetebilirsin.
+Profil → "Verileri Sıfırla" ile ders verilerini cihazdan silebilirsin. Uygulamayı kaldırmak da cihazdaki verileri siler; Google yedeğin varsa onu Google hesabından ayrıca yönetebilirsin. Rastgele kurulum kimliği de uygulamayla birlikte telefondan silinir (Google yedeğinden geri yüklenmediyse). Verilerle ilgili soruların için aşağıdaki adrese yazabilirsin.
 
 ## İzinler
 

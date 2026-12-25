@@ -1,0 +1,6 @@
+• Daha doğru sorular: hatalı levha soruları ve şıklar düzeltildi, şıklar artık karışık geliyor
+• 57 yeni levha görseli
+• Direksiyon manevraları, animasyonlu sorular ve konu görselleri baştan çizildi
+• 2026 kural değişiklikleri işlendi
+• Yarım kalan provaya kaldığın yerden devam
+• Hızlandırma ve hata düzeltmeleri
