@@ -18,6 +18,17 @@ function oku(dizi: number[] | undefined, sabit: number, f: number): number {
   return dizi[i] + (dizi[i + 1] - dizi[i]) * (p - i);
 }
 
+type Donusum = [{ translateX: number }, { translateY: number }, { rotate: string }, { scaleX: number }, { scaleY: number }];
+interface SonDonusum {
+  x: number;
+  y: number;
+  a: number;
+  sx: number;
+  sy: number;
+  k: number;
+  donusum: Donusum | null;
+}
+
 /** Tek katman ve alt katmanları; `k`: birim başına piksel */
 export const FilmKatmani = memo(function FilmKatmani({ katman, k, faz }: { katman: DerliKatman; k: number; faz: SharedValue<number> }) {
   const [kx, ky, kw, kh] = katman.kutu;
@@ -35,19 +46,28 @@ export const FilmKatmani = memo(function FilmKatmani({ katman, k, faz }: { katma
       { scaleY: sabit.sy },
     ],
   };
+  // Son yazılan dönüşüm (yalnızca arayüz iş parçacığında, `.value` yeniden atanmadan içi değiştirilir)
+  const son = useSharedValue<SonDonusum>({ x: 0, y: 0, a: 0, sx: 0, sy: 0, k: 0, donusum: null });
   const stil = useAnimatedStyle(() => {
     const f = faz.value;
     if (yalnizOpaklik) return { opacity: oku(iz.o, sabit.o, f) };
-    return {
-      opacity: oku(iz.o, sabit.o, f),
-      transform: [
-        { translateX: oku(iz.x, sabit.x, f) * k },
-        { translateY: oku(iz.y, sabit.y, f) * k },
-        { rotate: `${oku(iz.a, sabit.a, f)}deg` },
-        { scaleX: oku(iz.sx, sabit.sx, f) },
-        { scaleY: oku(iz.sy, sabit.sy, f) },
-      ],
-    };
+    const x = oku(iz.x, sabit.x, f);
+    const y = oku(iz.y, sabit.y, f);
+    const a = oku(iz.a, sabit.a, f);
+    const sx = oku(iz.sx, sabit.sx, f);
+    const sy = oku(iz.sy, sabit.sy, f);
+    const s = son.value;
+    // Kıpırdamayan katman aynı diziyi geri verir: Reanimated değişiklik görmez, o karede ekrana yazmaz
+    if (s.donusum === null || s.x !== x || s.y !== y || s.a !== a || s.sx !== sx || s.sy !== sy || s.k !== k) {
+      s.x = x;
+      s.y = y;
+      s.a = a;
+      s.sx = sx;
+      s.sy = sy;
+      s.k = k;
+      s.donusum = [{ translateX: x * k }, { translateY: y * k }, { rotate: `${a}deg` }, { scaleX: sx }, { scaleY: sy }];
+    }
+    return { opacity: oku(iz.o, sabit.o, f), transform: s.donusum };
   }, [iz, sabit, k, yalnizOpaklik]);
   const taban: ViewStyle = {
     position: "absolute",

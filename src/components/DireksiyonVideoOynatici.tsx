@@ -29,7 +29,10 @@ export function DireksiyonVideoOynatici({ animasyon }: Props) {
   // Manevra oynarken ekran kararmasın
   useEkranUyanik(durum === "oynuyor", "manevra-oynatici");
 
-  const ilerlemeStili = useAnimatedStyle(() => ({ width: `${Math.min(1, Math.max(0, ilerleme.value)) * 100}%` }));
+  // Genişlik yerine kaydırma: genişlik değişince sayfa her karede yeniden ölçülür
+  const ilerlemeStili = useAnimatedStyle(() => ({
+    transform: [{ translateX: `${(Math.min(1, Math.max(0, ilerleme.value)) - 1) * 100}%` }],
+  }));
 
   const bastan = () => {
     setTur((n) => n + 1);
