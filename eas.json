@@ -30,8 +30,10 @@
   "submit": {
     "production": {
       "ios": {
-        "appleId": "APPLE_ID_E_POSTAN",
-        "ascAppId": "APP_STORE_CONNECT_APP_ID"
+        "language": "tr",
+        "appName": "Ehliyet Sınav Soruları Ustası",
+        "sku": "ehliyetustasi",
+        "metadataPath": "./metadata/ios/store.config.json"
       }
     }
   }
