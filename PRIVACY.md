@@ -2,6 +2,8 @@
 
 Son güncelleme: Aralık 2026
 
+Bu politika, Ümit Akay tarafından geliştirilen Ehliyet Ustası uygulaması için geçerlidir. Uygulama mağazalarda "Ehliyet Sınav Soruları 2027" ya da "Ehliyet Sınav Soruları Ustası" adıyla yayımlanır (paket adı: com.ehliyetustasi.app).
+
 ## Özet
 
 Ehliyet Ustası hesap istemez, reklam göstermez ve hangi soruları çözdüğünü takip etmez. Ders ilerlemen telefonunda saklanır, bize gönderilmez. Uygulama internetsiz de çalışır; internet yalnızca uygulama güncellemelerini almak için kullanılır. Bu sırada, aşağıda anlatılan sınırlı teknik bilgiler güncelleme hizmetine iletilir.
@@ -51,5 +53,6 @@ Uygulama hiç kimseden ad, e-posta ya da konum gibi kişisel bilgi istemez.
 
 ## İletişim
 
+- Geliştirici: Ümit Akay
 - E-posta: **ehliyetustasi.destek@gmail.com**
 - Bu politikanın adresi: https://sites.google.com/view/ehliyetustasi-gizlilik/ana-sayfa
